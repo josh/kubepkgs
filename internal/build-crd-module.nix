@@ -6,6 +6,7 @@
   nixfmt,
   python3,
   runCommand,
+  yq-go,
 }:
 let
   generate =
@@ -50,18 +51,26 @@ in
       chart,
       values,
       kubeVersion,
+      attrNameOverrides ? { },
+      exclude ? [ ],
     }:
     fromCRD {
-      inherit name;
+      inherit name attrNameOverrides;
       crdFiles = [
         (runCommand "chart-crds-${name}.yaml"
-          {
-            values = builtins.toJSON values;
-            passAsFile = [ "values" ];
-          }
+          (
+            {
+              values = builtins.toJSON values;
+              passAsFile = [ "values" ];
+            }
+            // lib.optionalAttrs (exclude != [ ]) { exclude = builtins.toJSON exclude; }
+          )
           ''
             HELM_CACHE_HOME="$TMP" ${kubernetes-helm}/bin/helm template --include-crds \
-              --kube-version ${kubeVersion} --values "$valuesPath" ${name} ${chart} > $out
+              --kube-version ${kubeVersion} --values "$valuesPath" ${name} ${chart} ${
+                lib.optionalString (exclude != [ ])
+                  "| ${yq-go}/bin/yq '.metadata.name as $n | select(.kind != \"CustomResourceDefinition\" or (env(exclude) | any_c(. == $n) | not))'"
+              } > $out
           ''
         )
       ];

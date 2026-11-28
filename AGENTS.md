@@ -71,6 +71,8 @@ A `*-chart.nix` wrapping `kubepkgs.fetchhelm`: `pname` (only when it differs fro
 
 `crds` opts the chart into a committed CRD module: `file` is the generated module under the top-level `crds/`, and `values` is whatever its render needs. Generated modules never live under `pkgs/`, because every `pkgs/*/*.nix` is `callPackage`d and a module is not a derivation. `crds/` is excluded from `treefmt` because the generator emits parens `statix` would strip.
 
+`crds.attrNameOverrides` maps a CRD name to the module's option name, for kinds whose generated name would collide with another module (ACK's IAM `Role` against Kubernetes `roles`). `crds.exclude` lists CRD names to leave out of the module, for CRDs that several charts ship and only one module may declare (ACK's shared `services.k8s.aws` kinds).
+
 Modules are always rendered against `kubernetes.version` from this repo's own nixpkgs, so the Kubernetes version is owned here rather than inherited from whichever nixpkgs the generator happens to pin. It moves only when nixpkgs does, and the drift check shows what changed.
 
 Setting `crds` adds a `tests.crds` drift check, so `nix flake check` fails when the committed module no longer matches the chart. `nix run .#update-crd-modules -- --write` regenerates it, and `update-helm-charts` does the same in the same commit as a version bump.

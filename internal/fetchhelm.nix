@@ -94,6 +94,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         name = chart;
         chart = finalAttrs.finalPackage;
         values = crds.values or { };
+        attrNameOverrides = crds.attrNameOverrides or { };
+        exclude = crds.exclude or [ ];
         kubeVersion = "v${kubernetes.version}";
       };
 
