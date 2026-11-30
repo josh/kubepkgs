@@ -4,9 +4,6 @@ let
   flake = builtins.getFlake (builtins.getEnv "FLAKE_URI");
   attr = builtins.getEnv "UPDATE_NIX_ATTR_PATH";
 
-  internalLock = builtins.fromJSON (builtins.readFile "${flake}/internal/flake.lock");
-  nurpkgs = builtins.getFlake (builtins.flakeRefToString internalLock.nodes.nurpkgs.locked);
-
   inherit (flake.inputs.nixpkgs) lib;
   pkgs = import flake.inputs.nixpkgs {
     inherit system;
@@ -34,7 +31,7 @@ pkgs.writeShellApplication {
 
   runtimeInputs = [
     pkgs.git
-    nurpkgs.packages.${system}.gitea-cli
+    pkgs.gitea-cli
   ];
 
   text = ''
