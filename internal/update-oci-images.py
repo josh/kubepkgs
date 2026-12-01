@@ -152,6 +152,16 @@ def resolve_latest(images: list[Image]) -> list[Result]:
         except (OSError, subprocess.CalledProcessError) as err:
             results.append(Result(image, "error", None, str(err)))
             continue
+        if image.tag not in candidates:
+            results.append(
+                Result(
+                    image,
+                    "error",
+                    None,
+                    f"pinned tag {image.tag} is no longer published",
+                )
+            )
+            continue
         if image.tag_pattern:
             # Upstreams like Jellyfin publish date-stamped nightlies alongside
             # releases; those parse as a huge semver major, so limit the field.
