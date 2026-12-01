@@ -8,13 +8,13 @@
 # Remove go 1.27 workaround once nixpkgs defaults to go 1.27 or newer.
 buildGo127Module (finalAttrs: {
   pname = "intel-gpu-plugin";
-  version = "0.37.2";
+  version = "0.37.3";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "intel-device-plugins-for-kubernetes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gDzCgdbThlixp9ZcNdhvtQIAW+MSJc/xE1e0uSqINqI=";
+    hash = "sha256-bXAx4eNqBtSkqNsmN1pIFBdDafGL6/eC9F9crln/qB8=";
   };
 
   vendorHash = "sha256-Sf700bbXqAJYOAcDNvIC53Y6mcTCLNDv+zYe6Epa10k=";
