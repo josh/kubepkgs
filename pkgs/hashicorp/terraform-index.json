@@ -1,22 +1,22 @@
 {
-  "tag": "1.17.2",
-  "upstreamDigest": "sha256:6e9c1e647c31a960dc9b59e13272f9111d90010c10b717f77ffb324767660475",
-  "digest": "sha256:d47c8bce2f17b8b38e4905ffc8a410fc055276ef55d5304283555aec5064918f",
+  "tag": "1.17.3",
+  "upstreamDigest": "sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f",
+  "digest": "sha256:f5076ebd4ec39e023bed42224dfb39d90b7a02a3b7640242662469ea382cab6f",
   "manifests": [
-    "sha256:6eee8a25bd90871fb2496c04c98d08d39bc402734e3d30980fa5aec017bda77f",
-    "sha256:b83e86a9b57dd84def675e93b5667508f1e804cbaff9e7054faea6b43334ea4e"
+    "sha256:3126d09a7adae832964b36a88738fa21e862b4dfd3a6ee3616782c02747f17b9",
+    "sha256:eb0f78269a8cea46f25c87dc52f7b4a26e8e3ecf9c16dc27723ee281fbd14fea"
   ],
   "blobs": [
-    "sha256:d2103a643281f6a2798b93b68c1cde152eb09678a81a47a4ab66454516f13a88",
+    "sha256:6e99b12e8ae2043abc6d0c27b9080a41b19465bcdef2b32c4cab9352d0ba0704",
     "sha256:37948115f77b0a4027bb91a0035885b841d6d82cdedebee2d7f04e4d8deed1aa",
-    "sha256:58302d18a0e69539bbd9b52bf62020f4fb3080689362b803ac4a513f0bda8008",
-    "sha256:f9f543e01f3f4db49f2e3e14186310fc8bd9489c77a66b27af5b35f53297aade",
-    "sha256:e7de563dc3c18fcc77647c54bb531938dc2af11500c2a5a672c25feb4ef76ac0",
-    "sha256:6f37f1dfd4065222dd19c44fb268b76e8c57d98865258f025f15f24871f83edf",
+    "sha256:cd8811f0c07f28ebd6f04ce5fc0912c8c8c8e417b0d5bf9d28040843f482195c",
+    "sha256:9d06e81f3fb519fce5f6489015fd1586fa299e3be7f9889335d91d9569cdaec4",
+    "sha256:801d78587f4bfbcf7626ec0e99b9630ed53863ebf77ebfb40cbddeb3ebd54bbf",
+    "sha256:962800bf541a3f4e52e67dfca6ed93f1b8242520c66076b9118551526c448c5d",
     "sha256:fdc751beee56ee3057bf0f8c9d8ebcb230d99412f3982de122b2470ee526f48b",
-    "sha256:78cc898ed2904893ebdf787794828465edd04a7697b8acbee5b563fa3659d80b",
-    "sha256:cee2479c56a407b7283e8e8d8363d5f29d68a0e375135cda59b7634839677eee",
-    "sha256:2ff15248a077b5d1a934834ef23de4f9f6c9c707d1238e699ab219666a621c32"
+    "sha256:8e41863e604e7467ec2de90d8320f791cdad141ecba6ef247dc63d717f391ee8",
+    "sha256:e430ab2bae1d7f77c2410c5a00b731f94d0879b410d0b6d922cde017f39f0f06",
+    "sha256:2a63184d8fb45b0c3298f24d1df02f3a570a909d643cf7b39f28df04045c0695"
   ],
   "index": {
     "schemaVersion": 2,
@@ -25,7 +25,7 @@
       {
         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
         "size": 918,
-        "digest": "sha256:6eee8a25bd90871fb2496c04c98d08d39bc402734e3d30980fa5aec017bda77f",
+        "digest": "sha256:3126d09a7adae832964b36a88738fa21e862b4dfd3a6ee3616782c02747f17b9",
         "platform": {
           "architecture": "amd64",
           "os": "linux"
@@ -34,7 +34,7 @@
       {
         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
         "size": 918,
-        "digest": "sha256:b83e86a9b57dd84def675e93b5667508f1e804cbaff9e7054faea6b43334ea4e",
+        "digest": "sha256:eb0f78269a8cea46f25c87dc52f7b4a26e8e3ecf9c16dc27723ee281fbd14fea",
         "platform": {
           "architecture": "arm64",
           "os": "linux"
