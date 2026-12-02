@@ -8,7 +8,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "local-path-provisioner-chart";
-  version = "0.0.37";
+  version = "0.0.38";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "rancher";
     repo = "local-path-provisioner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H/YuDKAXmh8TpkSuIo/v1v12mxmO2qWOCB638PSdLEs=";
+    hash = "sha256-j1lrh4nW/B1+rjkNbNMgTZpwuPaN0v8gV74hExy787U=";
   };
 
   buildCommand = ''
