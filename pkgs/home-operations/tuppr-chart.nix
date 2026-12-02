@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "oci://ghcr.io/home-operations/charts/tuppr";
   chart = "tuppr";
-  version = "0.5.15";
-  hash = "sha256-8Bxb2USQ7chG5SJX7cj3+4exN3+xqi6pq7V8yvME/IQ=";
+  version = "0.5.16";
+  hash = "sha256-z6jauqNdy/JsSfvkx9zR416z7c/Z5hE/A+j2X8uuN3c=";
 
   crds.file = ../../crds/tuppr.nix;
 
