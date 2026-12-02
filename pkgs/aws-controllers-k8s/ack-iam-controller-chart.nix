@@ -3,8 +3,8 @@ kubepkgs.fetchhelm {
   pname = "ack-iam-controller-chart";
   url = "oci://public.ecr.aws/aws-controllers-k8s/iam-chart";
   chart = "iam-chart";
-  version = "1.12.0";
-  hash = "sha256-c9xthoz2NgqhjsCOaI7JYOl9dZ6XA+WIddzeYOy35vY=";
+  version = "1.13.0";
+  hash = "sha256-UIhfWN4z5md1hiGJ05ghKipSqnZvzQMmgAyaZsGu+UA=";
 
   crds = {
     file = ../../crds/ack-iam-controller.nix;

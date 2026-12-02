@@ -239,7 +239,7 @@ let
           type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
         };
         "spec" = mkOption {
-          description = "GroupSpec defines the desired state of Group.\n\nContains information about an IAM group entity.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateGroup\n\n  - GetGroup\n\n  - ListGroups";
+          description = "GroupSpec defines the desired state of Group.\n\nContains information about an IAM group entity.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateGroup (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html)\n\n  - GetGroup (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)\n\n  - ListGroups (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroups.html)";
           type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.GroupSpec"));
         };
         "status" = mkOption {
@@ -436,7 +436,7 @@ let
           type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
         };
         "spec" = mkOption {
-          description = "InstanceProfileSpec defines the desired state of InstanceProfile.\n\nContains information about an instance profile.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateInstanceProfile\n\n  - GetInstanceProfile\n\n  - ListInstanceProfiles\n\n  - ListInstanceProfilesForRole";
+          description = "InstanceProfileSpec defines the desired state of InstanceProfile.\n\nContains information about an instance profile.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateInstanceProfile (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateInstanceProfile.html)\n\n  - GetInstanceProfile (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetInstanceProfile.html)\n\n  - ListInstanceProfiles (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfiles.html)\n\n  - ListInstanceProfilesForRole (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListInstanceProfilesForRole.html)";
           type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.InstanceProfileSpec"));
         };
         "status" = mkOption {
@@ -690,7 +690,7 @@ let
           );
         };
         "thumbprints" = mkOption {
-          description = "A list of server certificate thumbprints for the OpenID Connect (OIDC) identity\nprovider's server certificates. Typically this list includes only one entry.\nHowever, IAM lets you have up to five thumbprints for an OIDC provider. This\nlets you maintain multiple thumbprints if the identity provider is rotating\ncertificates.\n\nThis parameter is optional. If it is not included, IAM will retrieve and\nuse the top intermediate certificate authority (CA) thumbprint of the OpenID\nConnect identity provider server certificate.\n\nThe server certificate thumbprint is the hex-encoded SHA-1 hash value of\nthe X.509 certificate used by the domain where the OpenID Connect provider\nmakes its keys available. It is always a 40-character string.\n\nFor example, assume that the OIDC provider is server.example.com and the\nprovider stores its keys at https://keys.server.example.com/openid-connect.\nIn that case, the thumbprint string would be the hex-encoded SHA-1 hash value\nof the certificate used by https://keys.server.example.com.\n\nFor more information about obtaining the OIDC provider thumbprint, see Obtaining\nthe thumbprint for an OpenID Connect provider (https://docs.aws.amazon.com/IAM/latest/UserGuide/identity-providers-oidc-obtain-thumbprint.html)\nin the IAM user Guide.";
+          description = "A list of server certificate thumbprints for the OpenID Connect (OIDC) identity\nprovider's server certificates. Typically this list includes only one entry.\nHowever, IAM lets you have up to five thumbprints for an OIDC provider. This\nlets you maintain multiple thumbprints if the identity provider is rotating\ncertificates.\n\nThis parameter is optional. If it is not included, IAM will retrieve and\nuse the top intermediate certificate authority (CA) thumbprint of the OpenID\nConnect identity provider server certificate.\n\nThe server certificate thumbprint is the hex-encoded SHA-1 hash value of\nthe X.509 certificate used by the domain where the OpenID Connect provider\nmakes its keys available. It is always a 40-character string.\n\nFor example, assume that the OIDC provider is server.example.com and the\nprovider stores its keys at https://keys.server.example.com/openid-connect.\nIn that case, the thumbprint string would be the hex-encoded SHA-1 hash value\nof the certificate used by https://keys.server.example.com.\n\nFor more information about obtaining the OIDC provider thumbprint, see Obtaining\nthe thumbprint for an OpenID Connect provider (https://docs.aws.amazon.com/IAM/latest/UserGuide/identity-providers-oidc-obtain-thumbprint.html)\nin the IAM user Guide.\n\nIf your OIDC provider's discovery endpoint and JWKS endpoint (jwks_uri) use\ndifferent certificates or hosts, include the thumbprints for both endpoints\nin this list.";
           type = (types.nullOr (types.listOf types.str));
         };
         "url" = mkOption {
@@ -832,7 +832,7 @@ let
           type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
         };
         "spec" = mkOption {
-          description = "PolicySpec defines the desired state of Policy.\n\nContains information about a managed policy.\n\nThis data type is used as a response element in the CreatePolicy, GetPolicy,\nand ListPolicies operations.\n\nFor more information about managed policies, refer to Managed policies and\ninline policies (https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)\nin the IAM User Guide.";
+          description = "PolicySpec defines the desired state of Policy.\n\nContains information about a managed policy.\n\nThis data type is used as a response element in the CreatePolicy (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html),\nGetPolicy (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html),\nand ListPolicies (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicies.html)\noperations.\n\nFor more information about managed policies, refer to Managed policies and\ninline policies (https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html)\nin the IAM User Guide.";
           type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.PolicySpec"));
         };
         "status" = mkOption {
@@ -1601,7 +1601,7 @@ let
           type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
         };
         "spec" = mkOption {
-          description = "UserSpec defines the desired state of User.\n\nContains information about an IAM user entity.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateUser\n\n  - GetUser\n\n  - ListUsers";
+          description = "UserSpec defines the desired state of User.\n\nContains information about an IAM user entity.\n\nThis data type is used as a response element in the following operations:\n\n  - CreateUser (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateUser.html)\n\n  - GetUser (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html)\n\n  - ListUsers (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)";
           type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.UserSpec"));
         };
         "status" = mkOption {
@@ -1774,7 +1774,7 @@ let
           type = (types.nullOr types.str);
         };
         "passwordLastUsed" = mkOption {
-          description = "The date and time, in ISO 8601 date-time format (http://www.iso.org/iso/iso8601),\nwhen the user's password was last used to sign in to an Amazon Web Services\nwebsite. For a list of Amazon Web Services websites that capture a user's\nlast sign-in time, see the Credential reports (https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-reports.html)\ntopic in the IAM User Guide. If a password is used more than once in a five-minute\nspan, only the first use is returned in this field. If the field is null\n(no value), then it indicates that they never signed in with a password.\nThis can be because:\n\n   * The user never had a password.\n\n   * A password exists but has not been used since IAM started tracking this\n   information on October 20, 2014.\n\nA null value does not mean that the user never had a password. Also, if the\nuser does not currently have a password but had one in the past, then this\nfield contains the date and time the most recent password was used.\n\nThis value is returned only in the GetUser and ListUsers operations.";
+          description = "The date and time, in ISO 8601 date-time format (http://www.iso.org/iso/iso8601),\nwhen the user's password was last used to sign in to an Amazon Web Services\nwebsite. For a list of Amazon Web Services websites that capture a user's\nlast sign-in time, see the Credential reports (https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-reports.html)\ntopic in the IAM User Guide. If a password is used more than once in a five-minute\nspan, only the first use is returned in this field. If the field is null\n(no value), then it indicates that they never signed in with a password.\nThis can be because:\n\n   * The user never had a password.\n\n   * A password exists but has not been used since IAM started tracking this\n   information on October 20, 2014.\n\nA null value does not mean that the user never had a password. Also, if the\nuser does not currently have a password but had one in the past, then this\nfield contains the date and time the most recent password was used.\n\nThis value is returned only in the GetUser (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUser.html)\nand ListUsers (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListUsers.html)\noperations.";
           type = (types.nullOr types.str);
         };
         "userID" = mkOption {
@@ -1820,6 +1820,765 @@ let
 
     };
     "iam.services.k8s.aws.v1alpha1.UserStatusConditions" = {
+
+      options = {
+        "lastTransitionTime" = mkOption {
+          description = "Last time the condition transitioned from one status to another.";
+          type = (types.nullOr types.str);
+        };
+        "message" = mkOption {
+          description = "A human readable message indicating details about the transition.";
+          type = (types.nullOr types.str);
+        };
+        "observedGeneration" = mkOption {
+          description = "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.";
+          type = (types.nullOr types.int);
+        };
+        "reason" = mkOption {
+          description = "The reason for the condition's last transition.";
+          type = (types.nullOr types.str);
+        };
+        "status" = mkOption {
+          description = "Status of the condition, one of True, False, Unknown.";
+          type = types.str;
+        };
+        "type" = mkOption {
+          description = "Type is the type of the Condition";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "lastTransitionTime" = mkOverride 1002 null;
+        "message" = mkOverride 1002 null;
+        "observedGeneration" = mkOverride 1002 null;
+        "reason" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProvider" = {
+
+      options = {
+        "apiVersion" = mkOption {
+          description = "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources";
+          type = (types.nullOr types.str);
+        };
+        "kind" = mkOption {
+          description = "Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds";
+          type = (types.nullOr types.str);
+        };
+        "metadata" = mkOption {
+          description = "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata";
+          type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
+        };
+        "spec" = mkOption {
+          description = "WorkloadIdentityProviderSpec defines the desired state of WorkloadIdentityProvider.";
+          type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpec"));
+        };
+        "status" = mkOption {
+          description = "WorkloadIdentityProviderStatus defines the observed state of WorkloadIdentityProvider";
+          type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatus"));
+        };
+      };
+
+      config = {
+        "apiVersion" = mkOverride 1002 null;
+        "kind" = mkOverride 1002 null;
+        "metadata" = mkOverride 1002 null;
+        "spec" = mkOverride 1002 null;
+        "status" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpec" = {
+
+      options = {
+        "description" = mkOption {
+          description = "A description of the provider. If you omit it, the provider carries no description\nand responses omit the Description element.\n\nRegex Pattern: `^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$`";
+          type = (types.nullOr types.str);
+        };
+        "domain" = mkOption {
+          description = "The domain that roots the identifiers minted under the provider. Use lowercase\ncharacters only.\n\nThis parameter is required when Scheme is SPIFFE, because the domain is the\nnaming root rendered into every identifier. Do not include it when Scheme\nis NONE.\n\nRegex Pattern: `^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$`";
+          type = (types.nullOr types.str);
+        };
+        "name" = mkOption {
+          description = "The friendly name of the provider to create. The name must be unique within\nthe collection the provider is created in, and it becomes the resource name\nsegment of the provider's ARN.\n\nRegex Pattern: `^[A-Za-z0-9_.-]+$`";
+          type = types.str;
+        };
+        "outboundSignerConfig" = mkOption {
+          description = "Custom ACK type for WorkloadIdentityOutboundSignerConfig";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfig"
+            )
+          );
+        };
+        "policyDocument" = mkOption {
+          description = "The resource policy to attach, written whole.\n\nApplication-level quotas can bind sooner than the length constraint shown\nhere, in which case the request returns LimitExceededException.\n\nRegex Pattern: `^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$`";
+          type = (types.nullOr types.str);
+        };
+        "resourceScope" = mkOption {
+          description = "The scope the provider is created at, which is fixed at creation. ACCOUNT\ncreates the provider in your account and ORGANIZATION creates it in your\norganization. If you do not include this parameter, it defaults to ACCOUNT.";
+          type = (types.nullOr types.str);
+        };
+        "scheme" = mkOption {
+          description = "The naming scheme of the identifiers minted under the provider.\n\n   * SPIFFE – Renders the identifier in the form defined by SPIFFE (Secure\n   Production Identity Framework For Everyone), an open standard for workload\n   identity, rooted at the provider's WorkloadIdentityDomain.\n\n   * NONE – Renders the path alone, with neither the spiffe:// prefix nor\n   the domain.";
+          type = types.str;
+        };
+        "tags" = mkOption {
+          description = "A list of tags that you want to attach to the new provider. Each tag consists\nof a key name and an associated value. Both members of a tag are required.\nTag keys are case sensitive, and two tag keys that differ only in case are\nrejected with InvalidInputException. For more information about tagging,\nsee Tagging IAM resources (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)\nin the IAM User Guide.\n\nIf any one of the tags is invalid or if you exceed the allowed maximum number\nof tags, then the entire request fails and the resource is not created.";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecTags")
+            )
+          );
+        };
+      };
+
+      config = {
+        "description" = mkOverride 1002 null;
+        "domain" = mkOverride 1002 null;
+        "outboundSignerConfig" = mkOverride 1002 null;
+        "policyDocument" = mkOverride 1002 null;
+        "resourceScope" = mkOverride 1002 null;
+        "tags" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfig" = {
+
+      options = {
+        "x509" = mkOption {
+          description = "X.509 outbound signers. When neither enabled nor signers is set,\nthe controller leaves the provider's X.509 signers alone.";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509"
+            )
+          );
+        };
+      };
+
+      config = {
+        "x509" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509" = {
+
+      options = {
+        "enabled" = mkOption {
+          description = "Enables or disables X.509 signing for every slot at once. Unset\nmeans enabled when signers is set.";
+          type = (types.nullOr types.bool);
+        };
+        "signers" = mkOption {
+          description = "AWS Private CA certificate authorities that sign X.509 credentials,\nat most one per key algorithm. Name each CA by\ncertificateAuthorityID (with accountID, which defaults to the\nprovider's account), by certificateAuthorityARN, or by\ncertificateAuthorityRef to an ACK CertificateAuthority. The\ncontroller reads each CA's key algorithm from AWS Private CA.\nIAM stores only the account and CA ID, so the region in\ncertificateAuthorityARN is used only to describe the CA. An ARN\noutside IAM's signing region works only for a replica of a CA in\nthat region.\nUnset leaves the attached signers as they are, and enabled only\nturns signing off or on. An empty list removes every signer.\nRemoving a CA that is signing requires enabled to be false,\nbecause IAM stops every X.509 slot to remove one.";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509Signers"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "enabled" = mkOverride 1002 null;
+        "signers" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509Signers" = {
+
+      options = {
+        "accountID" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "certificateAuthorityARN" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "certificateAuthorityID" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "certificateAuthorityRef" = mkOption {
+          description = "Reference field for CertificateAuthorityARN";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509SignersCertificateAuthorityRef"
+            )
+          );
+        };
+        "signingDelayInHours" = mkOption {
+          description = "Hours before this CA starts signing. Sent only when the controller\ncreates or rotates to this CA, so changing it later has no effect.\nEnable uses one delay for all slots: the largest set in the spec.\nIAM does not return this value.";
+          type = (types.nullOr types.int);
+        };
+      };
+
+      config = {
+        "accountID" = mkOverride 1002 null;
+        "certificateAuthorityARN" = mkOverride 1002 null;
+        "certificateAuthorityID" = mkOverride 1002 null;
+        "certificateAuthorityRef" = mkOverride 1002 null;
+        "signingDelayInHours" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509SignersCertificateAuthorityRef" =
+      {
+
+        options = {
+          "from" = mkOption {
+            description = "AWSResourceReference provides all the values necessary to reference another\nk8s resource for finding the identifier(Id/ARN/Name)";
+            type = (
+              types.nullOr (
+                submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509SignersCertificateAuthorityRefFrom"
+              )
+            );
+          };
+        };
+
+        config = {
+          "from" = mkOverride 1002 null;
+        };
+
+      };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecOutboundSignerConfigX509SignersCertificateAuthorityRefFrom" =
+      {
+
+        options = {
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "namespace" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "namespace" = mkOverride 1002 null;
+        };
+
+      };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderSpecTags" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "key" = mkOverride 1002 null;
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatus" = {
+
+      options = {
+        "ackResourceMetadata" = mkOption {
+          description = "All CRs managed by ACK have a common `Status.ACKResourceMetadata` member\nthat is used to contain resource sync state, account ownership,\nconstructed ARN for the resource";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusAckResourceMetadata"
+            )
+          );
+        };
+        "conditions" = mkOption {
+          description = "All CRs managed by ACK have a common `Status.Conditions` member that\ncontains a collection of `ackv1alpha1.Condition` objects that describe\nthe various terminal states of the CR and its backend AWS service API\nresource";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusConditions")
+            )
+          );
+        };
+        "createDate" = mkOption {
+          description = "The date and time, in ISO 8601 date-time format, when the provider was created.";
+          type = (types.nullOr types.str);
+        };
+        "outboundSigners" = mkOption {
+          description = "The provider's outbound signing material. On a create this carries the JWT\nsigners only, one for each supported signing algorithm, plus the publishing\nendpoints. The X509 list is empty, because you attach a certificate authority\nafter the provider exists. Present only when the provider holds signing material.";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSigners"
+            )
+          );
+        };
+        "providerID" = mkOption {
+          description = "The unique identifier of the provider, which does not change for the life\nof the provider. IAM prefixes it with AWPA for an account-scoped provider\nand AWPO for an organization-scoped provider.\n\nRegex Pattern: `^[\\w]+$`";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "ackResourceMetadata" = mkOverride 1002 null;
+        "conditions" = mkOverride 1002 null;
+        "createDate" = mkOverride 1002 null;
+        "outboundSigners" = mkOverride 1002 null;
+        "providerID" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusAckResourceMetadata" = {
+
+      options = {
+        "arn" = mkOption {
+          description = "ARN is the Amazon Resource Name for the resource. This is a\nglobally-unique identifier and is set only by the ACK service controller\nonce the controller has orchestrated the creation of the resource OR\nwhen it has verified that an \"adopted\" resource (a resource where the\nARN annotation was set by the Kubernetes user on the CR) exists and\nmatches the supplied CR's Spec field values.\nhttps://github.com/aws/aws-controllers-k8s/issues/270";
+          type = (types.nullOr types.str);
+        };
+        "ownerAccountID" = mkOption {
+          description = "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.";
+          type = types.str;
+        };
+        "partition" = mkOption {
+          description = "Partition is the AWS partition in which the resource exists or will exist";
+          type = (types.nullOr types.str);
+        };
+        "region" = mkOption {
+          description = "Region is the AWS region in which the resource exists or will exist.";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "arn" = mkOverride 1002 null;
+        "partition" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusConditions" = {
+
+      options = {
+        "lastTransitionTime" = mkOption {
+          description = "Last time the condition transitioned from one status to another.";
+          type = (types.nullOr types.str);
+        };
+        "message" = mkOption {
+          description = "A human readable message indicating details about the transition.";
+          type = (types.nullOr types.str);
+        };
+        "observedGeneration" = mkOption {
+          description = "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.";
+          type = (types.nullOr types.int);
+        };
+        "reason" = mkOption {
+          description = "The reason for the condition's last transition.";
+          type = (types.nullOr types.str);
+        };
+        "status" = mkOption {
+          description = "Status of the condition, one of True, False, Unknown.";
+          type = types.str;
+        };
+        "type" = mkOption {
+          description = "Type is the type of the Condition";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "lastTransitionTime" = mkOverride 1002 null;
+        "message" = mkOverride 1002 null;
+        "observedGeneration" = mkOverride 1002 null;
+        "reason" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSigners" = {
+
+      options = {
+        "bundleEndpointURL" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "jwt" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersJwt"
+              )
+            )
+          );
+        };
+        "oidcIssuerURI" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "x509" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersX509"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "bundleEndpointURL" = mkOverride 1002 null;
+        "jwt" = mkOverride 1002 null;
+        "oidcIssuerURI" = mkOverride 1002 null;
+        "x509" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersJwt" = {
+
+      options = {
+        "configuration" = mkOption {
+          description = "Contains the configuration of an IAM-managed JWT signing key.";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersJwtConfiguration"
+            )
+          );
+        };
+        "signingAlgorithm" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "startSigningTime" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "configuration" = mkOverride 1002 null;
+        "signingAlgorithm" = mkOverride 1002 null;
+        "startSigningTime" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersJwtConfiguration" = {
+
+      options = {
+        "keyAlgorithm" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "keyAlgorithm" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersX509" = {
+
+      options = {
+        "configuration" = mkOption {
+          description = "Contains an Amazon Web Services Private CA certificate authority, identified\nby its ID and its owning account.";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersX509Configuration"
+            )
+          );
+        };
+        "discoveryExpirationTime" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "endSigningTime" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "startSigningTime" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "status" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "configuration" = mkOverride 1002 null;
+        "discoveryExpirationTime" = mkOverride 1002 null;
+        "endSigningTime" = mkOverride 1002 null;
+        "startSigningTime" = mkOverride 1002 null;
+        "status" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProviderStatusOutboundSignersX509Configuration" = {
+
+      options = {
+        "accountID" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "certificateAuthorityID" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "accountID" = mkOverride 1002 null;
+        "certificateAuthorityID" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplate" = {
+
+      options = {
+        "apiVersion" = mkOption {
+          description = "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources";
+          type = (types.nullOr types.str);
+        };
+        "kind" = mkOption {
+          description = "Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds";
+          type = (types.nullOr types.str);
+        };
+        "metadata" = mkOption {
+          description = "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata";
+          type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
+        };
+        "spec" = mkOption {
+          description = "WorkloadIdentityTemplateSpec defines the desired state of WorkloadIdentityTemplate.";
+          type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpec"));
+        };
+        "status" = mkOption {
+          description = "WorkloadIdentityTemplateStatus defines the observed state of WorkloadIdentityTemplate";
+          type = (types.nullOr (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatus"));
+        };
+      };
+
+      config = {
+        "apiVersion" = mkOverride 1002 null;
+        "kind" = mkOverride 1002 null;
+        "metadata" = mkOverride 1002 null;
+        "spec" = mkOverride 1002 null;
+        "status" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpec" = {
+
+      options = {
+        "attestationPolicy" = mkOption {
+          description = "The attestation policy that decides which workloads can be attested through\nthe template. A policy supplied here is equivalent to one supplied later\nby PutWorkloadIdentityTemplateAttestationPolicy (https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html).\n\nForbidden in template definition mode, where the service renders the policy\nfrom the definition.\n\nRegex Pattern: `^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$`";
+          type = (types.nullOr types.str);
+        };
+        "description" = mkOption {
+          description = "A description of the template. If you omit it, the template carries no description\nand responses omit the Description element.\n\nForbidden in template definition mode.\n\nRegex Pattern: `^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$`";
+          type = (types.nullOr types.str);
+        };
+        "name" = mkOption {
+          description = "The name of the template. It is the leaf of the template's own resource ARN\nand it does not appear in any rendered identifier.\n\nRequired in direct authoring mode, and forbidden in template definition mode.\n\nRegex Pattern: `^[A-Za-z0-9_-]+$`";
+          type = (types.nullOr types.str);
+        };
+        "pathPattern" = mkOption {
+          description = "The pattern that workload identifiers are rendered from. For the pattern\ngrammar, and for the checks the regular expression cannot express, see WorkloadIdentityTemplatePathPatternType\n(https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html).\n\nRequired in direct authoring mode, and forbidden in template definition mode,\nwhere the service renders it from the definition.\n\nRegex Pattern: `^(?=.*\\{)(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)(?:/(?:\\{[A-Za-z0-9:/._-]+\\}|(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+))*$`";
+          type = (types.nullOr types.str);
+        };
+        "pathPrefix" = mkOption {
+          description = "The namespace between the provider's naming root and the rendered pattern.\nSegments only, with no leading slash, no trailing slash and no empty segment.\n\nForbidden in template definition mode.\n\nRegex Pattern: `^(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+(?:/(?!\\.{1,2}(?:/|$))[A-Za-z0-9._-]+)*$`";
+          type = (types.nullOr types.str);
+        };
+        "resourceScope" = mkOption {
+          description = "The scope the template is created at. An ORGANIZATION-scoped template belongs\nto your organization. If you do not include this parameter, it defaults to\nACCOUNT.\n\nAn ORGANIZATION-scoped template must reference an organization-scoped provider.\nAn ACCOUNT-scoped template can reference an account-scoped provider in your\naccount or an organization-scoped provider in your organization.\n\nForbidden in template definition mode.";
+          type = (types.nullOr types.str);
+        };
+        "tags" = mkOption {
+          description = "A list of tags that you want to attach to the new template. Each tag consists\nof a key name and an associated value. Tag keys are case sensitive, and two\ntag keys that differ only in case are rejected with InvalidInputException.\nFor more information about tagging, see Tagging IAM resources (https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)\nin the IAM User Guide.\n\nTags is accepted in both modes. A template definition never carries tags\nof its own.\n\nIf any one of the tags is invalid or if you exceed the allowed maximum number\nof tags, then the entire request fails and the resource is not created.";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecTags")
+            )
+          );
+        };
+        "templateDefinition" = mkOption {
+          description = "The service-owned definition to render the template from, carrying only the\nvalues that definition leaves open. For the values a definition leaves open\nand the name of each, see WorkloadIdentityTemplateDefinitionType (https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html).\n\nSupplying this parameter selects template definition mode. It is forbidden\nin direct authoring mode.";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecTemplateDefinition"
+            )
+          );
+        };
+        "workloadIdentityProviderARN" = mkOption {
+          description = "The Amazon Resource Name (ARN) of the workload identity provider to create\nthe template under.\n\nRequired in direct authoring mode, and forbidden in template definition mode,\nwhere the service renders it from the definition.";
+          type = (types.nullOr types.str);
+        };
+        "workloadIdentityProviderRef" = mkOption {
+          description = "AWSResourceReferenceWrapper provides a wrapper around *AWSResourceReference\ntype to provide more user friendly syntax for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t  name: my-api";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecWorkloadIdentityProviderRef"
+            )
+          );
+        };
+      };
+
+      config = {
+        "attestationPolicy" = mkOverride 1002 null;
+        "description" = mkOverride 1002 null;
+        "name" = mkOverride 1002 null;
+        "pathPattern" = mkOverride 1002 null;
+        "pathPrefix" = mkOverride 1002 null;
+        "resourceScope" = mkOverride 1002 null;
+        "tags" = mkOverride 1002 null;
+        "templateDefinition" = mkOverride 1002 null;
+        "workloadIdentityProviderARN" = mkOverride 1002 null;
+        "workloadIdentityProviderRef" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecTags" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "key" = mkOverride 1002 null;
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecTemplateDefinition" = {
+
+      options = {
+        "replacementValues" = mkOption {
+          description = "Contains the values you supply to a service-owned template definition, keyed\nby the name the definition gives each one.\n\nKeys are plain strings with no declared constraints, and each value is a\nWorkloadIdentityReplacementValueEntry (https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityReplacementValueEntry.html)\nobject.";
+          type = (types.nullOr (types.attrsOf types.attrs));
+        };
+        "templateDefinitionARN" = mkOption {
+          description = "The Amazon Resource Name (ARN). ARNs are unique identifiers for Amazon Web\nServices resources.\n\nFor more information about ARNs, go to Amazon Resource Names (ARNs) (https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)\nin the Amazon Web Services General Reference.";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "replacementValues" = mkOverride 1002 null;
+        "templateDefinitionARN" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecWorkloadIdentityProviderRef" = {
+
+      options = {
+        "from" = mkOption {
+          description = "AWSResourceReference provides all the values necessary to reference another\nk8s resource for finding the identifier(Id/ARN/Name)";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecWorkloadIdentityProviderRefFrom"
+            )
+          );
+        };
+      };
+
+      config = {
+        "from" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateSpecWorkloadIdentityProviderRefFrom" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "namespace" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "namespace" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatus" = {
+
+      options = {
+        "ackResourceMetadata" = mkOption {
+          description = "All CRs managed by ACK have a common `Status.ACKResourceMetadata` member\nthat is used to contain resource sync state, account ownership,\nconstructed ARN for the resource";
+          type = (
+            types.nullOr (
+              submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatusAckResourceMetadata"
+            )
+          );
+        };
+        "conditions" = mkOption {
+          description = "All CRs managed by ACK have a common `Status.Conditions` member that\ncontains a collection of `ackv1alpha1.Condition` objects that describe\nthe various terminal states of the CR and its backend AWS service API\nresource";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatusConditions")
+            )
+          );
+        };
+        "createDate" = mkOption {
+          description = "The date and time, in ISO 8601 date-time format, when the template was created.";
+          type = (types.nullOr types.str);
+        };
+        "templateID" = mkOption {
+          description = "The template's immutable identifier, which is distinct from its ARN. IAM\nprefixes it with AWTA for an account-scoped template and AWTO for an organization-scoped\ntemplate. A template that is deleted and recreated under the same name keeps\nthe ARN but gets a new identifier.\n\nRegex Pattern: `^[\\w]+$`";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "ackResourceMetadata" = mkOverride 1002 null;
+        "conditions" = mkOverride 1002 null;
+        "createDate" = mkOverride 1002 null;
+        "templateID" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatusAckResourceMetadata" = {
+
+      options = {
+        "arn" = mkOption {
+          description = "ARN is the Amazon Resource Name for the resource. This is a\nglobally-unique identifier and is set only by the ACK service controller\nonce the controller has orchestrated the creation of the resource OR\nwhen it has verified that an \"adopted\" resource (a resource where the\nARN annotation was set by the Kubernetes user on the CR) exists and\nmatches the supplied CR's Spec field values.\nhttps://github.com/aws/aws-controllers-k8s/issues/270";
+          type = (types.nullOr types.str);
+        };
+        "ownerAccountID" = mkOption {
+          description = "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.";
+          type = types.str;
+        };
+        "partition" = mkOption {
+          description = "Partition is the AWS partition in which the resource exists or will exist";
+          type = (types.nullOr types.str);
+        };
+        "region" = mkOption {
+          description = "Region is the AWS region in which the resource exists or will exist.";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "arn" = mkOverride 1002 null;
+        "partition" = mkOverride 1002 null;
+      };
+
+    };
+    "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplateStatusConditions" = {
 
       options = {
         "lastTransitionTime" = mkOption {
@@ -1941,6 +2700,32 @@ in
         );
         default = { };
       };
+      "iam.services.k8s.aws"."v1alpha1"."WorkloadIdentityProvider" = mkOption {
+        description = "WorkloadIdentityProvider is the Schema for the WorkloadIdentityProviders API";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProvider"
+              "workloadidentityproviders"
+              "WorkloadIdentityProvider"
+              "iam.services.k8s.aws"
+              "v1alpha1"
+          )
+        );
+        default = { };
+      };
+      "iam.services.k8s.aws"."v1alpha1"."WorkloadIdentityTemplate" = mkOption {
+        description = "WorkloadIdentityTemplate is the Schema for the WorkloadIdentityTemplates API";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplate"
+              "workloadidentitytemplates"
+              "WorkloadIdentityTemplate"
+              "iam.services.k8s.aws"
+              "v1alpha1"
+          )
+        );
+        default = { };
+      };
 
     }
     // {
@@ -2022,6 +2807,32 @@ in
         );
         default = { };
       };
+      "workloadIdentityProviders" = mkOption {
+        description = "WorkloadIdentityProvider is the Schema for the WorkloadIdentityProviders API";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "iam.services.k8s.aws.v1alpha1.WorkloadIdentityProvider"
+              "workloadidentityproviders"
+              "WorkloadIdentityProvider"
+              "iam.services.k8s.aws"
+              "v1alpha1"
+          )
+        );
+        default = { };
+      };
+      "workloadIdentityTemplates" = mkOption {
+        description = "WorkloadIdentityTemplate is the Schema for the WorkloadIdentityTemplates API";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "iam.services.k8s.aws.v1alpha1.WorkloadIdentityTemplate"
+              "workloadidentitytemplates"
+              "WorkloadIdentityTemplate"
+              "iam.services.k8s.aws"
+              "v1alpha1"
+          )
+        );
+        default = { };
+      };
 
     };
   };
@@ -2081,6 +2892,20 @@ in
         kind = "User";
         attrName = "iamUsers";
       }
+      {
+        name = "workloadidentityproviders";
+        group = "iam.services.k8s.aws";
+        version = "v1alpha1";
+        kind = "WorkloadIdentityProvider";
+        attrName = "workloadIdentityProviders";
+      }
+      {
+        name = "workloadidentitytemplates";
+        group = "iam.services.k8s.aws";
+        version = "v1alpha1";
+        kind = "WorkloadIdentityTemplate";
+        attrName = "workloadIdentityTemplates";
+      }
     ];
 
     resources = {
@@ -2097,6 +2922,12 @@ in
         mkAliasDefinitions
           options.resources."iamServiceLinkedRoles";
       "iam.services.k8s.aws"."v1alpha1"."User" = mkAliasDefinitions options.resources."iamUsers";
+      "iam.services.k8s.aws"."v1alpha1"."WorkloadIdentityProvider" =
+        mkAliasDefinitions
+          options.resources."workloadIdentityProviders";
+      "iam.services.k8s.aws"."v1alpha1"."WorkloadIdentityTemplate" =
+        mkAliasDefinitions
+          options.resources."workloadIdentityTemplates";
 
     };
 
@@ -2143,6 +2974,18 @@ in
         group = "iam.services.k8s.aws";
         version = "v1alpha1";
         kind = "User";
+        default.metadata.namespace = lib.mkDefault config.namespace;
+      }
+      {
+        group = "iam.services.k8s.aws";
+        version = "v1alpha1";
+        kind = "WorkloadIdentityProvider";
+        default.metadata.namespace = lib.mkDefault config.namespace;
+      }
+      {
+        group = "iam.services.k8s.aws";
+        version = "v1alpha1";
+        kind = "WorkloadIdentityTemplate";
         default.metadata.namespace = lib.mkDefault config.namespace;
       }
     ];
