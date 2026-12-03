@@ -6,7 +6,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "backblaze-as40401-prefixes";
-  version = "0-unstable-2026-10-28";
+  version = "0-unstable-2026-12-03";
 
   __structuredAttrs = true;
 
