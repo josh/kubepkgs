@@ -1,33 +1,33 @@
 {
-  "tag": "3.4.9-alpine",
-  "upstreamDigest": "sha256:ffa84b4c5b27c1d120340a90d2c1f4aa67c0fe4751903863d7253ef6249d4947",
-  "digest": "sha256:0153ae7292a7a311f88a446678a184fcd19db0bca8357fa6a7208b80dfa03360",
+  "tag": "3.5.0-alpine",
+  "upstreamDigest": "sha256:3d582482834d79c27172e8fcfb4ca8d1e5b083bb13ad0381a4015d4e4ec05ad9",
+  "digest": "sha256:84fb20bb3ba4f3c22563a94b26762832ba9444d19e539c9382929234434b9125",
   "manifests": [
-    "sha256:bacc6351f3a0e5aade7d1c7366b62476647ab93a06192e7b6f52c952530415fb",
-    "sha256:480c39ea8b45910c498c50d04d9fe3e8efec05e5c4dd806e9c86be92cde68504",
-    "sha256:1f49883b9eb458ef2f31ec019960df1c0de98c4b916ed9bd0da3ad870df8bda0",
-    "sha256:c1c02851e6da9c3667e2a767b801f91b44c7a18fb15457168f0a0583b4c2d8ad"
+    "sha256:41cf81b76e65af5947fb3f07361897a98022e3c45f526fb662bdb4731fd98536",
+    "sha256:107fa500914a7f7306115901a9096e21d5411c830fff2217f5bb2971cfe34848",
+    "sha256:89542ffacb24aa2f4c316e8bf37a2ab687f5abebce511942250ed9cd9476fcac",
+    "sha256:fa01c396331a82c9ab1e3a82becbceb9a5256daf9f0f350f26fff992194b17aa"
   ],
   "blobs": [
-    "sha256:c333f067f9dd4b887d46a01b699ccc40f8b6db9fb49d7dfaa9787e3b459dc358",
+    "sha256:7ca564a62dbfb83dc96a19b5f855943bcfaffddaa821c7b981d9c8bc5b873b94",
     "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-    "sha256:0fa36d130e9f4394af76d7da459bb11cfb1938dcb3ce14dcc60f2e7524e1d0b6",
-    "sha256:4f09fdf79b46cbcc1af6874c0623eeeed0cc983e2cbf9197fae9b897dc16825d",
-    "sha256:e6482b458e1eaf61a77c0e4636e1516916197600ec0ebb606f784eda9c90ee2a",
-    "sha256:a470b2c18ad9a6cc786fd5e93bb4bf30b7c4db4903bdc4e4eb22fbf2f5819c6a",
+    "sha256:188978ac9dc7a5f50a4f45482efd551b01d99a6c9c863bd5abfdf4f827819be1",
+    "sha256:34dd1e7454ab329b7f0da1d84be72eda5df8a8e73415d9486a1c00ec235e8839",
+    "sha256:882b199eff911e0189c27e2e144932aca57cb143ad08bc21483c5d0670f6de9a",
+    "sha256:e18f433b2f037bb14c33b1731e21ea1c540aea1f2dd052c47c0400b1ec0dc612",
     "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
-    "sha256:e18c229a45a3a2c1f30f49ce1057ad113ec05a852cc35076789d7c3a203a8f08",
-    "sha256:1f42ba06df0d3aca3f5aa1789231883afdb086fd8d3a944a7e4375d073cbf4b8",
-    "sha256:4be937325d4c87bec46caa0b35ef2a14bed8b3f363f823df07fc8605502be7ae",
-    "sha256:76269e81693d8ffefcc9b16dd55d7a7cc9c8f8b03a63821dfd9c1b64985ecead",
+    "sha256:447c6438d5451366dc0f916769a23d876bea60a72d0a82ea9f2632a2e2233f93",
+    "sha256:bad7e203e5ff764972a54195d6cfe42a0ceb44f11c73d45c9cd58e1b9f23d36f",
+    "sha256:c9e0b4c3fd95f5ed53e7f7c0d9f140bc4a979ffb560a035bace20654dcf2230b",
+    "sha256:83bb7fc9797200822ac663327e49b9742227842778cc860d5882f66daa1e6e01",
     "sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9",
-    "sha256:5f2bdaea125afc818138d6fc9849b1ad3b1bcf71d6c9ee080ddcc6d89a8639b6",
-    "sha256:2d986e0ea9dfe355e064dcaba17b53af803746474d6071e43b370282265066f7",
-    "sha256:d8a82e503dd5c70a8d3338a182593506bdcef00522571f6d384d8a1943fcfb18",
-    "sha256:ab11744d0a9ba1b47cbcf57ad22b62f0c064f500a80e2492bd39916267ccaeee",
-    "sha256:795eb705a15dcfbfa6313250cb63b3a340d7b76ebd6446bd26a614125bf70882",
-    "sha256:c472fe3084f77c051e5d54d904cc268f1e41cf86ae777d7d078ff2337b3348ad",
-    "sha256:41ea343c63e51448a2efb7a505ceed27dcc7daba88832fa3920ae4f100bba8bc"
+    "sha256:20eeed1f5ffd64e44b6e576446eac166ad7fcdfebba1addbe8c684a72f182e99",
+    "sha256:5eb93b8b0da377fad3c11b15afb9e3a47ce20fdfc4fdcb21cd438ef9da297b4c",
+    "sha256:64f2478f803e99b12034dc99e7b3108ef39cf6736e4f811aac0189874851fafb",
+    "sha256:559e69a17edbcea886854ca92a353323ad03ee08038059881ca5e88551a061ea",
+    "sha256:881a6afb3cc11e083cd340fb1e23e9d42c2a73a29244eb6cf025db71b3a3d1c4",
+    "sha256:45d5b0a160198325ea0bfcd8239d0266a2038f95003770aa5d8800ce7b820db0",
+    "sha256:1017d8a547301df11418d583d599042c44a3bdb482589c78d2c0a9c9229d8602"
   ],
   "index": {
     "manifests": [
@@ -36,13 +36,13 @@
           "com.docker.official-images.bashbrew.arch": "amd64",
           "org.opencontainers.image.base.digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
           "org.opencontainers.image.base.name": "alpine:3.24",
-          "org.opencontainers.image.created": "2026-11-30T21:37:21Z",
-          "org.opencontainers.image.revision": "6c71f78b9f09e6ad10edcd56f1c272a7913f16b3",
-          "org.opencontainers.image.source": "https://github.com/docker-library/haproxy.git#6c71f78b9f09e6ad10edcd56f1c272a7913f16b3:3.4/alpine",
+          "org.opencontainers.image.created": "2026-12-03T00:55:09Z",
+          "org.opencontainers.image.revision": "eebc49d8eae18f4a24fab2ef1fd3a0ba13316966",
+          "org.opencontainers.image.source": "https://github.com/docker-library/haproxy.git#eebc49d8eae18f4a24fab2ef1fd3a0ba13316966:3.5/alpine",
           "org.opencontainers.image.url": "https://hub.docker.com/_/haproxy",
-          "org.opencontainers.image.version": "3.4.9-alpine"
+          "org.opencontainers.image.version": "3.5.0-alpine"
         },
-        "digest": "sha256:bacc6351f3a0e5aade7d1c7366b62476647ab93a06192e7b6f52c952530415fb",
+        "digest": "sha256:41cf81b76e65af5947fb3f07361897a98022e3c45f526fb662bdb4731fd98536",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "amd64",
@@ -53,10 +53,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "amd64",
-          "vnd.docker.reference.digest": "sha256:bacc6351f3a0e5aade7d1c7366b62476647ab93a06192e7b6f52c952530415fb",
+          "vnd.docker.reference.digest": "sha256:41cf81b76e65af5947fb3f07361897a98022e3c45f526fb662bdb4731fd98536",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:480c39ea8b45910c498c50d04d9fe3e8efec05e5c4dd806e9c86be92cde68504",
+        "digest": "sha256:107fa500914a7f7306115901a9096e21d5411c830fff2217f5bb2971cfe34848",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
@@ -69,13 +69,13 @@
           "com.docker.official-images.bashbrew.arch": "arm64v8",
           "org.opencontainers.image.base.digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
           "org.opencontainers.image.base.name": "alpine:3.24",
-          "org.opencontainers.image.created": "2026-11-30T22:29:53Z",
-          "org.opencontainers.image.revision": "6c71f78b9f09e6ad10edcd56f1c272a7913f16b3",
-          "org.opencontainers.image.source": "https://github.com/docker-library/haproxy.git#6c71f78b9f09e6ad10edcd56f1c272a7913f16b3:3.4/alpine",
+          "org.opencontainers.image.created": "2026-12-03T00:56:55Z",
+          "org.opencontainers.image.revision": "eebc49d8eae18f4a24fab2ef1fd3a0ba13316966",
+          "org.opencontainers.image.source": "https://github.com/docker-library/haproxy.git#eebc49d8eae18f4a24fab2ef1fd3a0ba13316966:3.5/alpine",
           "org.opencontainers.image.url": "https://hub.docker.com/_/haproxy",
-          "org.opencontainers.image.version": "3.4.9-alpine"
+          "org.opencontainers.image.version": "3.5.0-alpine"
         },
-        "digest": "sha256:1f49883b9eb458ef2f31ec019960df1c0de98c4b916ed9bd0da3ad870df8bda0",
+        "digest": "sha256:89542ffacb24aa2f4c316e8bf37a2ab687f5abebce511942250ed9cd9476fcac",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "arm64",
@@ -87,10 +87,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "arm64v8",
-          "vnd.docker.reference.digest": "sha256:1f49883b9eb458ef2f31ec019960df1c0de98c4b916ed9bd0da3ad870df8bda0",
+          "vnd.docker.reference.digest": "sha256:89542ffacb24aa2f4c316e8bf37a2ab687f5abebce511942250ed9cd9476fcac",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:c1c02851e6da9c3667e2a767b801f91b44c7a18fb15457168f0a0583b4c2d8ad",
+        "digest": "sha256:fa01c396331a82c9ab1e3a82becbceb9a5256daf9f0f350f26fff992194b17aa",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
