@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://pkgs.tailscale.com/helmcharts";
   chart = "tailscale-operator";
-  version = "1.104.7";
-  hash = "sha256-kbEurwRbmkn0PKaHGdFmG/LZNUHK0bmwuO2NpnBCdY4=";
+  version = "1.106.3";
+  hash = "sha256-5h/phVpHf2+iwUNFjkXF0HgwoON0MrfLP8Y5q732f1s=";
 
   crds.file = ../../crds/tailscale-operator.nix;
 
