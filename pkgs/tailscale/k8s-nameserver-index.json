@@ -1,24 +1,24 @@
 {
-  "tag": "v1.106.3",
-  "upstreamDigest": "sha256:7cf63826ef5ae9abf7561c7bca7d568abc3409739e7a1435767ee85ff81df344",
-  "digest": "sha256:3a44a3a6a48d585525fd3da731fa67cfb6920090276bf284a290d65301387611",
+  "tag": "v1.106.4",
+  "upstreamDigest": "sha256:59c03000e275959119e5e5b115bee9cc7e3519b0af8d3d987e9612fd8a3cd01d",
+  "digest": "sha256:c05049b3f6922a5073e79a30cbbd61be4781468f4fc6f3ad1ae885e00b777a53",
   "manifests": [
-    "sha256:449dccec3a32df4aaa0431a411957774b2e056788ef94e4d48ccf62eba0bd8d2",
-    "sha256:5dfe4e462fcedf92877b237cd0d8e617390242a8c1875a7948103aeb544b5b6f"
+    "sha256:9e05e29e83837bde11f1b27231f50e81846210122390059219c640e8a923050b",
+    "sha256:774803cb655e0a4824073f78ea3d7f858e1c241a4facdf67345e34c129908a75"
   ],
   "blobs": [
-    "sha256:f447c4bc57f5d52cbda4029f9fc347ce91ac7c833342fa89ff147d35dfe50e94",
+    "sha256:c517bce1adabcc75f817c0c86c90e6d1a272f6ce42277016c1628dfb215a5ca8",
     "sha256:fea5b91588ca539ff8a89d7d5df6c6d65d6ab7bd89145ba57f32c302cf02ffbe",
     "sha256:1c8490ccbc03bd84b11c6d558e7f4cece6e4516ff9d9d95a9f8abecadd188654",
     "sha256:2d5bad989e43c1f26db1685cde1ccad26045f7773f6dcf4c68366dea6ed8e689",
     "sha256:6649c3704cc4380e035cd4d524da966a304b97034ebeb35961112ee9967cc532",
-    "sha256:e19205cd2ed22fcf14e9bb2fcc4fc8b90b77fd61bff2cbc981a70ec133252012",
-    "sha256:5ff882a491d5c8e30fbabc2f795815c36cb4e3336c323cdfbee6d74fb140dc6d",
+    "sha256:9ee9d13436017c171dbe1696f4f0ffde4558db6a2804f729f76acb4d4eb0be1f",
+    "sha256:72b3f1234999b72e4bb8d328a28ed85dcf0d9325ec93a7be3418e09f7aebb156",
     "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
     "sha256:dc81b6201df7343b8a7321895e1457f78593f52c82c25e7c2a051c80e190dd9e",
     "sha256:15425cf4c37f09b4d20c5a4edd9bf77d5e6846c843d123ce1ed6e54c667468ef",
     "sha256:e033cdb679ff0b6375f9731bfd903f665f0164a293319eac519d823214801926",
-    "sha256:73f0183c1a5b4e93a9e32f80e562ecbe40c889a240e02a4247b0a36d25b0b37b"
+    "sha256:4400504a8efbcf1ec43c1d8501824a4b35a2fa3435fe4894131e04b6a7dc2f27"
   ],
   "index": {
     "schemaVersion": 2,
@@ -27,7 +27,7 @@
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "size": 1502,
-        "digest": "sha256:449dccec3a32df4aaa0431a411957774b2e056788ef94e4d48ccf62eba0bd8d2",
+        "digest": "sha256:9e05e29e83837bde11f1b27231f50e81846210122390059219c640e8a923050b",
         "platform": {
           "architecture": "arm64",
           "os": "linux"
@@ -37,7 +37,7 @@
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "size": 1502,
-        "digest": "sha256:5dfe4e462fcedf92877b237cd0d8e617390242a8c1875a7948103aeb544b5b6f",
+        "digest": "sha256:774803cb655e0a4824073f78ea3d7f858e1c241a4facdf67345e34c129908a75",
         "platform": {
           "architecture": "amd64",
           "os": "linux"
@@ -47,11 +47,11 @@
     ],
     "annotations": {
       "org.opencontainers.image.authors": "Tailscale https://tailscale.com/",
-      "org.opencontainers.image.revision": "1ef2948369dc56d87a3c1cafcb10de9b9e7fe36c",
+      "org.opencontainers.image.revision": "e0edbdac684db5bf476e8a6021d3bc8b17737a93",
       "org.opencontainers.image.source": "https://github.com/tailscale/tailscale/blob/main/build_docker.sh",
       "org.opencontainers.image.url": "https://tailscale.com/docs/kubernetes-operator/egress/enable-magicdns-resolution",
       "org.opencontainers.image.vendor": "Tailscale",
-      "org.opencontainers.image.version": "1.106.3"
+      "org.opencontainers.image.version": "1.106.4"
     }
   }
 }
