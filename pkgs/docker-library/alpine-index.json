@@ -1,24 +1,24 @@
 {
-  "tag": "3.24.4",
-  "upstreamDigest": "sha256:93b41ef40b1677fce8fcc64ff4af09daddfacf5040afde618bc46c1e2d1cc7d4",
-  "digest": "sha256:59a8e08cf837d2da27882670f746a90150f0fd922f2e00c7a42a721f8e4b247f",
+  "tag": "3.25.0",
+  "upstreamDigest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+  "digest": "sha256:6a700e5249a71e7fcf832cbc60528c557a83dbddce6d12359c88a19321c19a8d",
   "manifests": [
-    "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
-    "sha256:7d08e6cd44b4e0c144e32a527544890794b73795ad1e8d60bfd8578e3eccf79d",
-    "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
-    "sha256:a6c23a452c7d7f36da4f4b7182df68f10e1beaa8e90e0cf65948abc2f039682c"
+    "sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+    "sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472",
+    "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
+    "sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da"
   ],
   "blobs": [
-    "sha256:3ea06e4cb95e726ea6c6cc4377570ac4c4050d78710004cbd631ca809daf7e8e",
-    "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
-    "sha256:0ae34b588cec145d749ed4af486aa27f38dc2afff4787696f6e935327e41204f",
-    "sha256:c35a7d82b8fa9d20b8bd2dc4185ab007ffaf5cc0b2a2a8c99b9c510d9b65ede5",
-    "sha256:86ff264fe568bb37a5441a99bf4620faecbf6095be7f43f3d076209594a51d7c",
-    "sha256:abbc135a7d3909a5eb6a56aac4c769cf15be025e3c9e226b8660f2b2b378158b",
-    "sha256:b90627b8f4292fd3cb63f0f27f0b11c37f04ba88ef3b78d4948ea0ace18c85e9",
-    "sha256:f34c337a9659de743c02592bb1cef59f708e3233933d4ade64b7e1c640c778b2",
-    "sha256:417332e4182ffbb69789e3de367505193aa991ab9f5d9543ac78a133b2fb3e0e",
-    "sha256:a1c67c46f05af072c7c7ca1d2047e070597154393f23298f37c6b00fe183dd61"
+    "sha256:444018b91268b305464e953ed17c2a36d0ef10f23f4a621e1f12a922272a73cd",
+    "sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b",
+    "sha256:9777a185c58592c6ca840ef200767ce0b6b2d23bddaec814fa23b917f6b3a4d8",
+    "sha256:06dcde07a92d13faf0c90c1191c3bb3140bbe947aeb38aa376628bedfdbb9699",
+    "sha256:468952b8c753822b0f3014f92d0a4e9c82b8e9df139dccc1b2da830a2cfd9d8c",
+    "sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999",
+    "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+    "sha256:a4f2f1a1d38ea2188f05e4fbb7885bbc03965e1ab938cff32c90a95a65971b97",
+    "sha256:f9bb1b4e8e518b967d010a9b62693720212d0b6f7cde3d760c0fc0657c7a5f96",
+    "sha256:bc9f99a646959cf3dacd15d745583651e58b4515e30277a5d41868795a4c6386"
   ],
   "index": {
     "manifests": [
@@ -26,13 +26,13 @@
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "amd64",
           "org.opencontainers.image.base.name": "scratch",
-          "org.opencontainers.image.created": "2026-11-05T18:00:01Z",
-          "org.opencontainers.image.revision": "0c9af76133a2dd9a31dedf3600e423087b29a879",
-          "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0c9af76133a2dd9a31dedf3600e423087b29a879:x86_64",
+          "org.opencontainers.image.created": "2026-12-04T01:25:33Z",
+          "org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+          "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:x86_64",
           "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
-          "org.opencontainers.image.version": "3.24.4"
+          "org.opencontainers.image.version": "3.25.0"
         },
-        "digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
+        "digest": "sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "amd64",
@@ -43,10 +43,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "amd64",
-          "vnd.docker.reference.digest": "sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b",
+          "vnd.docker.reference.digest": "sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:7d08e6cd44b4e0c144e32a527544890794b73795ad1e8d60bfd8578e3eccf79d",
+        "digest": "sha256:61f2e278060af17caaf45d54eb496fac2b484a4893fce82c1b6128688aeee472",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
@@ -58,13 +58,13 @@
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "arm64v8",
           "org.opencontainers.image.base.name": "scratch",
-          "org.opencontainers.image.created": "2026-11-05T18:00:09Z",
-          "org.opencontainers.image.revision": "0c9af76133a2dd9a31dedf3600e423087b29a879",
-          "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0c9af76133a2dd9a31dedf3600e423087b29a879:aarch64",
+          "org.opencontainers.image.created": "2026-12-04T01:26:01Z",
+          "org.opencontainers.image.revision": "a44d922fb68c01218a7bf6367a8b32b7099acfa9",
+          "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#a44d922fb68c01218a7bf6367a8b32b7099acfa9:aarch64",
           "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
-          "org.opencontainers.image.version": "3.24.4"
+          "org.opencontainers.image.version": "3.25.0"
         },
-        "digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+        "digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "arm64",
@@ -76,10 +76,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "arm64v8",
-          "vnd.docker.reference.digest": "sha256:1829893486be257df5049ab3b7fc95afbd0fc09d89803cbc580bda1ba5386b29",
+          "vnd.docker.reference.digest": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:a6c23a452c7d7f36da4f4b7182df68f10e1beaa8e90e0cf65948abc2f039682c",
+        "digest": "sha256:7d6422d8b3eb0fdd35caceccf4d59845f269cd46d316d73ff96f18064300a9da",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
