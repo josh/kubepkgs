@@ -1275,6 +1275,10 @@ let
     "operator.victoriametrics.com.v1.VLAgentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -1294,6 +1298,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -3645,6 +3650,10 @@ let
     "operator.victoriametrics.com.v1.VLClusterSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -3664,6 +3673,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -9953,6 +9963,10 @@ let
     "operator.victoriametrics.com.v1.VLSingleSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -9972,6 +9986,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -12632,6 +12647,10 @@ let
     "operator.victoriametrics.com.v1.VMAnomalySpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -12651,6 +12670,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -14193,6 +14213,10 @@ let
           description = "";
           type = (types.nullOr types.str);
         };
+        "tlsConfig" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfig"));
+        };
         "uiDefaultState" = mkOption {
           description = "";
           type = (types.nullOr types.str);
@@ -14208,8 +14232,227 @@ let
         "maxConcurrentTasks" = mkOverride 1002 null;
         "pathPrefix" = mkOverride 1002 null;
         "port" = mkOverride 1002 null;
+        "tlsConfig" = mkOverride 1002 null;
         "uiDefaultState" = mkOverride 1002 null;
         "useReaderConnectionSettings" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfig" = {
+
+      options = {
+        "ca" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCa")
+          );
+        };
+        "caFile" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "cert" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCert")
+          );
+        };
+        "certFile" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "insecureSkipVerify" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "keyFile" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "keySecret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigKeySecret")
+          );
+        };
+        "serverName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "ca" = mkOverride 1002 null;
+        "caFile" = mkOverride 1002 null;
+        "cert" = mkOverride 1002 null;
+        "certFile" = mkOverride 1002 null;
+        "insecureSkipVerify" = mkOverride 1002 null;
+        "keyFile" = mkOverride 1002 null;
+        "keySecret" = mkOverride 1002 null;
+        "serverName" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCa" = {
+
+      options = {
+        "configMap" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCaConfigMap")
+          );
+        };
+        "secret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCaSecret")
+          );
+        };
+      };
+
+      config = {
+        "configMap" = mkOverride 1002 null;
+        "secret" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCaConfigMap" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCaSecret" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCert" = {
+
+      options = {
+        "configMap" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCertConfigMap"
+            )
+          );
+        };
+        "secret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCertSecret")
+          );
+        };
+      };
+
+      config = {
+        "configMap" = mkOverride 1002 null;
+        "secret" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCertConfigMap" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigCertSecret" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMAnomalySpecServerTlsConfigKeySecret" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
       };
 
     };
@@ -15517,6 +15760,3404 @@ let
 
     };
     "operator.victoriametrics.com.v1.VMAnomalyStatusConditions" = {
+
+      options = {
+        "lastTransitionTime" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "lastUpdateTime" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "message" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMaxLength 32768 types.str));
+        };
+        "observedGeneration" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "reason" = mkOption {
+          description = "";
+          type = (types.withMaxLength 1024 (types.withMinLength 1 types.str));
+        };
+        "status" = mkOption {
+          description = "";
+          type = (
+            types.enum [
+              "True"
+              "False"
+              "Unknown"
+            ]
+          );
+        };
+        "type" = mkOption {
+          description = "";
+          type = (types.withMaxLength 316 types.str);
+        };
+      };
+
+      config = {
+        "message" = mkOverride 1002 null;
+        "observedGeneration" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimator" = {
+
+      options = {
+        "apiVersion" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "kind" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "metadata" = mkOption {
+          description = "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata";
+          type = (types.nullOr (globalSubmoduleOf "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"));
+        };
+        "spec" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpec"));
+        };
+        "status" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorStatus"));
+        };
+      };
+
+      config = {
+        "apiVersion" = mkOverride 1002 null;
+        "kind" = mkOverride 1002 null;
+        "metadata" = mkOverride 1002 null;
+        "spec" = mkOverride 1002 null;
+        "status" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpec" = {
+
+      options = {
+        "clusterDomainName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "componentVersion" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "imagePullSecrets" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey "operator.victoriametrics.com.v1.VMEstimatorSpecImagePullSecrets"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "managedMetadata" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecManagedMetadata")
+          );
+        };
+        "paused" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "select" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelect"));
+        };
+        "serviceAccountName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "storage" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorage"));
+        };
+        "streams" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStreams"))
+          );
+        };
+        "streamsConfigMap" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStreamsConfigMap")
+          );
+        };
+        "useStrictSecurity" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "clusterDomainName" = mkOverride 1002 null;
+        "componentVersion" = mkOverride 1002 null;
+        "imagePullSecrets" = mkOverride 1002 null;
+        "managedMetadata" = mkOverride 1002 null;
+        "paused" = mkOverride 1002 null;
+        "select" = mkOverride 1002 null;
+        "serviceAccountName" = mkOverride 1002 null;
+        "storage" = mkOverride 1002 null;
+        "streams" = mkOverride 1002 null;
+        "streamsConfigMap" = mkOverride 1002 null;
+        "useStrictSecurity" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecImagePullSecrets" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecManagedMetadata" = {
+
+      options = {
+        "annotations" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "annotations" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelect" = {
+
+      options = {
+        "affinity" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "configMaps" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "containers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "disableAutomountServiceAccountToken" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "disableSelfServiceScrape" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "dnsConfig" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "dnsPolicy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "enableServiceLinks" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "extraArgs" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "extraEnvs" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvs"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "extraEnvsFrom" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFrom")
+            )
+          );
+        };
+        "hostAliases" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectHostAliases")
+            )
+          );
+        };
+        "hostNetwork" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "host_aliases" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectHost_aliases")
+            )
+          );
+        };
+        "hpa" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "image" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectImage"));
+        };
+        "imagePullSecrets" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecSelectImagePullSecrets"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "initContainers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "livenessProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "logFormat" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "default"
+                "json"
+              ]
+            )
+          );
+        };
+        "logLevel" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "INFO"
+                "WARN"
+                "ERROR"
+                "FATAL"
+                "PANIC"
+              ]
+            )
+          );
+        };
+        "minReadySeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "networkPolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicy")
+          );
+        };
+        "nodeSelector" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "paused" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "podDisruptionBudget" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectPodDisruptionBudget"
+            )
+          );
+        };
+        "podMetadata" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectPodMetadata")
+          );
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "preStopSleepSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "priorityClassName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "readinessGates" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectReadinessGates")
+            )
+          );
+        };
+        "readinessProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "replicaCount" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "resources" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectResources")
+          );
+        };
+        "revisionHistoryLimitCount" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "rollingUpdate" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectRollingUpdate")
+          );
+        };
+        "runtimeClassName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "schedulerName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "secrets" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "securityContext" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "serviceScrapeSpec" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "serviceSpec" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectServiceSpec")
+          );
+        };
+        "startupProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "terminationGracePeriodSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "tolerations" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectTolerations")
+            )
+          );
+        };
+        "topologySpreadConstraints" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "updateStrategy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "Recreate"
+                "RollingUpdate"
+              ]
+            )
+          );
+        };
+        "useDefaultResources" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "useStrictSecurity" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "volumeMounts" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVolumeMounts"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "volumes" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "vpa" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpa"));
+        };
+      };
+
+      config = {
+        "affinity" = mkOverride 1002 null;
+        "configMaps" = mkOverride 1002 null;
+        "containers" = mkOverride 1002 null;
+        "disableAutomountServiceAccountToken" = mkOverride 1002 null;
+        "disableSelfServiceScrape" = mkOverride 1002 null;
+        "dnsConfig" = mkOverride 1002 null;
+        "dnsPolicy" = mkOverride 1002 null;
+        "enableServiceLinks" = mkOverride 1002 null;
+        "extraArgs" = mkOverride 1002 null;
+        "extraEnvs" = mkOverride 1002 null;
+        "extraEnvsFrom" = mkOverride 1002 null;
+        "hostAliases" = mkOverride 1002 null;
+        "hostNetwork" = mkOverride 1002 null;
+        "host_aliases" = mkOverride 1002 null;
+        "hpa" = mkOverride 1002 null;
+        "image" = mkOverride 1002 null;
+        "imagePullSecrets" = mkOverride 1002 null;
+        "initContainers" = mkOverride 1002 null;
+        "livenessProbe" = mkOverride 1002 null;
+        "logFormat" = mkOverride 1002 null;
+        "logLevel" = mkOverride 1002 null;
+        "minReadySeconds" = mkOverride 1002 null;
+        "networkPolicy" = mkOverride 1002 null;
+        "nodeSelector" = mkOverride 1002 null;
+        "paused" = mkOverride 1002 null;
+        "podDisruptionBudget" = mkOverride 1002 null;
+        "podMetadata" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "preStopSleepSeconds" = mkOverride 1002 null;
+        "priorityClassName" = mkOverride 1002 null;
+        "readinessGates" = mkOverride 1002 null;
+        "readinessProbe" = mkOverride 1002 null;
+        "replicaCount" = mkOverride 1002 null;
+        "resources" = mkOverride 1002 null;
+        "revisionHistoryLimitCount" = mkOverride 1002 null;
+        "rollingUpdate" = mkOverride 1002 null;
+        "runtimeClassName" = mkOverride 1002 null;
+        "schedulerName" = mkOverride 1002 null;
+        "secrets" = mkOverride 1002 null;
+        "securityContext" = mkOverride 1002 null;
+        "serviceScrapeSpec" = mkOverride 1002 null;
+        "serviceSpec" = mkOverride 1002 null;
+        "startupProbe" = mkOverride 1002 null;
+        "terminationGracePeriodSeconds" = mkOverride 1002 null;
+        "tolerations" = mkOverride 1002 null;
+        "topologySpreadConstraints" = mkOverride 1002 null;
+        "updateStrategy" = mkOverride 1002 null;
+        "useDefaultResources" = mkOverride 1002 null;
+        "useStrictSecurity" = mkOverride 1002 null;
+        "volumeMounts" = mkOverride 1002 null;
+        "volumes" = mkOverride 1002 null;
+        "vpa" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvs" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFrom" = {
+
+      options = {
+        "configMapRef" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFromConfigMapRef"
+            )
+          );
+        };
+        "prefix" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "secretRef" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFromSecretRef"
+            )
+          );
+        };
+      };
+
+      config = {
+        "configMapRef" = mkOverride 1002 null;
+        "prefix" = mkOverride 1002 null;
+        "secretRef" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFromConfigMapRef" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectExtraEnvsFromSecretRef" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectHostAliases" = {
+
+      options = {
+        "hostnames" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "ip" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "hostnames" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectHost_aliases" = {
+
+      options = {
+        "hostnames" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "ip" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "hostnames" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectImage" = {
+
+      options = {
+        "pullPolicy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "repository" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "tag" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "pullPolicy" = mkOverride 1002 null;
+        "repository" = mkOverride 1002 null;
+        "tag" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectImagePullSecrets" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicy" = {
+
+      options = {
+        "egress" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgress"
+              )
+            )
+          );
+        };
+        "ingress" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngress"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "egress" = mkOverride 1002 null;
+        "ingress" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgress" = {
+
+      options = {
+        "ports" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressPorts"
+              )
+            )
+          );
+        };
+        "to" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressTo"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "ports" = mkOverride 1002 null;
+        "to" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressPorts" = {
+
+      options = {
+        "endPort" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "protocol" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "endPort" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "protocol" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressTo" = {
+
+      options = {
+        "ipBlock" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToIpBlock"
+            )
+          );
+        };
+        "namespaceSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToNamespaceSelector"
+            )
+          );
+        };
+        "podSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToPodSelector"
+            )
+          );
+        };
+      };
+
+      config = {
+        "ipBlock" = mkOverride 1002 null;
+        "namespaceSelector" = mkOverride 1002 null;
+        "podSelector" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToIpBlock" = {
+
+      options = {
+        "cidr" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "except" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+      };
+
+      config = {
+        "except" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToNamespaceSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToNamespaceSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToNamespaceSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToPodSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToPodSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyEgressToPodSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngress" = {
+
+      options = {
+        "from" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFrom"
+              )
+            )
+          );
+        };
+        "ports" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressPorts"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "from" = mkOverride 1002 null;
+        "ports" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFrom" = {
+
+      options = {
+        "ipBlock" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromIpBlock"
+            )
+          );
+        };
+        "namespaceSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromNamespaceSelector"
+            )
+          );
+        };
+        "podSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromPodSelector"
+            )
+          );
+        };
+      };
+
+      config = {
+        "ipBlock" = mkOverride 1002 null;
+        "namespaceSelector" = mkOverride 1002 null;
+        "podSelector" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromIpBlock" = {
+
+      options = {
+        "cidr" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "except" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+      };
+
+      config = {
+        "except" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromNamespaceSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromNamespaceSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromNamespaceSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromPodSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromPodSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressFromPodSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectNetworkPolicyIngressPorts" = {
+
+      options = {
+        "endPort" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "protocol" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "endPort" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "protocol" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectPodDisruptionBudget" = {
+
+      options = {
+        "maxUnavailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "minAvailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "selectorLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "unhealthyPodEvictionPolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "IfHealthyBudget"
+                "AlwaysAllow"
+              ]
+            )
+          );
+        };
+      };
+
+      config = {
+        "maxUnavailable" = mkOverride 1002 null;
+        "minAvailable" = mkOverride 1002 null;
+        "selectorLabels" = mkOverride 1002 null;
+        "unhealthyPodEvictionPolicy" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectPodMetadata" = {
+
+      options = {
+        "annotations" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "annotations" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectReadinessGates" = {
+
+      options = {
+        "conditionType" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectResources" = {
+
+      options = {
+        "claims" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecSelectResourcesClaims"
+                "name"
+                [ "name" ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "limits" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "requests" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+      };
+
+      config = {
+        "claims" = mkOverride 1002 null;
+        "limits" = mkOverride 1002 null;
+        "requests" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectResourcesClaims" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "request" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "request" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectRollingUpdate" = {
+
+      options = {
+        "maxSurge" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "maxUnavailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+      };
+
+      config = {
+        "maxSurge" = mkOverride 1002 null;
+        "maxUnavailable" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectServiceSpec" = {
+
+      options = {
+        "metadata" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectServiceSpecMetadata"
+            )
+          );
+        };
+        "spec" = mkOption {
+          description = "";
+          type = types.attrs;
+        };
+        "useAsDefault" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "metadata" = mkOverride 1002 null;
+        "useAsDefault" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectServiceSpecMetadata" = {
+
+      options = {
+        "annotations" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "annotations" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectTolerations" = {
+
+      options = {
+        "effect" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "key" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "operator" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "tolerationSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "effect" = mkOverride 1002 null;
+        "key" = mkOverride 1002 null;
+        "operator" = mkOverride 1002 null;
+        "tolerationSeconds" = mkOverride 1002 null;
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVolumeMounts" = {
+
+      options = {
+        "bindMountOptions" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "mountPath" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "mountPropagation" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "readOnly" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "recursiveReadOnly" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "subPath" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "subPathExpr" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "bindMountOptions" = mkOverride 1002 null;
+        "mountPropagation" = mkOverride 1002 null;
+        "readOnly" = mkOverride 1002 null;
+        "recursiveReadOnly" = mkOverride 1002 null;
+        "subPath" = mkOverride 1002 null;
+        "subPathExpr" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpa" = {
+
+      options = {
+        "recommenders" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaRecommenders"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "resourcePolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicy")
+          );
+        };
+        "updatePolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaUpdatePolicy")
+          );
+        };
+      };
+
+      config = {
+        "recommenders" = mkOverride 1002 null;
+        "resourcePolicy" = mkOverride 1002 null;
+        "updatePolicy" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaRecommenders" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicy" = {
+
+      options = {
+        "containerPolicies" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPolicies"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "containerPolicies" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPolicies" = {
+
+      options = {
+        "containerName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "controlledResources" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "controlledValues" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "RequestsAndLimits"
+                "RequestsOnly"
+              ]
+            )
+          );
+        };
+        "maxAllowed" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "memoryAggregationIntervalCount" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "memoryAggregationIntervalSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "minAllowed" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "mode" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "Auto"
+                "Off"
+              ]
+            )
+          );
+        };
+        "oomBumpUpRatio" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "oomMinBumpUp" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "startupBoost" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPoliciesStartupBoost"
+            )
+          );
+        };
+      };
+
+      config = {
+        "containerName" = mkOverride 1002 null;
+        "controlledResources" = mkOverride 1002 null;
+        "controlledValues" = mkOverride 1002 null;
+        "maxAllowed" = mkOverride 1002 null;
+        "memoryAggregationIntervalCount" = mkOverride 1002 null;
+        "memoryAggregationIntervalSeconds" = mkOverride 1002 null;
+        "minAllowed" = mkOverride 1002 null;
+        "mode" = mkOverride 1002 null;
+        "oomBumpUpRatio" = mkOverride 1002 null;
+        "oomMinBumpUp" = mkOverride 1002 null;
+        "startupBoost" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPoliciesStartupBoost" =
+      {
+
+        options = {
+          "cpu" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPoliciesStartupBoostCpu"
+              )
+            );
+          };
+        };
+
+        config = {
+          "cpu" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaResourcePolicyContainerPoliciesStartupBoostCpu" =
+      {
+
+        options = {
+          "durationSeconds" = mkOption {
+            description = "";
+            type = (types.nullOr types.int);
+          };
+          "factor" = mkOption {
+            description = "";
+            type = (types.nullOr types.int);
+          };
+          "quantity" = mkOption {
+            description = "";
+            type = (types.nullOr (types.either types.int types.str));
+          };
+          "type" = mkOption {
+            description = "";
+            type = (
+              types.enum [
+                "Factor"
+                "Quantity"
+              ]
+            );
+          };
+        };
+
+        config = {
+          "durationSeconds" = mkOverride 1002 null;
+          "factor" = mkOverride 1002 null;
+          "quantity" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaUpdatePolicy" = {
+
+      options = {
+        "evictAfterOOMSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "evictionRequirements" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaUpdatePolicyEvictionRequirements"
+              )
+            )
+          );
+        };
+        "minReplicas" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "updateMode" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "Off"
+                "Initial"
+                "Recreate"
+                "InPlaceOrRecreate"
+                "InPlace"
+                "Auto"
+              ]
+            )
+          );
+        };
+      };
+
+      config = {
+        "evictAfterOOMSeconds" = mkOverride 1002 null;
+        "evictionRequirements" = mkOverride 1002 null;
+        "minReplicas" = mkOverride 1002 null;
+        "updateMode" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecSelectVpaUpdatePolicyEvictionRequirements" = {
+
+      options = {
+        "changeRequirement" = mkOption {
+          description = "";
+          type = (
+            types.enum [
+              "TargetHigherThanRequests"
+              "TargetLowerThanRequests"
+            ]
+          );
+        };
+        "resources" = mkOption {
+          description = "";
+          type = (types.listOf types.str);
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorage" = {
+
+      options = {
+        "affinity" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "configMaps" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "configReloadAuthKeySecret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloadAuthKeySecret"
+            )
+          );
+        };
+        "configReloaderExtraArgs" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "configReloaderImage" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "configReloaderImageTag" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "configReloaderResources" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloaderResources"
+            )
+          );
+        };
+        "containers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "disableAutomountServiceAccountToken" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "disableSelfServiceScrape" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "dnsConfig" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "dnsPolicy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "enableServiceLinks" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "extraArgs" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "extraEnvs" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvs"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "extraEnvsFrom" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFrom")
+            )
+          );
+        };
+        "hostAliases" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageHostAliases")
+            )
+          );
+        };
+        "hostNetwork" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "host_aliases" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageHost_aliases")
+            )
+          );
+        };
+        "image" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageImage"));
+        };
+        "imagePullSecrets" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecStorageImagePullSecrets"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "initContainers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "livenessProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "logFormat" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "default"
+                "json"
+              ]
+            )
+          );
+        };
+        "logLevel" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "INFO"
+                "WARN"
+                "ERROR"
+                "FATAL"
+                "PANIC"
+              ]
+            )
+          );
+        };
+        "minReadySeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "networkPolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicy")
+          );
+        };
+        "nodeSelector" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "paused" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "podDisruptionBudget" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStoragePodDisruptionBudget"
+            )
+          );
+        };
+        "podMetadata" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStoragePodMetadata")
+          );
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "preStopSleepSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "priorityClassName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "readinessGates" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageReadinessGates")
+            )
+          );
+        };
+        "readinessProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "replicaCount" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "resources" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageResources")
+          );
+        };
+        "revisionHistoryLimitCount" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "rollingUpdateStrategy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "rollingUpdateStrategyBehavior" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageRollingUpdateStrategyBehavior"
+            )
+          );
+        };
+        "runtimeClassName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "schedulerName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "secrets" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "securityContext" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "serviceScrapeSpec" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "serviceSpec" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageServiceSpec")
+          );
+        };
+        "startupProbe" = mkOption {
+          description = "";
+          type = (types.nullOr types.attrs);
+        };
+        "terminationGracePeriodSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "tolerations" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageTolerations")
+            )
+          );
+        };
+        "topologySpreadConstraints" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "useDefaultResources" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "useStrictSecurity" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "useVMConfigReloader" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "volumeMounts" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVolumeMounts"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "volumes" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.attrs));
+        };
+        "vpa" = mkOption {
+          description = "";
+          type = (types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpa"));
+        };
+      };
+
+      config = {
+        "affinity" = mkOverride 1002 null;
+        "configMaps" = mkOverride 1002 null;
+        "configReloadAuthKeySecret" = mkOverride 1002 null;
+        "configReloaderExtraArgs" = mkOverride 1002 null;
+        "configReloaderImage" = mkOverride 1002 null;
+        "configReloaderImageTag" = mkOverride 1002 null;
+        "configReloaderResources" = mkOverride 1002 null;
+        "containers" = mkOverride 1002 null;
+        "disableAutomountServiceAccountToken" = mkOverride 1002 null;
+        "disableSelfServiceScrape" = mkOverride 1002 null;
+        "dnsConfig" = mkOverride 1002 null;
+        "dnsPolicy" = mkOverride 1002 null;
+        "enableServiceLinks" = mkOverride 1002 null;
+        "extraArgs" = mkOverride 1002 null;
+        "extraEnvs" = mkOverride 1002 null;
+        "extraEnvsFrom" = mkOverride 1002 null;
+        "hostAliases" = mkOverride 1002 null;
+        "hostNetwork" = mkOverride 1002 null;
+        "host_aliases" = mkOverride 1002 null;
+        "image" = mkOverride 1002 null;
+        "imagePullSecrets" = mkOverride 1002 null;
+        "initContainers" = mkOverride 1002 null;
+        "livenessProbe" = mkOverride 1002 null;
+        "logFormat" = mkOverride 1002 null;
+        "logLevel" = mkOverride 1002 null;
+        "minReadySeconds" = mkOverride 1002 null;
+        "networkPolicy" = mkOverride 1002 null;
+        "nodeSelector" = mkOverride 1002 null;
+        "paused" = mkOverride 1002 null;
+        "podDisruptionBudget" = mkOverride 1002 null;
+        "podMetadata" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "preStopSleepSeconds" = mkOverride 1002 null;
+        "priorityClassName" = mkOverride 1002 null;
+        "readinessGates" = mkOverride 1002 null;
+        "readinessProbe" = mkOverride 1002 null;
+        "replicaCount" = mkOverride 1002 null;
+        "resources" = mkOverride 1002 null;
+        "revisionHistoryLimitCount" = mkOverride 1002 null;
+        "rollingUpdateStrategy" = mkOverride 1002 null;
+        "rollingUpdateStrategyBehavior" = mkOverride 1002 null;
+        "runtimeClassName" = mkOverride 1002 null;
+        "schedulerName" = mkOverride 1002 null;
+        "secrets" = mkOverride 1002 null;
+        "securityContext" = mkOverride 1002 null;
+        "serviceScrapeSpec" = mkOverride 1002 null;
+        "serviceSpec" = mkOverride 1002 null;
+        "startupProbe" = mkOverride 1002 null;
+        "terminationGracePeriodSeconds" = mkOverride 1002 null;
+        "tolerations" = mkOverride 1002 null;
+        "topologySpreadConstraints" = mkOverride 1002 null;
+        "useDefaultResources" = mkOverride 1002 null;
+        "useStrictSecurity" = mkOverride 1002 null;
+        "useVMConfigReloader" = mkOverride 1002 null;
+        "volumeMounts" = mkOverride 1002 null;
+        "volumes" = mkOverride 1002 null;
+        "vpa" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloadAuthKeySecret" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloaderResources" = {
+
+      options = {
+        "claims" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloaderResourcesClaims"
+                "name"
+                [ "name" ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "limits" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "requests" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+      };
+
+      config = {
+        "claims" = mkOverride 1002 null;
+        "limits" = mkOverride 1002 null;
+        "requests" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageConfigReloaderResourcesClaims" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "request" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "request" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvs" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFrom" = {
+
+      options = {
+        "configMapRef" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFromConfigMapRef"
+            )
+          );
+        };
+        "prefix" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "secretRef" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFromSecretRef"
+            )
+          );
+        };
+      };
+
+      config = {
+        "configMapRef" = mkOverride 1002 null;
+        "prefix" = mkOverride 1002 null;
+        "secretRef" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFromConfigMapRef" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageExtraEnvsFromSecretRef" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageHostAliases" = {
+
+      options = {
+        "hostnames" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "ip" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "hostnames" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageHost_aliases" = {
+
+      options = {
+        "hostnames" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "ip" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "hostnames" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageImage" = {
+
+      options = {
+        "pullPolicy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "repository" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "tag" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "pullPolicy" = mkOverride 1002 null;
+        "repository" = mkOverride 1002 null;
+        "tag" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageImagePullSecrets" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicy" = {
+
+      options = {
+        "egress" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgress"
+              )
+            )
+          );
+        };
+        "ingress" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngress"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "egress" = mkOverride 1002 null;
+        "ingress" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgress" = {
+
+      options = {
+        "ports" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressPorts"
+              )
+            )
+          );
+        };
+        "to" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressTo"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "ports" = mkOverride 1002 null;
+        "to" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressPorts" = {
+
+      options = {
+        "endPort" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "protocol" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "endPort" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "protocol" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressTo" = {
+
+      options = {
+        "ipBlock" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToIpBlock"
+            )
+          );
+        };
+        "namespaceSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToNamespaceSelector"
+            )
+          );
+        };
+        "podSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToPodSelector"
+            )
+          );
+        };
+      };
+
+      config = {
+        "ipBlock" = mkOverride 1002 null;
+        "namespaceSelector" = mkOverride 1002 null;
+        "podSelector" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToIpBlock" = {
+
+      options = {
+        "cidr" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "except" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+      };
+
+      config = {
+        "except" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToNamespaceSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToNamespaceSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToNamespaceSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToPodSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToPodSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyEgressToPodSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngress" = {
+
+      options = {
+        "from" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFrom"
+              )
+            )
+          );
+        };
+        "ports" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressPorts"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "from" = mkOverride 1002 null;
+        "ports" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFrom" = {
+
+      options = {
+        "ipBlock" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromIpBlock"
+            )
+          );
+        };
+        "namespaceSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromNamespaceSelector"
+            )
+          );
+        };
+        "podSelector" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromPodSelector"
+            )
+          );
+        };
+      };
+
+      config = {
+        "ipBlock" = mkOverride 1002 null;
+        "namespaceSelector" = mkOverride 1002 null;
+        "podSelector" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromIpBlock" = {
+
+      options = {
+        "cidr" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "except" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+      };
+
+      config = {
+        "except" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromNamespaceSelector" =
+      {
+
+        options = {
+          "matchExpressions" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                types.listOf (
+                  submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromNamespaceSelectorMatchExpressions"
+                )
+              )
+            );
+          };
+          "matchLabels" = mkOption {
+            description = "";
+            type = (types.nullOr (types.attrsOf types.str));
+          };
+        };
+
+        config = {
+          "matchExpressions" = mkOverride 1002 null;
+          "matchLabels" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromNamespaceSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromPodSelector" = {
+
+      options = {
+        "matchExpressions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromPodSelectorMatchExpressions"
+              )
+            )
+          );
+        };
+        "matchLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+      };
+
+      config = {
+        "matchExpressions" = mkOverride 1002 null;
+        "matchLabels" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressFromPodSelectorMatchExpressions" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "operator" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "values" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+        };
+
+        config = {
+          "values" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageNetworkPolicyIngressPorts" = {
+
+      options = {
+        "endPort" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "port" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "protocol" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "endPort" = mkOverride 1002 null;
+        "port" = mkOverride 1002 null;
+        "protocol" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStoragePodDisruptionBudget" = {
+
+      options = {
+        "maxUnavailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "minAvailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "selectorLabels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "unhealthyPodEvictionPolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "IfHealthyBudget"
+                "AlwaysAllow"
+              ]
+            )
+          );
+        };
+      };
+
+      config = {
+        "maxUnavailable" = mkOverride 1002 null;
+        "minAvailable" = mkOverride 1002 null;
+        "selectorLabels" = mkOverride 1002 null;
+        "unhealthyPodEvictionPolicy" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStoragePodMetadata" = {
+
+      options = {
+        "annotations" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "annotations" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageReadinessGates" = {
+
+      options = {
+        "conditionType" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageResources" = {
+
+      options = {
+        "claims" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecStorageResourcesClaims"
+                "name"
+                [ "name" ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "limits" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "requests" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+      };
+
+      config = {
+        "claims" = mkOverride 1002 null;
+        "limits" = mkOverride 1002 null;
+        "requests" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageResourcesClaims" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "request" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "request" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageRollingUpdateStrategyBehavior" = {
+
+      options = {
+        "maxUnavailable" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+      };
+
+      config = {
+        "maxUnavailable" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageServiceSpec" = {
+
+      options = {
+        "metadata" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageServiceSpecMetadata"
+            )
+          );
+        };
+        "spec" = mkOption {
+          description = "";
+          type = types.attrs;
+        };
+        "useAsDefault" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "metadata" = mkOverride 1002 null;
+        "useAsDefault" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageServiceSpecMetadata" = {
+
+      options = {
+        "annotations" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "annotations" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+        "name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageTolerations" = {
+
+      options = {
+        "effect" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "key" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "operator" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "tolerationSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "value" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "effect" = mkOverride 1002 null;
+        "key" = mkOverride 1002 null;
+        "operator" = mkOverride 1002 null;
+        "tolerationSeconds" = mkOverride 1002 null;
+        "value" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVolumeMounts" = {
+
+      options = {
+        "bindMountOptions" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "mountPath" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "mountPropagation" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "readOnly" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "recursiveReadOnly" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "subPath" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "subPathExpr" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "bindMountOptions" = mkOverride 1002 null;
+        "mountPropagation" = mkOverride 1002 null;
+        "readOnly" = mkOverride 1002 null;
+        "recursiveReadOnly" = mkOverride 1002 null;
+        "subPath" = mkOverride 1002 null;
+        "subPathExpr" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpa" = {
+
+      options = {
+        "recommenders" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              coerceAttrsOfSubmodulesToListByKey
+                "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaRecommenders"
+                "name"
+                [ ]
+            )
+          );
+          apply = attrsToList;
+        };
+        "resourcePolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicy")
+          );
+        };
+        "updatePolicy" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaUpdatePolicy")
+          );
+        };
+      };
+
+      config = {
+        "recommenders" = mkOverride 1002 null;
+        "resourcePolicy" = mkOverride 1002 null;
+        "updatePolicy" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaRecommenders" = {
+
+      options = {
+        "name" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicy" = {
+
+      options = {
+        "containerPolicies" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPolicies"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "containerPolicies" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPolicies" = {
+
+      options = {
+        "containerName" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "controlledResources" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "controlledValues" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "RequestsAndLimits"
+                "RequestsOnly"
+              ]
+            )
+          );
+        };
+        "maxAllowed" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "memoryAggregationIntervalCount" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "memoryAggregationIntervalSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "minAllowed" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf (types.either types.int types.str)));
+        };
+        "mode" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "Auto"
+                "Off"
+              ]
+            )
+          );
+        };
+        "oomBumpUpRatio" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "oomMinBumpUp" = mkOption {
+          description = "";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "startupBoost" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPoliciesStartupBoost"
+            )
+          );
+        };
+      };
+
+      config = {
+        "containerName" = mkOverride 1002 null;
+        "controlledResources" = mkOverride 1002 null;
+        "controlledValues" = mkOverride 1002 null;
+        "maxAllowed" = mkOverride 1002 null;
+        "memoryAggregationIntervalCount" = mkOverride 1002 null;
+        "memoryAggregationIntervalSeconds" = mkOverride 1002 null;
+        "minAllowed" = mkOverride 1002 null;
+        "mode" = mkOverride 1002 null;
+        "oomBumpUpRatio" = mkOverride 1002 null;
+        "oomMinBumpUp" = mkOverride 1002 null;
+        "startupBoost" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPoliciesStartupBoost" =
+      {
+
+        options = {
+          "cpu" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPoliciesStartupBoostCpu"
+              )
+            );
+          };
+        };
+
+        config = {
+          "cpu" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaResourcePolicyContainerPoliciesStartupBoostCpu" =
+      {
+
+        options = {
+          "durationSeconds" = mkOption {
+            description = "";
+            type = (types.nullOr types.int);
+          };
+          "factor" = mkOption {
+            description = "";
+            type = (types.nullOr types.int);
+          };
+          "quantity" = mkOption {
+            description = "";
+            type = (types.nullOr (types.either types.int types.str));
+          };
+          "type" = mkOption {
+            description = "";
+            type = (
+              types.enum [
+                "Factor"
+                "Quantity"
+              ]
+            );
+          };
+        };
+
+        config = {
+          "durationSeconds" = mkOverride 1002 null;
+          "factor" = mkOverride 1002 null;
+          "quantity" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaUpdatePolicy" = {
+
+      options = {
+        "evictAfterOOMSeconds" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "evictionRequirements" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaUpdatePolicyEvictionRequirements"
+              )
+            )
+          );
+        };
+        "minReplicas" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "updateMode" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "Off"
+                "Initial"
+                "Recreate"
+                "InPlaceOrRecreate"
+                "InPlace"
+                "Auto"
+              ]
+            )
+          );
+        };
+      };
+
+      config = {
+        "evictAfterOOMSeconds" = mkOverride 1002 null;
+        "evictionRequirements" = mkOverride 1002 null;
+        "minReplicas" = mkOverride 1002 null;
+        "updateMode" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStorageVpaUpdatePolicyEvictionRequirements" = {
+
+      options = {
+        "changeRequirement" = mkOption {
+          description = "";
+          type = (
+            types.enum [
+              "TargetHigherThanRequests"
+              "TargetLowerThanRequests"
+            ]
+          );
+        };
+        "resources" = mkOption {
+          description = "";
+          type = (types.listOf types.str);
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStreams" = {
+
+      options = {
+        "buckets" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "calculate_churn" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "filter" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "group_by" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "group_limit" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 1 types.int));
+        };
+        "hll_precision" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMaximum 18 (types.withMinimum 4 types.int)));
+        };
+        "hll_sparse" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "interval" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "labels" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.str));
+        };
+        "min_cardinality" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+      };
+
+      config = {
+        "buckets" = mkOverride 1002 null;
+        "calculate_churn" = mkOverride 1002 null;
+        "filter" = mkOverride 1002 null;
+        "group_by" = mkOverride 1002 null;
+        "group_limit" = mkOverride 1002 null;
+        "hll_precision" = mkOverride 1002 null;
+        "hll_sparse" = mkOverride 1002 null;
+        "interval" = mkOverride 1002 null;
+        "labels" = mkOverride 1002 null;
+        "min_cardinality" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorSpecStreamsConfigMap" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorStatus" = {
+
+      options = {
+        "conditions" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "operator.victoriametrics.com.v1.VMEstimatorStatusConditions")
+            )
+          );
+        };
+        "lastAppliedSpec" = mkOption {
+          description = "";
+          type = (types.nullOr types.unspecified);
+        };
+        "observedGeneration" = mkOption {
+          description = "";
+          type = (types.nullOr types.int);
+        };
+        "reason" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "updateStatus" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "conditions" = mkOverride 1002 null;
+        "lastAppliedSpec" = mkOverride 1002 null;
+        "observedGeneration" = mkOverride 1002 null;
+        "reason" = mkOverride 1002 null;
+        "updateStatus" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1.VMEstimatorStatusConditions" = {
 
       options = {
         "lastTransitionTime" = mkOption {
@@ -27724,6 +31365,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VLDistributedSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -27745,6 +31390,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -30005,6 +33651,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VLDistributedSpecVmauthSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -30028,6 +33678,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -30883,10 +34534,15 @@ let
               )
             );
           };
+          "headers" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
         };
 
         config = {
           "filters" = mkOverride 1002 null;
+          "headers" = mkOverride 1002 null;
         };
 
       };
@@ -33012,6 +36668,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VLDistributedSpecZoneCommonVlagentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -33035,6 +36695,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -35205,6 +38866,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VLDistributedSpecZonesVlagentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -35228,6 +38893,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -36529,6 +40195,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VMDistributedSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -36550,6 +40220,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -38810,6 +42481,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VMDistributedSpecVmauthSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -38833,6 +42508,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -39688,10 +43364,15 @@ let
               )
             );
           };
+          "headers" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
         };
 
         config = {
           "filters" = mkOverride 1002 null;
+          "headers" = mkOverride 1002 null;
         };
 
       };
@@ -42581,6 +46262,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VMDistributedSpecZoneCommonVmagentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -42604,6 +46289,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -45301,6 +48987,10 @@ let
     "operator.victoriametrics.com.v1alpha1.VMDistributedSpecZonesVmagentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -45324,6 +49014,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -49261,6 +52952,10 @@ let
     "operator.victoriametrics.com.v1beta1.VMAgentSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -49280,6 +52975,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -55021,6 +58717,10 @@ let
     "operator.victoriametrics.com.v1beta1.VMAlertSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -55040,6 +58740,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -64133,6 +67834,12 @@ let
           description = "";
           type = (types.nullOr (types.listOf types.str));
         };
+        "eventRecorder" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorder")
+          );
+        };
         "externalURL" = mkOption {
           description = "";
           type = (types.nullOr types.str);
@@ -64493,6 +68200,7 @@ let
         "enableServiceLinks" = mkOverride 1002 null;
         "enforcedNamespaceLabel" = mkOverride 1002 null;
         "enforcedTopRouteMatchers" = mkOverride 1002 null;
+        "eventRecorder" = mkOverride 1002 null;
         "externalURL" = mkOverride 1002 null;
         "extraArgs" = mkOverride 1002 null;
         "extraEnvs" = mkOverride 1002 null;
@@ -65137,6 +68845,1008 @@ let
 
       config = {
         "values" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorder" = {
+
+      options = {
+        "fileOutputs" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderFileOutputs"
+              )
+            )
+          );
+        };
+        "kafkaOutputs" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputs"
+              )
+            )
+          );
+        };
+        "stdoutOutput" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "webhookOutputs" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.listOf (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputs"
+              )
+            )
+          );
+        };
+      };
+
+      config = {
+        "fileOutputs" = mkOverride 1002 null;
+        "kafkaOutputs" = mkOverride 1002 null;
+        "stdoutOutput" = mkOverride 1002 null;
+        "webhookOutputs" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderFileOutputs" = {
+
+      options = {
+        "path" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = { };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputs" = {
+
+      options = {
+        "acks" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "none"
+                "leader"
+                "all"
+              ]
+            )
+          );
+        };
+        "brokers" = mkOption {
+          description = "";
+          type = (types.listOf types.str);
+        };
+        "bufferSize" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "clientID" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "compression" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "none"
+                "gzip"
+                "snappy"
+                "lz4"
+                "zstd"
+              ]
+            )
+          );
+        };
+        "format" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              types.enum [
+                "json"
+                "protobuf"
+              ]
+            )
+          );
+        };
+        "tlsConfig" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfig"
+            )
+          );
+        };
+        "topic" = mkOption {
+          description = "";
+          type = types.str;
+        };
+      };
+
+      config = {
+        "acks" = mkOverride 1002 null;
+        "bufferSize" = mkOverride 1002 null;
+        "clientID" = mkOverride 1002 null;
+        "compression" = mkOverride 1002 null;
+        "format" = mkOverride 1002 null;
+        "tlsConfig" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfig" = {
+
+      options = {
+        "ca_file" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "ca_secret_ref" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigCa_secret_ref"
+            )
+          );
+        };
+        "cert_file" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "cert_secret_ref" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigCert_secret_ref"
+            )
+          );
+        };
+        "insecure_skip_verify" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "key_file" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "key_secret_ref" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigKey_secret_ref"
+            )
+          );
+        };
+        "server_name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "ca_file" = mkOverride 1002 null;
+        "ca_secret_ref" = mkOverride 1002 null;
+        "cert_file" = mkOverride 1002 null;
+        "cert_secret_ref" = mkOverride 1002 null;
+        "insecure_skip_verify" = mkOverride 1002 null;
+        "key_file" = mkOverride 1002 null;
+        "key_secret_ref" = mkOverride 1002 null;
+        "server_name" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigCa_secret_ref" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigCert_secret_ref" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderKafkaOutputsTlsConfigKey_secret_ref" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputs" = {
+
+      options = {
+        "batch" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "batchFlushInterval" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "batchMaxBytes" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "batchMaxEvents" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "httpConfig" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfig"
+            )
+          );
+        };
+        "maxRetries" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "retryBackoff" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "timeout" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "url" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "urlSecret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsUrlSecret"
+            )
+          );
+        };
+        "workers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+      };
+
+      config = {
+        "batch" = mkOverride 1002 null;
+        "batchFlushInterval" = mkOverride 1002 null;
+        "batchMaxBytes" = mkOverride 1002 null;
+        "batchMaxEvents" = mkOverride 1002 null;
+        "httpConfig" = mkOverride 1002 null;
+        "maxRetries" = mkOverride 1002 null;
+        "retryBackoff" = mkOverride 1002 null;
+        "timeout" = mkOverride 1002 null;
+        "url" = mkOverride 1002 null;
+        "urlSecret" = mkOverride 1002 null;
+        "workers" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfig" = {
+
+      options = {
+        "authorization" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigAuthorization"
+            )
+          );
+        };
+        "basic_auth" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_auth"
+            )
+          );
+        };
+        "bearer_token_file" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "bearer_token_secret" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBearer_token_secret"
+            )
+          );
+        };
+        "follow_redirects" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "http_headers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.attrsOf types.attrs));
+        };
+        "noProxy" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "oauth2" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2"
+            )
+          );
+        };
+        "proxyConnectHeader" = mkOption {
+          description = "";
+          type = (types.nullOr (types.loaOf types.attrs));
+        };
+        "proxyFromEnvironment" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+        "proxyURL" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "tls_config" = mkOption {
+          description = "";
+          type = (
+            types.nullOr (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_config"
+            )
+          );
+        };
+      };
+
+      config = {
+        "authorization" = mkOverride 1002 null;
+        "basic_auth" = mkOverride 1002 null;
+        "bearer_token_file" = mkOverride 1002 null;
+        "bearer_token_secret" = mkOverride 1002 null;
+        "follow_redirects" = mkOverride 1002 null;
+        "http_headers" = mkOverride 1002 null;
+        "noProxy" = mkOverride 1002 null;
+        "oauth2" = mkOverride 1002 null;
+        "proxyConnectHeader" = mkOverride 1002 null;
+        "proxyFromEnvironment" = mkOverride 1002 null;
+        "proxyURL" = mkOverride 1002 null;
+        "tls_config" = mkOverride 1002 null;
+      };
+
+    };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigAuthorization" =
+      {
+
+        options = {
+          "credentials" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigAuthorizationCredentials"
+              )
+            );
+          };
+          "credentialsFile" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "type" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+        };
+
+        config = {
+          "credentials" = mkOverride 1002 null;
+          "credentialsFile" = mkOverride 1002 null;
+          "type" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigAuthorizationCredentials" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_auth" =
+      {
+
+        options = {
+          "password" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_authPassword"
+              )
+            );
+          };
+          "password_file" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "username" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_authUsername"
+              )
+            );
+          };
+        };
+
+        config = {
+          "password" = mkOverride 1002 null;
+          "password_file" = mkOverride 1002 null;
+          "username" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_authPassword" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBasic_authUsername" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigBearer_token_secret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2" =
+      {
+
+        options = {
+          "client_id" = mkOption {
+            description = "";
+            type = (
+              submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_id"
+            );
+          };
+          "client_secret" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_secret"
+              )
+            );
+          };
+          "client_secret_file" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "endpoint_params" = mkOption {
+            description = "";
+            type = (types.nullOr (types.attrsOf types.str));
+          };
+          "proxy_url" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "scopes" = mkOption {
+            description = "";
+            type = (types.nullOr (types.listOf types.str));
+          };
+          "tls_config" = mkOption {
+            description = "";
+            type = (types.nullOr types.unspecified);
+          };
+          "token_url" = mkOption {
+            description = "";
+            type = (types.withMinLength 1 types.str);
+          };
+        };
+
+        config = {
+          "client_secret" = mkOverride 1002 null;
+          "client_secret_file" = mkOverride 1002 null;
+          "endpoint_params" = mkOverride 1002 null;
+          "proxy_url" = mkOverride 1002 null;
+          "scopes" = mkOverride 1002 null;
+          "tls_config" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_id" =
+      {
+
+        options = {
+          "configMap" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_idConfigMap"
+              )
+            );
+          };
+          "secret" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_idSecret"
+              )
+            );
+          };
+        };
+
+        config = {
+          "configMap" = mkOverride 1002 null;
+          "secret" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_idConfigMap" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_idSecret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigOauth2Client_secret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_config" =
+      {
+
+        options = {
+          "ca" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCa"
+              )
+            );
+          };
+          "caFile" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "cert" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCert"
+              )
+            );
+          };
+          "certFile" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "insecureSkipVerify" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+          "keyFile" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "keySecret" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configKeySecret"
+              )
+            );
+          };
+          "serverName" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+        };
+
+        config = {
+          "ca" = mkOverride 1002 null;
+          "caFile" = mkOverride 1002 null;
+          "cert" = mkOverride 1002 null;
+          "certFile" = mkOverride 1002 null;
+          "insecureSkipVerify" = mkOverride 1002 null;
+          "keyFile" = mkOverride 1002 null;
+          "keySecret" = mkOverride 1002 null;
+          "serverName" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCa" =
+      {
+
+        options = {
+          "configMap" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCaConfigMap"
+              )
+            );
+          };
+          "secret" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCaSecret"
+              )
+            );
+          };
+        };
+
+        config = {
+          "configMap" = mkOverride 1002 null;
+          "secret" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCaConfigMap" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCaSecret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCert" =
+      {
+
+        options = {
+          "configMap" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCertConfigMap"
+              )
+            );
+          };
+          "secret" = mkOption {
+            description = "";
+            type = (
+              types.nullOr (
+                submoduleOf "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCertSecret"
+              )
+            );
+          };
+        };
+
+        config = {
+          "configMap" = mkOverride 1002 null;
+          "secret" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCertConfigMap" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configCertSecret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsHttpConfigTls_configKeySecret" =
+      {
+
+        options = {
+          "key" = mkOption {
+            description = "";
+            type = types.str;
+          };
+          "name" = mkOption {
+            description = "";
+            type = (types.nullOr types.str);
+          };
+          "optional" = mkOption {
+            description = "";
+            type = (types.nullOr types.bool);
+          };
+        };
+
+        config = {
+          "name" = mkOverride 1002 null;
+          "optional" = mkOverride 1002 null;
+        };
+
+      };
+    "operator.victoriametrics.com.v1beta1.VMAlertmanagerSpecEventRecorderWebhookOutputsUrlSecret" = {
+
+      options = {
+        "key" = mkOption {
+          description = "";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
       };
 
     };
@@ -69761,6 +74471,10 @@ let
     "operator.victoriametrics.com.v1beta1.VMAuthSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -69780,6 +74494,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -70616,10 +75331,15 @@ let
             )
           );
         };
+        "headers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
       };
 
       config = {
         "filters" = mkOverride 1002 null;
+        "headers" = mkOverride 1002 null;
       };
 
     };
@@ -71996,6 +76716,10 @@ let
     "operator.victoriametrics.com.v1beta1.VMClusterSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -72017,6 +76741,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -77821,10 +82546,6 @@ let
     "operator.victoriametrics.com.v1beta1.VMClusterSpecVmstorageVmBackup" = {
 
       options = {
-        "acceptEULA" = mkOption {
-          description = "";
-          type = (types.nullOr types.bool);
-        };
         "concurrency" = mkOption {
           description = "";
           type = (types.nullOr types.int);
@@ -77967,7 +82688,6 @@ let
       };
 
       config = {
-        "acceptEULA" = mkOverride 1002 null;
         "concurrency" = mkOverride 1002 null;
         "credentialsSecret" = mkOverride 1002 null;
         "customS3Endpoint" = mkOverride 1002 null;
@@ -105477,6 +110197,10 @@ let
     "operator.victoriametrics.com.v1beta1.VMSingleSpecLicense" = {
 
       options = {
+        "acceptEULA" = mkOption {
+          description = "";
+          type = (types.nullOr types.bool);
+        };
         "forceOffline" = mkOption {
           description = "";
           type = (types.nullOr types.bool);
@@ -105498,6 +110222,7 @@ let
       };
 
       config = {
+        "acceptEULA" = mkOverride 1002 null;
         "forceOffline" = mkOverride 1002 null;
         "key" = mkOverride 1002 null;
         "keyRef" = mkOverride 1002 null;
@@ -108486,10 +113211,6 @@ let
     "operator.victoriametrics.com.v1beta1.VMSingleSpecVmBackup" = {
 
       options = {
-        "acceptEULA" = mkOption {
-          description = "";
-          type = (types.nullOr types.bool);
-        };
         "concurrency" = mkOption {
           description = "";
           type = (types.nullOr types.int);
@@ -108624,7 +113345,6 @@ let
       };
 
       config = {
-        "acceptEULA" = mkOverride 1002 null;
         "concurrency" = mkOverride 1002 null;
         "credentialsSecret" = mkOverride 1002 null;
         "customS3Endpoint" = mkOverride 1002 null;
@@ -111087,10 +115807,15 @@ let
             types.nullOr (submoduleOf "operator.victoriametrics.com.v1beta1.VMUserSpecAccess_logFilters")
           );
         };
+        "headers" = mkOption {
+          description = "";
+          type = (types.nullOr (types.listOf types.str));
+        };
       };
 
       config = {
         "filters" = mkOverride 1002 null;
+        "headers" = mkOverride 1002 null;
       };
 
     };
@@ -111972,6 +116697,17 @@ in
         );
         default = { };
       };
+      "operator.victoriametrics.com"."v1"."VMEstimator" = mkOption {
+        description = "";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "operator.victoriametrics.com.v1.VMEstimator" "vmestimators" "VMEstimator"
+              "operator.victoriametrics.com"
+              "v1"
+          )
+        );
+        default = { };
+      };
       "operator.victoriametrics.com"."v1"."VTAgent" = mkOption {
         description = "";
         type = (
@@ -112376,6 +117112,17 @@ in
         );
         default = { };
       };
+      "vmEstimators" = mkOption {
+        description = "";
+        type = (
+          types.attrsOf (
+            submoduleForDefinition "operator.victoriametrics.com.v1.VMEstimator" "vmestimators" "VMEstimator"
+              "operator.victoriametrics.com"
+              "v1"
+          )
+        );
+        default = { };
+      };
       "vmNodeScrapes" = mkOption {
         description = "";
         type = (
@@ -112559,6 +117306,13 @@ in
         attrName = "vmAnomalyConfigs";
       }
       {
+        name = "vmestimators";
+        group = "operator.victoriametrics.com";
+        version = "v1";
+        kind = "VMEstimator";
+        attrName = "vmEstimators";
+      }
+      {
         name = "vtagents";
         group = "operator.victoriametrics.com";
         version = "v1";
@@ -112740,6 +117494,9 @@ in
       "operator.victoriametrics.com"."v1alpha1"."VMDistributed" =
         mkAliasDefinitions
           options.resources."vmDistributed";
+      "operator.victoriametrics.com"."v1"."VMEstimator" =
+        mkAliasDefinitions
+          options.resources."vmEstimators";
       "operator.victoriametrics.com"."v1beta1"."VMNodeScrape" =
         mkAliasDefinitions
           options.resources."vmNodeScrapes";
@@ -112800,6 +117557,12 @@ in
         group = "operator.victoriametrics.com";
         version = "v1";
         kind = "VMAnomalyConfig";
+        default.metadata.namespace = lib.mkDefault config.namespace;
+      }
+      {
+        group = "operator.victoriametrics.com";
+        version = "v1";
+        kind = "VMEstimator";
         default.metadata.namespace = lib.mkDefault config.namespace;
       }
       {
