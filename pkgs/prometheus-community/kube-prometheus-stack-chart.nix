@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://prometheus-community.github.io/helm-charts";
   chart = "kube-prometheus-stack";
-  version = "94.5.0";
-  hash = "sha256-MBkzsbTHwgmqVxSlwRUs4HRcnCG/Wa3CHe89+KwIqac=";
+  version = "94.6.0";
+  hash = "sha256-ilic0FBFM0usueNNyDoVQhX9fcNL1Ka//4HAoAO2PMA=";
 
   crds.file = ../../crds/kube-prometheus-stack.nix;
 
