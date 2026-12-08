@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://prometheus-community.github.io/helm-charts";
   chart = "prometheus-blackbox-exporter";
-  version = "12.1.0";
-  hash = "sha256-YIJXHke8BzIWH45DjPeHZe/Bg86q7ZH3THMziXxbaZA=";
+  version = "12.1.1";
+  hash = "sha256-U4sVyE15k02s8DHy2HcF8k91GcvVxjuQ33v84cpbr9E=";
 
   meta = {
     description = "Helm chart for the Prometheus blackbox exporter, probing endpoints over HTTP, TCP, DNS and ICMP";
