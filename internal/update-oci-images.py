@@ -56,6 +56,10 @@ class Result:
     message: str = ""
 
 
+class EmptyIndex(ValueError):
+    """Docker Hub can push a tag's index before any platform images land in it."""
+
+
 def log(message: str) -> None:
     print(message, file=sys.stderr)
 
@@ -196,6 +200,8 @@ def canonical_json(value) -> str:
 
 
 def trim_index(root: dict) -> dict:
+    if not root["manifests"]:
+        raise EmptyIndex("upstream index is empty")
     kept = {
         m["digest"]
         for m in root["manifests"]
@@ -417,6 +423,8 @@ def main(init_ref, lock_path, only, dry_run, push, write):
                 continue
             try:
                 applied.append(apply_image(result.image, result.latest, dry_run, push))
+            except EmptyIndex as err:
+                applied.append(Result(result.image, "skipped", result.latest, str(err)))
             except (ValueError, subprocess.CalledProcessError, OSError) as err:
                 applied.append(Result(result.image, "error", result.latest, str(err)))
             finally:
