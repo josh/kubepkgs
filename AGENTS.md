@@ -67,7 +67,7 @@ Order attributes by the build lifecycle:
 
 Most packages wrap an `internal/` builder and pass an attribute set instead of building a derivation themselves. Only the handful that fetch upstream YAML directly, or copy files out of a chart, call `mkDerivation` and follow the attribute order above.
 
-A `*-chart.nix` wrapping `kubepkgs.fetchhelm`: `pname` (only when it differs from the default `<chart>-chart`) → `url` → `chart` → `version` → `hash` → `ignoredVersions` → `crds` → `helmTestValues`/`helmTestArgs` → `meta`.
+A `*-chart.nix` wrapping `kubepkgs.fetchhelm`: `pname` (only when it differs from the default `<chart>-chart`) → `url` → `chart` → `version` → `hash` → `ignoredVersions` → `crds` → `helmTestValues`/`helmTestArgs` → `imagePlatforms` → `meta`.
 
 `crds` opts the chart into a committed CRD module: `file` is the generated module under the top-level `crds/`, and `values` is whatever its render needs. Generated modules never live under `pkgs/`, because every `pkgs/*/*.nix` is `callPackage`d and a module is not a derivation. `crds/` is excluded from `treefmt` because the generator emits parens `statix` would strip.
 
@@ -80,6 +80,8 @@ Setting `crds` adds a `tests.crds` drift check, so `nix flake check` fails when 
 A package whose CRDs come from upstream source rather than a chart opts in the same way by hand: `passthru.crds`, `passthru.crdModule`, `passthru.crdModuleGenerated` from `kubepkgs.buildCrdModule.fromCRD`, and `tests.crds` from `kubepkgs.checkCrdModule`. `talos-manifests` is the example. The `update-script` sweep regenerates its module and amends it into the version bump commit.
 
 `ignoredVersions` holds exact upstream versions that `update-helm-charts` must never select, for releases that are published but broken. Always comment why, and delete the entry once upstream is fixed — it is a pin against a known-bad release, not a permanent ceiling.
+
+`imagePlatforms` narrows the platforms `tests.images` requires of every image the chart renders, which default to `linux/amd64` and `linux/arm64`. Reach for it only when upstream publishes no arm64 image at all (Harbor's 2.15 images are amd64 only). Always comment why, and delete it once upstream ships the missing platform. An image published as a bare single-platform manifest is checked by the `os`/`architecture` in its config, because `crane --platform` accepts one for any platform it is asked about. An index is trusted by its platform entries, since some upstreams (descheduler, ACK) label their arm64 children's configs `amd64`.
 
 A `*-manifests.nix` wrapping `kubepkgs.renderHelmTemplate`: `pname` → `src` (the chart) → `chartName` → `helmArgs`/`helmValues` when the render needs them → `meta`. The helper supplies `version` from `src`, a `parse` test, and `meta.platforms`, so none of those are repeated at the call site.
 

@@ -16,6 +16,7 @@ args@{
   crds ? null,
   helmTestValues ? { },
   helmTestArgs ? [ ],
+  imagePlatforms ? null,
   meta ? { },
 }:
 let
@@ -116,10 +117,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       helmValues = helmTestValues;
       helmArgs = helmTestArgs;
     };
-    images = callPackage ./check-kube-images.nix {
-      src = finalAttrs.passthru.tests.render;
-      inherit pname version;
-    };
+    images = callPackage ./check-kube-images.nix (
+      {
+        src = finalAttrs.passthru.tests.render;
+        inherit pname version;
+      }
+      // lib.attrsets.optionalAttrs (imagePlatforms != null) { inherit imagePlatforms; }
+    );
   }
   // lib.attrsets.optionalAttrs (crds != null) {
     crds = callPackage ./check-crd-module.nix {

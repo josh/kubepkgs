@@ -7,6 +7,10 @@
   src,
   pname,
   version,
+  imagePlatforms ? [
+    "linux/amd64"
+    "linux/arm64"
+  ],
 }:
 stdenvNoCC.mkDerivation {
   inherit pname version;
@@ -15,11 +19,7 @@ stdenvNoCC.mkDerivation {
   __structuredAttrs = true;
 
   inherit src;
-
-  platforms = [
-    "linux/amd64"
-    "linux/arm64"
-  ];
+  platforms = imagePlatforms;
 
   outputHashAlgo = "sha256";
   outputHashMode = "flat";
@@ -40,8 +40,22 @@ stdenvNoCC.mkDerivation {
     fi
     readarray -t images <<<"$imagesRaw"
     for image in "''${images[@]}"; do
+      manifest=$(crane manifest "$image")
+      if yq -e 'has("manifests")' <<<"$manifest" >/dev/null; then
+        for platform in "''${platforms[@]}"; do
+          crane manifest --platform "$platform" "$image" >/dev/null
+        done
+        continue
+      fi
+      # --platform accepts a bare manifest for any platform, so read what its config says.
+      # Index children are left alone: some upstreams mislabel their configs, and runtimes
+      # select by the index's platform.
+      actual=$(crane config "$image" | yq -r '"\(.os)/\(.architecture)"')
       for platform in "''${platforms[@]}"; do
-        crane manifest --platform "$platform" "$image" >/dev/null
+        if [ "$actual" != "$platform" ]; then
+          echo "$image: wanted $platform, got $actual" >&2
+          exit 1
+        fi
       done
     done
     printf '%s %s ok\n' "$pname" "$version" >"$out"
