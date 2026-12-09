@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://helm.goharbor.io/";
   chart = "harbor";
-  version = "1.19.5";
-  hash = "sha256-N8/uKwlfHVwzyt2zwzxcM5cZ1qSxQ1DdrSRZvG9cljc=";
+  version = "1.20.0";
+  hash = "sha256-aoFulRm//3yU1oQHn+xXtUL/L3qea8SsLPxV4lw3GQ4=";
   # Harbor's 2.15 images are linux/amd64 only; 2.16 adds linux/arm64.
   imagePlatforms = [ "linux/amd64" ];
 
