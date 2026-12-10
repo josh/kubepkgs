@@ -1,30 +1,30 @@
 {
-  "tag": "v1.21.3",
-  "upstreamDigest": "sha256:3956e9b95a3c1803e5ae5db12d28b61f937faba753fcc50c3d068e08a1f0ecbe",
-  "digest": "sha256:c31e5c9c04e3e2ccabe496f6bbd52d6cc18b9e778807dab3d9f1bacc9b76da3b",
+  "tag": "v1.21.4",
+  "upstreamDigest": "sha256:d31dd93b3a2d5c8132398b7f946fb9e9b5683d7e5bd72335ee6eb28dd9e6e3a4",
+  "digest": "sha256:ffb3ef93c4f9759b60a9ef7c62caaf3fb87dbd8e2f90bcf65192bd8f9be24337",
   "manifests": [
-    "sha256:bf09f463b8cdeaed8db300c277f9adce7220e573e1ad64cd61cbd1801e26d9bc",
-    "sha256:6872cfe115b1e832429e2eddf224c35f57ad350ba6567a33895187897c44df5b"
+    "sha256:51ecaebbf6760c9b4862ea4be8594bd2866e8df36cdd008893d9f820f154974a",
+    "sha256:7cacaa05b68240cec936d111c7ad709ab5f9600eed4983ba2e4943a2bd8b939f"
   ],
   "blobs": [
-    "sha256:9deea40e90c681681910ca736ab683f75e6124365eb4474b370ae3641eef57f6",
+    "sha256:9e89bc63a131e2dfab57195862212cf9f343803195170325296bd64b98bf7ce2",
     "sha256:ecbcb1b4ae2f2cd98ef965a3a9417e89aeaaec3ae58b452e6285022a8acef549",
     "sha256:8a4d805c643388756288f7494d27c9a564ab636b42edafe0a2bdbae6148809eb",
-    "sha256:412ecccf0dfe0076878bde14073e721b2adeb31de279cecf6e2c3e5885eddabb",
-    "sha256:bfb720e0328a653a3517622f8f4299ace31cf3cc41ba66ab323856d237e92937",
-    "sha256:57efb632d426ba039204c06f5d4bdb78406fabe29b3d41994f08622c3a3d3f48",
-    "sha256:17ad09d4c95fd36d7456238949a9c64b650c6f1d49fecd15be9fd2438643fd94",
-    "sha256:3d9b3f00bc3f7f2f3413bed6eb1cba27d68b81ed90bed222c2b1f32fb84460cd",
-    "sha256:d4ad1bfbfe97c5ddc6d8b04e5e6644ccd13e210521b1b7b77cf2ac9c6b75cdd7",
-    "sha256:6b3c869f23f3d2d4859a0a1c14a06f59af5fcb63ceb2adb66b304df0895065c3",
+    "sha256:ac9d51c5281b53a2073889ac8e73ddf0612be0112fd7786943379d4ebd98547c",
+    "sha256:dc0efe803ec697702ca23147a834be1d68be63a0fea8a8c8122e43f26093a2ec",
+    "sha256:8d2c5cdba1a36a04536498f69d0327953a08928756b816d6b3d1afbe101fac3e",
+    "sha256:f3a2633cfbc727a21f82dc64f92af1744321ae6fb2003c4723c8eaf5104b6232",
+    "sha256:dda2ade107cfa90bec3259c44ddcbd21d328ae93b88fc14b26c55a41f98b73e4",
+    "sha256:fc5f8fdb5ea8e89e5a81b776584abd53334b6afb30e934e5d0d8e395385e37aa",
+    "sha256:1a69a4c27de10f6f2bd8d77b1609cfa163128b2bb5c80be014eca42fd4e50ec4",
     "sha256:c18ec1a874098a6f656127f3365e40f1c15d6a775810e63c0da1e0dd23ccc829",
     "sha256:cee2b2dd42e42326c61bb86479df88a25519c5d0ba55cf484ea2bab04f2f0a96",
-    "sha256:ebd727fe9e08126a8c720616880447256c312a6ea8f28a35086b5c4f632477be",
-    "sha256:b536b404db6e7977c0a13aa921af46cb667bec08281fd08ec07fe230f6ca9ad3",
-    "sha256:40b2492b53a2b9784a34b671d2545fe0599a04fc694abb27daaf634753845684",
-    "sha256:511aabbfe070433b8fed65b779c0512fbd9b99e020b6cdfe547f308fcc87bda8",
-    "sha256:81d1ff7c0463ce80e5cc04846066b3114b649d77d77255a27fc1d4b8b22f56ac",
-    "sha256:09fe26fc494c1e5b8dab6526bdd3e17661d25ee52a4b651b72ad6743f70ee087"
+    "sha256:7a6175145e37022d51108f341fdb8a07bb2eaa9d3f72716f2f0e14994cb93a7f",
+    "sha256:70409c80f96e5937eded3b15a3e6c9a3f48485189d7ab248e41cbd7fa50de5dd",
+    "sha256:f878b51d6323a9bfcc23e8b459e30daec5a4c364dc0cd724c5547ee424641d61",
+    "sha256:8377e1456def0b7307ed40110dc964926f3221a373192a567c144c7af2fee1ed",
+    "sha256:64f4cbbb386044059a8adebc7e13f1b26c4b54419fd13836e572279e60f8d690",
+    "sha256:31f7c46ddac41b3592fcaa676c118460010e6ee82f00cf3af8641b63109b9c25"
   ],
   "index": {
     "schemaVersion": 2,
@@ -32,7 +32,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
-        "digest": "sha256:bf09f463b8cdeaed8db300c277f9adce7220e573e1ad64cd61cbd1801e26d9bc",
+        "digest": "sha256:51ecaebbf6760c9b4862ea4be8594bd2866e8df36cdd008893d9f820f154974a",
         "size": 2004,
         "platform": {
           "architecture": "amd64",
@@ -41,7 +41,7 @@
       },
       {
         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
-        "digest": "sha256:6872cfe115b1e832429e2eddf224c35f57ad350ba6567a33895187897c44df5b",
+        "digest": "sha256:7cacaa05b68240cec936d111c7ad709ab5f9600eed4983ba2e4943a2bd8b939f",
         "size": 2004,
         "platform": {
           "architecture": "arm64",
