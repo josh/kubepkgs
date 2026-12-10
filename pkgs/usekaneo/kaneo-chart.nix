@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "oci://ghcr.io/usekaneo/charts/kaneo";
   chart = "kaneo";
-  version = "2.50.0";
-  hash = "sha256-6pKWQNqi2Fdvi6TEAaxpBQj4uD9ZO3KrvCEEktahOxU=";
+  version = "2.52.0";
+  hash = "sha256-x553DO0ylxI3ju2p+dPorSoWJChz1i1VT9pjkiRn/Us=";
 
   helmTestValues = {
     kaneo.env = {
