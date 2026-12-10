@@ -1,16 +1,16 @@
 {
-  "tag": "1.30.2",
-  "upstreamDigest": "sha256:f96f6be3d81ec93819b443c665c575c609342fca840df90d4d87dae314a5b913",
-  "digest": "sha256:84fc1b7e618b34bfc973b2187fc233cfcbf8b21e328b9a86361cdce9ac5c4175",
+  "tag": "1.31.0",
+  "upstreamDigest": "sha256:6ed63fb1eabc68487e1abdc5ca70973ccb8caced885f887a8953f0260ca9293e",
+  "digest": "sha256:a98a9ff80f1f67d785bdbfac38c8bb47b95d34c9424ed4541b11194b7d5c8129",
   "manifests": [
-    "sha256:7172ea6acc90b0af204e513ee7b5f05fb04a44dcf96a8666655de88511758d7f",
-    "sha256:9be85561bd93beb1dfac8c1976562b4acb6585c9b58c0dfd5169fba8d6b85807",
-    "sha256:e0137f07bf02c74a6c205a3c16d23dbe1bb4d3f9ecd6c13d90f77b910c2738d9",
-    "sha256:a64d6a6945aa6c6eed5466e832b3d8f61c97ca49f94045774c1b2ea0faf8a145"
+    "sha256:4bdeaa816d16a2f762505ed08420ce4d91c63cf1f8713c487661d7be58c757b6",
+    "sha256:483c599484a450ea8a57e61e22caca90e9beff603c5d944c15c3358192b57e60",
+    "sha256:a52b409c99b7d782c27e428a06a6e7698df586b48b93f813d93041c0a1e1a1c7",
+    "sha256:5972c35ef5b8766f340afc600868ccbe6c24316029168a6c74f9df65c0b75479"
   ],
   "blobs": [
-    "sha256:632742937d9681bbeb5f2cdc67579663d92d0314ee20b4239f58aab068068f07",
-    "sha256:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+    "sha256:4aedf138d8543ed8c8c83733ae7be85672a5f5a5ed45580c91b03e103d89bbf6",
+    "sha256:47022ed985f76a5fc9035a24238b283fb1b3e1e27bee9de15b134cdbb39bcfea",
     "sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
     "sha256:fc4330146a1cc76e06ce6def693f5da42c16e2615be6f49e1ea5b6e249ff8262",
     "sha256:777e9d0975e474519f4f14ff87e547cbb8f9fff4cfc4f1a147ac81906880e503",
@@ -23,19 +23,19 @@
     "sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
     "sha256:c3c9c2f21e6c3293a061cee538a81f4cb29ea224f43d075750ec702b923b77d7",
     "sha256:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0",
-    "sha256:d907fdc118159a9a75ff3bce5b51903ad72099db0db8f456203e7fb784caaa0f",
-    "sha256:e1971d9f4e0664f2d75874a56d54b7b1805e807e793a35e18d6c133231407549",
-    "sha256:7eea658b7e5758607508b3e553683483d2600b504bb84c9df8db22041945e534",
-    "sha256:6b2d659e0ad2c28d23bdd392f90ea0c71df74ebe99281d01c34099a5364b322a",
-    "sha256:43724c0c1833387801c36a508ba8293151f97195e7ae5cf3b9aa99fc87284b0f",
-    "sha256:401d177fd1e8a1e0d7a48139788d026e9a2e919ccb122bedd110ac7cf351f53e",
+    "sha256:a9d74be3087233e67546d870648d52abbfaa5ee1ec8a901c6ff5e729b12ecc2b",
+    "sha256:c742db2dba2f4f227aa4e6c8311b463a66d2ba639229f80aeeda0c9d689bb39a",
+    "sha256:2d61759c40961a889eca6af866a1fe0e396b75f4940ec98c4523a3549ad406d8",
+    "sha256:712df2c0dc4399a52232d7d1449e7f6d4a63be1eb0ef954616a3278c4ce76bc2",
+    "sha256:061a5aa8cf9f3bcb8f90dabcb4c31efd603668bda217f27ac9fde5fa83654026",
+    "sha256:51e6e4c56634f5c3470c8eccf503409d2fedd4af67c64c1dc051553803bcda89",
     "sha256:5689407c3340e75a085703d3366e55b6105152a2574d971cb884f24228292c1d",
-    "sha256:4b121840ee75b3c90400113e7e6b4ea01608ef2ae06ae2a8767cd98d634e4cf9",
+    "sha256:c9df1c71ec9702e0dc996935db0ea1f0a4790124b93a6028615bb49f55dbd20b",
     "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "sha256:06b994df6650121bf9cdb7d8e82c7b82a53e51f0d574e5c421c58a091b682298",
-    "sha256:a2717ac536508f61dbe2596ae266941dab1260c2da810273f165ab9a380e2b1f",
-    "sha256:7b9bcc86288c6d3ff369540d335459dbe4ee480285c1162376aff47c20d37152",
-    "sha256:43e64aa1da714e305c550b55b70709b7b6a4b6af55abe08253d0e9c1a29aa114"
+    "sha256:bc3a4aa6d457ac1c973dc5ff0d2220bbe7aed8cb529074de6b64936f01c77acb",
+    "sha256:b6eb5f6e91d7f25ade98ff27315ca103594ff234eda45a89ffcf59e69c1e2fdd",
+    "sha256:45d3cb313310837bfd08753ef57500bf4a068efa0e66fad10c040e8efdb45ed1",
+    "sha256:b36ceb8fab5fa0fa429ea50dd11994a11317e22b800a80f7b7923ae56adfc688"
   ],
   "index": {
     "schemaVersion": 2,
@@ -43,7 +43,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:7172ea6acc90b0af204e513ee7b5f05fb04a44dcf96a8666655de88511758d7f",
+        "digest": "sha256:4bdeaa816d16a2f762505ed08420ce4d91c63cf1f8713c487661d7be58c757b6",
         "size": 4600,
         "platform": {
           "architecture": "amd64",
@@ -52,7 +52,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:9be85561bd93beb1dfac8c1976562b4acb6585c9b58c0dfd5169fba8d6b85807",
+        "digest": "sha256:483c599484a450ea8a57e61e22caca90e9beff603c5d944c15c3358192b57e60",
         "size": 4600,
         "platform": {
           "architecture": "arm64",
@@ -61,10 +61,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:e0137f07bf02c74a6c205a3c16d23dbe1bb4d3f9ecd6c13d90f77b910c2738d9",
+        "digest": "sha256:a52b409c99b7d782c27e428a06a6e7698df586b48b93f813d93041c0a1e1a1c7",
         "size": 1111,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:7172ea6acc90b0af204e513ee7b5f05fb04a44dcf96a8666655de88511758d7f",
+          "vnd.docker.reference.digest": "sha256:4bdeaa816d16a2f762505ed08420ce4d91c63cf1f8713c487661d7be58c757b6",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -74,10 +74,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:a64d6a6945aa6c6eed5466e832b3d8f61c97ca49f94045774c1b2ea0faf8a145",
+        "digest": "sha256:5972c35ef5b8766f340afc600868ccbe6c24316029168a6c74f9df65c0b75479",
         "size": 1111,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:9be85561bd93beb1dfac8c1976562b4acb6585c9b58c0dfd5169fba8d6b85807",
+          "vnd.docker.reference.digest": "sha256:483c599484a450ea8a57e61e22caca90e9beff603c5d944c15c3358192b57e60",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -88,18 +88,18 @@
     ],
     "annotations": {
       "org.opencontainers.image.authors": "The CloudNativePG Contributors",
-      "org.opencontainers.image.base.digest": "sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931",
-      "org.opencontainers.image.base.name": "gcr.io/distroless/static-debian13:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931",
-      "org.opencontainers.image.created": "2026-11-17T11:37:40Z",
+      "org.opencontainers.image.base.digest": "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+      "org.opencontainers.image.base.name": "gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5",
+      "org.opencontainers.image.created": "2026-12-10T11:32:09Z",
       "org.opencontainers.image.description": "This Docker image contains CloudNativePG Operator.",
       "org.opencontainers.image.documentation": "https://cloudnative-pg.io/docs/",
       "org.opencontainers.image.licenses": "Apache-2.0",
-      "org.opencontainers.image.revision": "30cca36d3",
+      "org.opencontainers.image.revision": "54fbfc4b2",
       "org.opencontainers.image.source": "https://github.com/cloudnative-pg/cloudnative-pg",
       "org.opencontainers.image.title": "CloudNativePG Operator",
       "org.opencontainers.image.url": "https://github.com/cloudnative-pg/cloudnative-pg",
       "org.opencontainers.image.vendor": "The CloudNativePG Contributors",
-      "org.opencontainers.image.version": "1.30.2"
+      "org.opencontainers.image.version": "1.31.0"
     }
   }
 }
