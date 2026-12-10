@@ -984,6 +984,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -991,6 +1008,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -1770,7 +1788,7 @@ let
           apply = attrsToList;
         };
         "metadataFilters" = mkOption {
-          description = "Filters based on the object's metadata";
+          description = "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.";
           type = (
             types.nullOr (
               coerceAttrsOfSubmodulesToListByKey "ceph.rook.io.v1.CephBucketNotificationSpecFilterMetadataFilters"
@@ -1781,7 +1799,7 @@ let
           apply = attrsToList;
         };
         "tagFilters" = mkOption {
-          description = "Filters based on the object's tags";
+          description = "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.";
           type = (
             types.nullOr (
               coerceAttrsOfSubmodulesToListByKey "ceph.rook.io.v1.CephBucketNotificationSpecFilterTagFilters"
@@ -4008,11 +4026,11 @@ let
 
       options = {
         "machineDisruptionBudgetNamespace" = mkOption {
-          description = "Deprecated. Namespace to look for MDBs by the machineDisruptionBudgetController";
+          description = "NOT IMPLEMENTED: This setting has no effect.";
           type = (types.nullOr types.str);
         };
         "manageMachineDisruptionBudgets" = mkOption {
-          description = "Deprecated. This enables management of machinedisruptionbudgets.";
+          description = "NOT IMPLEMENTED: This setting has no effect.";
           type = (types.nullOr types.bool);
         };
         "managePodBudgets" = mkOption {
@@ -4024,7 +4042,7 @@ let
           type = (types.nullOr types.int);
         };
         "pgHealthCheckTimeout" = mkOption {
-          description = "DEPRECATED: PGHealthCheckTimeout is no longer implemented";
+          description = "NOT IMPLEMENTED: This setting has no effect.";
           type = (types.nullOr types.int);
         };
         "pgHealthyRegex" = mkOption {
@@ -5182,6 +5200,14 @@ let
           description = "Interval determines prometheus scrape interval";
           type = (types.nullOr types.str);
         };
+        "metricRelabelings" = mkOption {
+          description = "MetricRelabelings are metric relabeling rules applied to the samples scraped by the mgr\nand Ceph exporter ServiceMonitors. As with Relabelings, one invalid rule stops the\nscraping of both ServiceMonitors.";
+          type = (
+            types.nullOr (
+              types.listOf (submoduleOf "ceph.rook.io.v1.CephClusterSpecMonitoringMetricRelabelings")
+            )
+          );
+        };
         "metricsDisabled" = mkOption {
           description = "Whether to disable the metrics reported by Ceph. If false, the prometheus mgr module and Ceph exporter are enabled.\nIf true, the prometheus mgr module and Ceph exporter are both disabled. Default is false.";
           type = (types.nullOr types.bool);
@@ -5193,6 +5219,16 @@ let
         "port" = mkOption {
           description = "Port is the prometheus server port";
           type = (types.nullOr (types.withMaximum 65535 (types.withMinimum 0 types.int)));
+        };
+        "relabelings" = mkOption {
+          description = "Relabelings are target relabeling rules for the mgr and Ceph exporter ServiceMonitors.\nThey are appended after Rook's own relabeling rules, so they can override labels that\nRook sets, such as the cluster label. When relabeling cluster, keep the value unique per\nCephCluster if several CephClusters share a Prometheus or its alert rules, for example by\nincluding the namespace, because Rook's alert rules use cluster to tell CephClusters apart.\nprometheus-operator ignores a ServiceMonitor that carries a rule it rejects, so one invalid\nrule stops the scraping of both ServiceMonitors.";
+          type = (
+            types.nullOr (types.listOf (submoduleOf "ceph.rook.io.v1.CephClusterSpecMonitoringRelabelings"))
+          );
+        };
+        "scrapeClass" = mkOption {
+          description = "ScrapeClass is the scrape class of the mgr and Ceph exporter ServiceMonitors. It must\nname a scrape class defined on every Prometheus resource that selects the ServiceMonitors;\na Prometheus that does not define it ignores them. A scrape class's own relabeling rules\nrun before Rook's, so they cannot change the cluster label. When unset, the Prometheus\nresource's default scrape class applies, if it defines one.";
+          type = (types.nullOr (types.withMaxLength 253 (types.withMinLength 1 types.str)));
         };
         "scrapeTimeoutSeconds" = mkOption {
           description = "ScrapeTimeoutSeconds determines the timeout of a prometheus scrape, in seconds. It must\nnot be greater than the scrape interval, which defaults to 10s when unset. Defaults to the\nPrometheus global scrape timeout when unset.";
@@ -5206,9 +5242,12 @@ let
         "externalMgrEndpoints" = mkOverride 1002 null;
         "externalMgrPrometheusPort" = mkOverride 1002 null;
         "interval" = mkOverride 1002 null;
+        "metricRelabelings" = mkOverride 1002 null;
         "metricsDisabled" = mkOverride 1002 null;
         "metricsTLS" = mkOverride 1002 null;
         "port" = mkOverride 1002 null;
+        "relabelings" = mkOverride 1002 null;
+        "scrapeClass" = mkOverride 1002 null;
         "scrapeTimeoutSeconds" = mkOverride 1002 null;
       };
 
@@ -5316,6 +5355,77 @@ let
       };
 
     };
+    "ceph.rook.io.v1.CephClusterSpecMonitoringMetricRelabelings" = {
+
+      options = {
+        "action" = mkOption {
+          description = "action to perform based on the regex matching.\n\n`Uppercase` and `Lowercase` actions require Prometheus >= v2.36.0.\n`DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.\n\nDefault: \"Replace\"";
+          type = (
+            types.nullOr (
+              types.enum [
+                "replace"
+                "Replace"
+                "keep"
+                "Keep"
+                "drop"
+                "Drop"
+                "hashmod"
+                "HashMod"
+                "labelmap"
+                "LabelMap"
+                "labeldrop"
+                "LabelDrop"
+                "labelkeep"
+                "LabelKeep"
+                "lowercase"
+                "Lowercase"
+                "uppercase"
+                "Uppercase"
+                "keepequal"
+                "KeepEqual"
+                "dropequal"
+                "DropEqual"
+              ]
+            )
+          );
+        };
+        "modulus" = mkOption {
+          description = "modulus to take of the hash of the source label values.\n\nOnly applicable when the action is `HashMod`.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "regex" = mkOption {
+          description = "regex defines the regular expression against which the extracted value is matched.";
+          type = (types.nullOr types.str);
+        };
+        "replacement" = mkOption {
+          description = "replacement value against which a Replace action is performed if the\nregular expression matches.\n\nRegex capture groups are available.";
+          type = (types.nullOr types.str);
+        };
+        "separator" = mkOption {
+          description = "separator defines the string between concatenated SourceLabels.";
+          type = (types.nullOr types.str);
+        };
+        "sourceLabels" = mkOption {
+          description = "sourceLabels defines the source labels select values from existing labels. Their content is\nconcatenated using the configured Separator and matched against the\nconfigured regular expression.";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "targetLabel" = mkOption {
+          description = "targetLabel defines the label to which the resulting string is written in a replacement.\n\nIt is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`,\n`KeepEqual` and `DropEqual` actions.\n\nRegex capture groups are available.";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "action" = mkOverride 1002 null;
+        "modulus" = mkOverride 1002 null;
+        "regex" = mkOverride 1002 null;
+        "replacement" = mkOverride 1002 null;
+        "separator" = mkOverride 1002 null;
+        "sourceLabels" = mkOverride 1002 null;
+        "targetLabel" = mkOverride 1002 null;
+      };
+
+    };
     "ceph.rook.io.v1.CephClusterSpecMonitoringMetricsTLS" = {
 
       options = {
@@ -5398,6 +5508,77 @@ let
       config = {
         "name" = mkOverride 1002 null;
         "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "ceph.rook.io.v1.CephClusterSpecMonitoringRelabelings" = {
+
+      options = {
+        "action" = mkOption {
+          description = "action to perform based on the regex matching.\n\n`Uppercase` and `Lowercase` actions require Prometheus >= v2.36.0.\n`DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.\n\nDefault: \"Replace\"";
+          type = (
+            types.nullOr (
+              types.enum [
+                "replace"
+                "Replace"
+                "keep"
+                "Keep"
+                "drop"
+                "Drop"
+                "hashmod"
+                "HashMod"
+                "labelmap"
+                "LabelMap"
+                "labeldrop"
+                "LabelDrop"
+                "labelkeep"
+                "LabelKeep"
+                "lowercase"
+                "Lowercase"
+                "uppercase"
+                "Uppercase"
+                "keepequal"
+                "KeepEqual"
+                "dropequal"
+                "DropEqual"
+              ]
+            )
+          );
+        };
+        "modulus" = mkOption {
+          description = "modulus to take of the hash of the source label values.\n\nOnly applicable when the action is `HashMod`.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
+        "regex" = mkOption {
+          description = "regex defines the regular expression against which the extracted value is matched.";
+          type = (types.nullOr types.str);
+        };
+        "replacement" = mkOption {
+          description = "replacement value against which a Replace action is performed if the\nregular expression matches.\n\nRegex capture groups are available.";
+          type = (types.nullOr types.str);
+        };
+        "separator" = mkOption {
+          description = "separator defines the string between concatenated SourceLabels.";
+          type = (types.nullOr types.str);
+        };
+        "sourceLabels" = mkOption {
+          description = "sourceLabels defines the source labels select values from existing labels. Their content is\nconcatenated using the configured Separator and matched against the\nconfigured regular expression.";
+          type = (types.nullOr (types.listOf types.str));
+        };
+        "targetLabel" = mkOption {
+          description = "targetLabel defines the label to which the resulting string is written in a replacement.\n\nIt is mandatory for `Replace`, `HashMod`, `Lowercase`, `Uppercase`,\n`KeepEqual` and `DropEqual` actions.\n\nRegex capture groups are available.";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "action" = mkOverride 1002 null;
+        "modulus" = mkOverride 1002 null;
+        "regex" = mkOverride 1002 null;
+        "replacement" = mkOverride 1002 null;
+        "separator" = mkOverride 1002 null;
+        "sourceLabels" = mkOverride 1002 null;
+        "targetLabel" = mkOverride 1002 null;
       };
 
     };
@@ -5884,7 +6065,7 @@ let
           type = (types.nullOr types.bool);
         };
         "volumeClaimTemplates" = mkOption {
-          description = "PersistentVolumeClaims to use as storage";
+          description = "NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.";
           type = (
             types.nullOr (
               types.listOf (submoduleOf "ceph.rook.io.v1.CephClusterSpecStorageVolumeClaimTemplates")
@@ -5993,7 +6174,7 @@ let
           type = (types.nullOr types.bool);
         };
         "volumeClaimTemplates" = mkOption {
-          description = "PersistentVolumeClaims to use as storage";
+          description = "NOT IMPLEMENTED: This setting has no effect. Use storageClassDeviceSets[].volumeClaimTemplates to back OSDs with PVCs.";
           type = (
             types.nullOr (
               types.listOf (submoduleOf "ceph.rook.io.v1.CephClusterSpecStorageNodesVolumeClaimTemplates")
@@ -6333,7 +6514,7 @@ let
 
       options = {
         "config" = mkOption {
-          description = "Provider-specific device configuration";
+          description = "NOT IMPLEMENTED: This setting has no effect.";
           type = (types.nullOr (types.attrsOf types.str));
         };
         "count" = mkOption {
@@ -11221,6 +11402,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -11228,6 +11426,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -11551,6 +11750,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -11558,6 +11774,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -20766,7 +20983,7 @@ let
           type = (types.nullOr types.str);
         };
         "revocationInterval" = mkOption {
-          description = "The number of seconds between token revocation checks.";
+          description = "NOT IMPLEMENTED: This setting has no effect.";
           type = (types.nullOr types.int);
         };
         "serviceUserSecretName" = mkOption {
@@ -20908,6 +21125,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -20915,6 +21149,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -23856,6 +24091,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -23863,6 +24115,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -24322,7 +24575,7 @@ let
           apply = attrsToList;
         };
         "preserveRadosNamespaceDataOnDelete" = mkOption {
-          description = "Whether the RADOS namespaces should be preserved on deletion of the object store";
+          description = "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/13921.";
           type = (types.nullOr types.bool);
         };
       };
@@ -25406,6 +25659,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -25413,6 +25683,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -25731,6 +26002,23 @@ let
           description = "Erasure code stripe size in bytes. Ceph default is 4096 bytes (4 KiB).\nValue must be a multiple of 4096 (4Ki).";
           type = (types.nullOr (types.either types.int types.str));
         };
+        "technique" = mkOption {
+          description = "The erasure code technique. isa supports reed_sol_van and cauchy; jerasure supports the rest.\nIf absent, the technique of the cluster's default erasure code profile is used.\nCeph can't change the technique of an existing pool, so choose it when you create the pool.\nChanging it later leaves the pool as it is, and Rook reports an error until it's changed back.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "reed_sol_van"
+                "cauchy"
+                "reed_sol_r6_op"
+                "cauchy_orig"
+                "cauchy_good"
+                "liberation"
+                "blaum_roth"
+                "liber8tion"
+              ]
+            )
+          );
+        };
       };
 
       config = {
@@ -25738,6 +26026,7 @@ let
         "crushNumFailureDomains" = mkOverride 1002 null;
         "crushOSDsPerFailureDomain" = mkOverride 1002 null;
         "stripeUnit" = mkOverride 1002 null;
+        "technique" = mkOverride 1002 null;
       };
 
     };
@@ -25965,7 +26254,7 @@ let
           apply = attrsToList;
         };
         "preserveRadosNamespaceDataOnDelete" = mkOption {
-          description = "Whether the RADOS namespaces should be preserved on deletion of the object store";
+          description = "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/13921.";
           type = (types.nullOr types.bool);
         };
       };
