@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://cloudnative-pg.github.io/charts";
   chart = "cloudnative-pg";
-  version = "0.29.2";
-  hash = "sha256-bAXSXQ4UWe2v8eXtUcYbc+LFv5FUpV4vd5vkLVID/Lk=";
+  version = "0.30.0";
+  hash = "sha256-D9yTQtX2760EGI2pER91AaVtvy6GyUL1O1tF0fjoVsA=";
 
   crds.file = ../../crds/cloudnative-pg.nix;
 
