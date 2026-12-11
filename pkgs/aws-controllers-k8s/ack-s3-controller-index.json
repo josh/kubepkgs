@@ -1,17 +1,18 @@
 {
-  "tag": "1.16.0",
-  "upstreamDigest": "sha256:f5983b9b14797cc9ef5a341e6ed65ab38836d0519e2c57f0e4fb5c4a3c5edd02",
-  "digest": "sha256:9933bd33200e88c91359fa5810f0975df2d86622c39c03c5746a25fd9ebfc325",
+  "tag": "1.17.0",
+  "upstreamDigest": "sha256:620212efaa8a4efc5f847e7e2f69b967f498f4c5f78d77e0b27c8ab4c36ddaba",
+  "digest": "sha256:0f75858e7b0abcac639348497a1efa1a2090e73b633f97cf81fff8c458c6fa33",
   "manifests": [
-    "sha256:9481217c7c12c6072804b890f9d28362a2f47a778f93882fb8871c4c2113957f",
-    "sha256:7bbf36e957f065a0cb3ff01e4cf170f206dd70bfa61cc6e8741c5b05533f58ab"
+    "sha256:77d760d43a82785f95799b45d34abd0a8b27eae2b3403e9a8fe99772bfa4c902",
+    "sha256:b35c251b384bac780fe812427c10bdd0bb80de7d56aca7c5de5020574c44b063"
   ],
   "blobs": [
-    "sha256:b94cddc9f7047783ec010a10ffd541b41096345128e5aaaed44f37c06b5def66",
-    "sha256:c81bc287fdb1cec7ac0fd22beabd59f9cd44f0aa44eff9b70945f3cd37f2e26a",
-    "sha256:82d7ab491b869397150f85f63e4023d285cc5366a65b5b76af82cdf9ad6652f0",
-    "sha256:89b0266211ca0795eb2e7c3120fd37796d5fc66a182c878c410ef1ad151cf8f1",
-    "sha256:adeff189c45916677eeb78478eea35b6066f1721415d5cc8a1dbeceb43253a86"
+    "sha256:f0a7720c5251842933ceacaed4adc8a3d9897fcd49088c299d8a32e9b5efe096",
+    "sha256:91b5c47c687c6166ee33cce0f24df67b81c1cbb40f50a9b8bdf5140bf002f506",
+    "sha256:fbacd38f48b9a432f15d0ae5b70b33f52a7b566f641dfa4a1fd23f5c350f8a6c",
+    "sha256:ce2cf1bbf226e9c6b7b44d52c3d33bae9ec8f7657a586b4dc77058382456397c",
+    "sha256:6b6ffe1983a68654316ed9c66e7f7bfaa0d604323b4986ed4a7182ca5854526b",
+    "sha256:2801eef73fb593cd104ef670b777edcfbcd216def856adb3823f5650a2336d3c"
   ],
   "index": {
     "schemaVersion": 2,
@@ -19,8 +20,8 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:9481217c7c12c6072804b890f9d28362a2f47a778f93882fb8871c4c2113957f",
-        "size": 899,
+        "digest": "sha256:77d760d43a82785f95799b45d34abd0a8b27eae2b3403e9a8fe99772bfa4c902",
+        "size": 900,
         "platform": {
           "architecture": "amd64",
           "os": "linux"
@@ -28,7 +29,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:7bbf36e957f065a0cb3ff01e4cf170f206dd70bfa61cc6e8741c5b05533f58ab",
+        "digest": "sha256:b35c251b384bac780fe812427c10bdd0bb80de7d56aca7c5de5020574c44b063",
         "size": 900,
         "platform": {
           "architecture": "arm64",
