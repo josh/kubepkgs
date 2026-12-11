@@ -6,7 +6,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "aws-ip-ranges-ec2";
-  version = "0-unstable-2026-12-10";
+  version = "0-unstable-2026-12-11";
 
   __structuredAttrs = true;
 
