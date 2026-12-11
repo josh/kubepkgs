@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mqtt2nats-chart";
-  version = "0.1.3";
+  version = "0.1.4";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "mqtt2nats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TRsealGaLS53zEzRS6Pck6kTqipS9jI99TYtGPaWvgY=";
+    hash = "sha256-4lYltODqfoKRlzgcMkN4kW25Yhm3Q3g1J1oEo9g2R/8=";
   };
 
   buildCommand = ''
