@@ -3,8 +3,8 @@ kubepkgs.fetchhelm {
   pname = "ack-s3-controller-chart";
   url = "oci://public.ecr.aws/aws-controllers-k8s/s3-chart";
   chart = "s3-chart";
-  version = "1.16.0";
-  hash = "sha256-6SotPKo44H678lvK2QbcMgBx+r/IF4Bfkw+eTT6H998=";
+  version = "1.17.0";
+  hash = "sha256-9GkLuTDirC+zPGS23BEj+9SIRk2SSonblkW+/ACi+1E=";
 
   crds = {
     file = ../../crds/ack-s3-controller.nix;
