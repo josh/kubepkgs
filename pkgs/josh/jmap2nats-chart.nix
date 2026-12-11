@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "jmap2nats-chart";
-  version = "1.0.5";
+  version = "1.0.6";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "jmap2nats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+3AjzexKRwZZpu1jvFTuBarqOVQd1jR2Y+92GN0ZFE4=";
+    hash = "sha256-pxoUxOed6OfpoTx7xx295qy8bTxEZY3ppBt/tG1Vbxs=";
   };
 
   buildCommand = ''
