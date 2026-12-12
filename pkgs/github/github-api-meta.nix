@@ -6,7 +6,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "github-api-meta";
-  version = "0-unstable-2026-12-11";
+  version = "0-unstable-2026-12-12";
 
   __structuredAttrs = true;
 
