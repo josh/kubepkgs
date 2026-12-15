@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://victoriametrics.github.io/helm-charts";
   chart = "victoria-logs-mcp";
-  version = "0.2.0";
-  hash = "sha256-SGFl9TDgXP/9urFti9gRIY7HysZGM/Ul8Sz/AMFXzPU=";
+  version = "0.3.0";
+  hash = "sha256-7vnsPbVZtr2D0mFuI7Jd/RYcvIqgonTdgHT/CniYgBc=";
   helmTestValues = {
     vl.entrypoint = "http://victoria-logs:9428";
   };
