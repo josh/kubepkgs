@@ -8,7 +8,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "argo-cd-manifests";
-  version = "3.6.6";
+  version = "3.6.7";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "argoproj";
     repo = "argo-cd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CKJWGHlF/rGRIyb8ZVulz4MFTv+61RiuN5zKDwoKRXM=";
+    hash = "sha256-MCHTKMO7plZuUZ8ZG1RgWESSQWNHxpHLGyzA4lUoVyE=";
   };
 
   buildCommand = ''
