@@ -1,35 +1,36 @@
 {
-  "tag": "0.5.0",
-  "upstreamDigest": "sha256:99b1c207c1db14dd1ff47b9c09cf584dfd1dabd3eb06cd4cd1c663905a0c3a0c",
-  "digest": "sha256:d35c5d10fb9659d04e352d2ea369b9c85325455b276298afb06a878c4d0a27cd",
+  "tag": "0.6.0",
+  "upstreamDigest": "sha256:5f56c5fd1bdac39f9e39d77066ae1945b2996bd9d62088c85900068816a078e2",
+  "digest": "sha256:ad8d8d2182af691d885581b4c84cb5e2f67801ccfba9f9d0a827606b79cfe90b",
   "manifests": [
-    "sha256:e30b9f442404db86ac057d28c7d355e458c50225c76d10ea512e2c78a4746013",
-    "sha256:c41a5de395c352bcf4a3f6d05f2bc6c1a9a0070fac75834be953a7cd1925a83c",
-    "sha256:8c8edd0aced3d83603b15e4efaf2875fd44e70558d45b95e52d24de4da2e44a0",
-    "sha256:66c0b1c13b2afe72fe8b9a4e50ff5c6a001b5082b4a663fd6a0c7bd177a3c54d"
+    "sha256:28a1f95c8172e2fdb682e6f14a53df8ee68ad7d6bfd759e6771283f4a7cff376",
+    "sha256:79ae4fc53dfc5ff468c0b58b772faa347d1da31cc15a1fd73a6bb2bf8206ee2c",
+    "sha256:ecc5c3cce54934d0ef9a49276d3e54d4bbb90b5d975329a67c99d3f7f59757fc",
+    "sha256:bb235aed95afc803295450273511b14fe93e3199c616a055fe531c4cbee65843"
   ],
   "blobs": [
-    "sha256:ce941302b0c815f176d6a85ed3f4dc13f12bd1f3b88107e65a621688efa1b448",
-    "sha256:ecc510c1e359bdc007b39802570bb7e4dec7d6ebccf357c3201a74299113e05e",
-    "sha256:8597240f370680cf9936000b340ef24a521e89c6b81506eb41caae495c13f740",
-    "sha256:18434cb30afa21fe038b16f30a254a9332af310f6c8291d9382f575c48b6d9b9",
-    "sha256:178c736beea49b182905c1264d9713b5978eaf796ff50f6088816c6ac4475b73",
-    "sha256:a93f8924261cf65a797e7bb8b13220b8b5fd80d7aa5a54e931e0d650ad3134f5",
-    "sha256:9c4cb2dbcd063b846505ab98492f61b3c22aa85042b91d47c0fc15bc66be5bc3",
-    "sha256:2e72fb32b897b198c072c69f036a262eaaa586713d870fd35818e69496321b60",
+    "sha256:bc24e750a04b54f1d40d96dfe73db685053a9592bcfcc954d834e01f19301619",
+    "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+    "sha256:c96b2049b0be4ad5353f70526b6ddffe9d12b827008942fd7cda8ca86d6e04e6",
+    "sha256:047f7d4910d69e066596a3083d8ecf46751e28cf1dbff444ccf7bd07ded10ae1",
+    "sha256:b7e3080f1177baf9a2f15cb81f0aeb208170c772a7d2849390abdd1a28d4727c",
+    "sha256:6b37edd18bb0347fbf401e524dbd953de599dc4cdc7f8f60741ed2a1c7df7a8d",
+    "sha256:9ac84a159bbc85fbbd8497262a9e316834406b65d83fca00bc39ca012fea090d",
+    "sha256:df733ac3d63ea5c45b4b032c601ceb36f1927f9dd60e7b9820e57a09ba99efc3",
     "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
-    "sha256:0a2934a17f4c9bb3cd414c12a945514f2b658e965e61c474acdcf4141c36b1f2",
-    "sha256:bbeda6b4abb749f743f4547ef5a28070a14de8caef211daa5afb78d5b5fa21ba",
-    "sha256:36adc8428f8c7b6567e17be53689dfd50550d7b900dfea6c9aafa841ac2eeb6d",
-    "sha256:3bd7617e999663ae16aef8d7dca124e6a10b0cc78511e70c6135b2fc940c3369",
-    "sha256:411b3d45ca0cc12a03125a5492408f1cb6d4426abea50df2d0d6e3c02eeb7c59",
-    "sha256:39ef9028050d32f852c87858737b2b47997924e6be5a30bcd983769293487e27",
-    "sha256:db5aa32249efd76a95864c83b7cc4dd1d095b28254bb1a347c8ea216598cf47c",
+    "sha256:5b36952dec7cbe1d09ea9263cb833b1680e823452516db4d9e1b647a73bc348e",
+    "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+    "sha256:52a0c76317ec79f1e33b471304c4f511f13abd3774beedfa3827ffde3a690669",
+    "sha256:c14e4a9418befe49dc22dfe1b72980340f825c7bcf0032bdf5a34224975135de",
+    "sha256:2214dc2f21a1149206ee53364d6c10239e56ea1368ba3b2ff0117c551cea88ac",
+    "sha256:bc8ab4a853bd3eb84a4bd0522eaf95d3aff42e69998770c9d00344a78c77dfa8",
+    "sha256:11aad5c0fc7fe02c2e7305cc8f64d06cc851698fc3f9c1f762aef6b262dff193",
+    "sha256:bbe4420503f037af718a97faaa2d586170bc661e8a2428d5a7c6d719ecb697e4",
     "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "sha256:97bb1d9963131ff75de7041cf3097f36f334e05045a41d5188750b15d8933fa5",
-    "sha256:8c2168072d047c6080cb840125351f4d1aa69900a9b464c5b66dbc5fdacc659d",
-    "sha256:319380c4615991dedb3c410291ad293ce2094c63794e84240b17fe46fb1e148a",
-    "sha256:941c93a3934a99f477244f06466e12997f2acdec286163d987dd6e3d5f169539"
+    "sha256:752b4da5dc62faac9eb2129f613dff9699766686b95bae3458887eebaa8fd777",
+    "sha256:43d4e2884b368a17ca69a633438da6207be22bb18675bbd64dc9acd40df24acf",
+    "sha256:814ca2e3ce48737468458f4cdd998a75f7af6b50b77d415c17b0a445f9432332",
+    "sha256:b4f6345b271dd228e8c05e8645837f31adcedb5c215fb4ebc7f6103cff4a0f30"
   ],
   "index": {
     "schemaVersion": 2,
@@ -37,7 +38,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:e30b9f442404db86ac057d28c7d355e458c50225c76d10ea512e2c78a4746013",
+        "digest": "sha256:28a1f95c8172e2fdb682e6f14a53df8ee68ad7d6bfd759e6771283f4a7cff376",
         "size": 2474,
         "platform": {
           "architecture": "amd64",
@@ -46,7 +47,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:c41a5de395c352bcf4a3f6d05f2bc6c1a9a0070fac75834be953a7cd1925a83c",
+        "digest": "sha256:79ae4fc53dfc5ff468c0b58b772faa347d1da31cc15a1fd73a6bb2bf8206ee2c",
         "size": 2474,
         "platform": {
           "architecture": "arm64",
@@ -55,10 +56,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:8c8edd0aced3d83603b15e4efaf2875fd44e70558d45b95e52d24de4da2e44a0",
+        "digest": "sha256:ecc5c3cce54934d0ef9a49276d3e54d4bbb90b5d975329a67c99d3f7f59757fc",
         "size": 1112,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:e30b9f442404db86ac057d28c7d355e458c50225c76d10ea512e2c78a4746013",
+          "vnd.docker.reference.digest": "sha256:28a1f95c8172e2fdb682e6f14a53df8ee68ad7d6bfd759e6771283f4a7cff376",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -68,10 +69,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:66c0b1c13b2afe72fe8b9a4e50ff5c6a001b5082b4a663fd6a0c7bd177a3c54d",
+        "digest": "sha256:bb235aed95afc803295450273511b14fe93e3199c616a055fe531c4cbee65843",
         "size": 1112,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:c41a5de395c352bcf4a3f6d05f2bc6c1a9a0070fac75834be953a7cd1925a83c",
+          "vnd.docker.reference.digest": "sha256:79ae4fc53dfc5ff468c0b58b772faa347d1da31cc15a1fd73a6bb2bf8206ee2c",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -81,15 +82,15 @@
       }
     ],
     "annotations": {
-      "org.opencontainers.image.created": "2026-10-31T00:25:04.672Z",
+      "org.opencontainers.image.created": "2026-12-15T21:26:44.141Z",
       "org.opencontainers.image.description": "Default sandbox image for Umpteenth runs",
       "org.opencontainers.image.documentation": "https://umpteenth.dev",
       "org.opencontainers.image.licenses": "AGPL-3.0",
-      "org.opencontainers.image.revision": "42f993afab67bcc4461caf4f86cba55fb84270dd",
+      "org.opencontainers.image.revision": "fbb103d5c151525d92567b64e2d124bcd3c28690",
       "org.opencontainers.image.source": "https://github.com/stonith404/umpteenth",
       "org.opencontainers.image.title": "Umpteenth Sandbox",
       "org.opencontainers.image.url": "https://github.com/stonith404/umpteenth",
-      "org.opencontainers.image.version": "0.5.0"
+      "org.opencontainers.image.version": "0.6.0"
     }
   }
 }
