@@ -1,43 +1,43 @@
 {
-  "tag": "2.15.3-alpine",
-  "upstreamDigest": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a",
-  "digest": "sha256:309209f24080edf787011b425aaebf433d645866b7e6685babfcb06065effec7",
+  "tag": "2.15.4-alpine",
+  "upstreamDigest": "sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523",
+  "digest": "sha256:e3946b3c09c0d026b8f375efae51483273c1e254c07023b1c416bc4381c2d2ad",
   "manifests": [
-    "sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576",
-    "sha256:bd6e03f8ea96224dad377daa3ae06073f0b7ad74835d6865ae9ac005a1c03401",
-    "sha256:24598944c0a44021356e234d5334f5d6a7b0916dc0062db250e171d19ac9bb6f",
-    "sha256:60ecbc4d690b52b225ef4b5996f94415d5e25ad25c58b7d865f97e71eebab359"
+    "sha256:b88c8eef9987be4f8a0f6e0e352959f17672557f6d7dd950f007a9533a75a389",
+    "sha256:d750f6175713f73b2f0bc5204ed4b436384b31104e19876275a739d9d84486f4",
+    "sha256:b2200b0545e271d3f297a3cfbf6b9de23cbe1feecb88fd2675aafad1b61f7ed3",
+    "sha256:2421236859d4164fe8be7db2ac5df323c6cf0948cee8b2996a69475100e8b9d8"
   ],
   "blobs": [
-    "sha256:0ea8169776497b3f85533203eebf4cdc015bbd99096e103b44b7580870f66099",
-    "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
-    "sha256:f5fbdd51c05f2bcdc40687231f719a46bbadac5817fd53479cc501cdb2e8ecaf",
-    "sha256:2058ceffc175fced21ce5fa44e42c524ab3df9daceec7fd8383f83503b87897b",
-    "sha256:97cb5292e90c5ee261555e3410e51e6fb54431372c1c9938900a44ce12af4248",
-    "sha256:62382ba579511db5e1fbe7c6b6bb2b2839c59b4bb5d38995c16964b1182d9e12",
-    "sha256:6b9066e344d71dc27354cb5ce9f9021f0e205b2e5a5891a96f14122a9d826d27",
-    "sha256:3035a91c92ec8bd7cdf93039ba50d18b4a401fe3e1b7fa0d88f1fecac0075cbb",
-    "sha256:fea5b91588ca539ff8a89d7d5df6c6d65d6ab7bd89145ba57f32c302cf02ffbe",
-    "sha256:89ea356e615f28e286c59c05db6da8937a551767ee346a78c1f4d6bda06b6e8f",
-    "sha256:bd28680459beff9713b57e49f20305776f673510ba5e48f98409c22e008fc940",
-    "sha256:01dbe57d396d17cd29bee561069ed437ad03eee5b5494b2d6d81d1e2d9c8ee01",
-    "sha256:e0311a5cb98bdb04348024507e5e23d9049fbe6de20f28b0813ccb2252b719d6",
-    "sha256:daa994b4b6369aa0777e486cfe0b5ffdece7f7bf45f6ac378af73e68c6e38027"
+    "sha256:6776d7aefff36cae0316597f7361dc1b16e1e06d8c398083eb7968d90e3fd7fd",
+    "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+    "sha256:c9e9464aaa2e1b49acb9162ff116199e4c51a74a97a5b1d4fead53442d329d5e",
+    "sha256:92b03e14d94ff115f674ba7402e4c6b1bc41b426117ae57b788644b7efcc7c8f",
+    "sha256:85ec4a060faa4bdaf657e9549736964e1f97b047d0c10025a17adb9c4b32d694",
+    "sha256:66a3123d8a8c05bbbab69679977e908f20afc40667503c665f67c33983ced353",
+    "sha256:4e6dcec5569da83715d0497e7e835682009b6ed27d5ac96ca934b77847d3c168",
+    "sha256:37ab29753b52ea4e91283cd85e926bf44aa85d6d03bd67da750e7b77078aea9d",
+    "sha256:a41bd753a09b7ed72d1914aefb9f61000832301f2027d58baee9489242c1d0cb",
+    "sha256:20cd207e585a3580fb3af42341e9d7abab95d58aaaf852151351a6380618206c",
+    "sha256:63e4a4ce9ae52b150deb913cc527411d1a997b44d690a56ada06a618b07048cc",
+    "sha256:ffc932e0fa75c7bdb2cadf173484212e74f394e326c86d1ce6e278ded3951aa9",
+    "sha256:91e913f23f9146359e80fd8d3b9b580ea9557d2b413fbea79895a01247244301",
+    "sha256:019fc593a1568291156b5785d5569b77e5890f9634810ab5ca357c5193178904"
   ],
   "index": {
     "manifests": [
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "amd64",
-          "org.opencontainers.image.base.digest": "sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63",
-          "org.opencontainers.image.base.name": "alpine:3.22",
-          "org.opencontainers.image.created": "2026-11-11T20:07:01Z",
-          "org.opencontainers.image.revision": "28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56",
-          "org.opencontainers.image.source": "https://github.com/nats-io/nats-docker.git#28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56:2.15.x/alpine3.22",
+          "org.opencontainers.image.base.digest": "sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1",
+          "org.opencontainers.image.base.name": "alpine:3.25",
+          "org.opencontainers.image.created": "2026-12-16T02:14:11Z",
+          "org.opencontainers.image.revision": "105a96932117708975b5359170ad8ce50630d92b",
+          "org.opencontainers.image.source": "https://github.com/nats-io/nats-docker.git#105a96932117708975b5359170ad8ce50630d92b:2.15.x/alpine3.25",
           "org.opencontainers.image.url": "https://hub.docker.com/_/nats",
-          "org.opencontainers.image.version": "2.15.3-alpine3.22"
+          "org.opencontainers.image.version": "2.15.4-alpine3.25"
         },
-        "digest": "sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576",
+        "digest": "sha256:b88c8eef9987be4f8a0f6e0e352959f17672557f6d7dd950f007a9533a75a389",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "amd64",
@@ -48,10 +48,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "amd64",
-          "vnd.docker.reference.digest": "sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576",
+          "vnd.docker.reference.digest": "sha256:b88c8eef9987be4f8a0f6e0e352959f17672557f6d7dd950f007a9533a75a389",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:bd6e03f8ea96224dad377daa3ae06073f0b7ad74835d6865ae9ac005a1c03401",
+        "digest": "sha256:d750f6175713f73b2f0bc5204ed4b436384b31104e19876275a739d9d84486f4",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
@@ -62,15 +62,15 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "arm64v8",
-          "org.opencontainers.image.base.digest": "sha256:e233f2058b0628266762f745a2c17e623b418e0090f47d223909d1f9a7d4367e",
-          "org.opencontainers.image.base.name": "alpine:3.22",
-          "org.opencontainers.image.created": "2026-11-11T20:47:49Z",
-          "org.opencontainers.image.revision": "28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56",
-          "org.opencontainers.image.source": "https://github.com/nats-io/nats-docker.git#28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56:2.15.x/alpine3.22",
+          "org.opencontainers.image.base.digest": "sha256:b5ac4df5e99669dffdfe70f57cf3002dc86c84de66424814811c8c035428ed4a",
+          "org.opencontainers.image.base.name": "alpine:3.25",
+          "org.opencontainers.image.created": "2026-12-16T02:13:57Z",
+          "org.opencontainers.image.revision": "105a96932117708975b5359170ad8ce50630d92b",
+          "org.opencontainers.image.source": "https://github.com/nats-io/nats-docker.git#105a96932117708975b5359170ad8ce50630d92b:2.15.x/alpine3.25",
           "org.opencontainers.image.url": "https://hub.docker.com/_/nats",
-          "org.opencontainers.image.version": "2.15.3-alpine3.22"
+          "org.opencontainers.image.version": "2.15.4-alpine3.25"
         },
-        "digest": "sha256:24598944c0a44021356e234d5334f5d6a7b0916dc0062db250e171d19ac9bb6f",
+        "digest": "sha256:b2200b0545e271d3f297a3cfbf6b9de23cbe1feecb88fd2675aafad1b61f7ed3",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "arm64",
@@ -82,10 +82,10 @@
       {
         "annotations": {
           "com.docker.official-images.bashbrew.arch": "arm64v8",
-          "vnd.docker.reference.digest": "sha256:24598944c0a44021356e234d5334f5d6a7b0916dc0062db250e171d19ac9bb6f",
+          "vnd.docker.reference.digest": "sha256:b2200b0545e271d3f297a3cfbf6b9de23cbe1feecb88fd2675aafad1b61f7ed3",
           "vnd.docker.reference.type": "attestation-manifest"
         },
-        "digest": "sha256:60ecbc4d690b52b225ef4b5996f94415d5e25ad25c58b7d865f97e71eebab359",
+        "digest": "sha256:2421236859d4164fe8be7db2ac5df323c6cf0948cee8b2996a69475100e8b9d8",
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
         "platform": {
           "architecture": "unknown",
