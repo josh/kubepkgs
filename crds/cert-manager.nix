@@ -396,6 +396,10 @@ let
           description = "Use the DigitalOcean DNS API to manage DNS01 challenge records.";
           type = (types.nullOr (submoduleOf "acme.cert-manager.io.v1.ChallengeSpecSolverDns01Digitalocean"));
         };
+        "nameservers" = mkOption {
+          description = "Nameservers defines a list of DNS nameservers to use for DNS01 propagation\nchecks. Each entry must be in the format `<host>:<port>` for plain DNS,\nwhere host may be an IP address or hostname, or\n`https://<DoH RFC 8484 server address>` for DNS over HTTPS. If not set,\nthe controller's configured global DNS01 recursive nameservers are used.\nWhen specified, this overrides the global nameservers for this solver\nonly, and disables the authoritative nameserver check.";
+          type = (types.nullOr (types.listOf types.str));
+        };
         "rfc2136" = mkOption {
           description = "Use RFC2136 (\"Dynamic Updates in the Domain Name System\") (https://datatracker.ietf.org/doc/rfc2136/)\nto manage DNS01 challenge records.";
           type = (types.nullOr (submoduleOf "acme.cert-manager.io.v1.ChallengeSpecSolverDns01Rfc2136"));
@@ -418,6 +422,7 @@ let
         "cloudflare" = mkOverride 1002 null;
         "cnameStrategy" = mkOverride 1002 null;
         "digitalocean" = mkOverride 1002 null;
+        "nameservers" = mkOverride 1002 null;
         "rfc2136" = mkOverride 1002 null;
         "route53" = mkOverride 1002 null;
         "webhook" = mkOverride 1002 null;
@@ -1040,7 +1045,7 @@ let
           type = (types.nullOr (types.attrsOf types.str));
         };
         "parentRefs" = mkOption {
-          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/api-types/httproute/#attaching-to-gateways";
+          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/reference/api-types/httproute/#attaching-to-gateways";
           type = (
             types.nullOr (
               coerceAttrsOfSubmodulesToListByKey
@@ -4114,7 +4119,7 @@ let
           type = (types.nullOr types.str);
         };
         "usages" = mkOption {
-          description = "Requested key usages and extended key usages.\n\nNOTE: If the CSR in the `Request` field has uses the KeyUsage or\nExtKeyUsage extension, these extensions must have the same values\nas specified here without any additional values.\n\nIf unset, defaults to `digital signature` and `key encipherment`.";
+          description = "Requested key usages and extended key usages.\n\nNOTE: If the CSR in the `Request` field has uses the KeyUsage or\nExtKeyUsage extension, these extensions must have the same values\nas specified here without any additional values.\n\nIf unset, defaults to `digital signature` and `key encipherment`, or to\n`digital signature` alone if the CSR has an ECDSA, Ed25519 or ML-DSA\npublic key. A CSR with an ECDSA or Ed25519 public key which encodes\n`digital signature` and `key encipherment` is also accepted, and is\nissued with those usages.";
           type = (
             types.nullOr (
               types.listOf (
@@ -4272,7 +4277,7 @@ let
           type = (types.nullOr types.str);
         };
         "dnsNames" = mkOption {
-          description = "Requested DNS subject alternative names.";
+          description = "Requested DNS subject alternative names.\nValues must be unique.";
           type = (types.nullOr (types.listOf types.str));
         };
         "duration" = mkOption {
@@ -4288,7 +4293,7 @@ let
           type = (types.nullOr types.bool);
         };
         "ipAddresses" = mkOption {
-          description = "Requested IP address subject alternative names.";
+          description = "Requested IP address subject alternative names.\nValues must be unique. Addresses are compared by parsed value, so\nequivalent spellings of one address count as duplicates.";
           type = (types.nullOr (types.listOf types.str));
         };
         "isCA" = mkOption {
@@ -4325,7 +4330,7 @@ let
         };
         "renewBeforePercentage" = mkOption {
           description = "`renewBeforePercentage` is like `renewBefore`, except it is a relative percentage\nrather than an absolute duration. For example, if a certificate is valid for 60\nminutes, and  `renewBeforePercentage=25`, cert-manager will begin to attempt to\nrenew the certificate 45 minutes after it was issued (i.e. when there are 15\nminutes (25%) remaining until the certificate is no longer valid).\n\nNOTE: The actual lifetime of the issued certificate is used to determine the\nrenewal time. If an issuer returns a certificate with a different lifetime than\nthe one requested, cert-manager will use the lifetime of the issued certificate.\n\nValue must be an integer in the range (0,100). The minimum effective\n`renewBefore` derived from the `renewBeforePercentage` and `duration` fields is 5\nminutes.\nCannot be set if the `renewBefore` field is set.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMaximum 99 (types.withMinimum 1 types.int)));
         };
         "renewal" = mkOption {
           description = "`renewal` allows configuration of how your certificate is renewed. If the policy mentioned is\n`RenewBefore` then the controller respects `renewBefore` and `renewBeforePercentage`.";
@@ -4344,7 +4349,7 @@ let
           type = (types.nullOr (submoduleOf "cert-manager.io.v1.CertificateSpecSecretTemplate"));
         };
         "signatureAlgorithm" = mkOption {
-          description = "Signature algorithm to use.\nAllowed values for RSA keys: SHA256WithRSA, SHA384WithRSA, SHA512WithRSA.\nAllowed values for ECDSA keys: ECDSAWithSHA256, ECDSAWithSHA384, ECDSAWithSHA512.\nAllowed values for Ed25519 keys: PureEd25519.";
+          description = "Signature algorithm to use.\nAllowed values for RSA keys: SHA256WithRSA, SHA384WithRSA, SHA512WithRSA.\nAllowed values for ECDSA keys: ECDSAWithSHA256, ECDSAWithSHA384, ECDSAWithSHA512.\nAllowed values for Ed25519 keys: PureEd25519.\nMust be unset for MLDSA keys: the signature algorithm follows from the\nkey's parameter set.";
           type = (
             types.nullOr (
               types.enum [
@@ -4368,7 +4373,7 @@ let
           type = (types.nullOr (types.listOf types.str));
         };
         "usages" = mkOption {
-          description = "Requested key usages and extended key usages.\nThese usages are used to set the `usages` field on the created CertificateRequest\nresources. If `encodeUsagesInRequest` is unset or set to `true`, the usages\nwill additionally be encoded in the `request` field which contains the CSR blob.\n\nIf unset, defaults to `digital signature` and `key encipherment`.";
+          description = "Requested key usages and extended key usages.\nThese usages are used to set the `usages` field on the created CertificateRequest\nresources. If `encodeUsagesInRequest` is unset or set to `true`, the usages\nwill additionally be encoded in the `request` field which contains the CSR blob.\n\nIf unset, defaults to `digital signature` and `key encipherment`, or to\n`digital signature` alone for the `ECDSA`, `Ed25519` and `MLDSA` key\nalgorithms.";
           type = (
             types.nullOr (
               types.listOf (
@@ -4698,19 +4703,20 @@ let
 
       options = {
         "algorithm" = mkOption {
-          description = "Algorithm is the private key algorithm of the corresponding private key\nfor this certificate.\n\nIf provided, allowed values are either `RSA`, `ECDSA` or `Ed25519`.\nIf `algorithm` is specified and `size` is not provided,\nkey size of 2048 will be used for `RSA` key algorithm and\nkey size of 256 will be used for `ECDSA` key algorithm.\nkey size is ignored when using the `Ed25519` key algorithm.";
+          description = "Algorithm is the private key algorithm of the corresponding private key\nfor this certificate.\n\nIf provided, allowed values are either `RSA`, `ECDSA`, `Ed25519` or\n`MLDSA`. `MLDSA` requires the `MLDSAPrivateKeys` feature gate.\nIf `algorithm` is specified and `size` is not provided,\nkey size of 2048 will be used for `RSA` key algorithm and\nkey size of 384 will be used for `ECDSA` key algorithm.\nkey size is ignored when using the `Ed25519` key algorithm.\nIf `algorithm` is `MLDSA` and `size` is not provided, the ML-DSA-44\nparameter set will be used.";
           type = (
             types.nullOr (
               types.enum [
                 "RSA"
                 "ECDSA"
                 "Ed25519"
+                "MLDSA"
               ]
             )
           );
         };
         "encoding" = mkOption {
-          description = "The private key cryptography standards (PKCS) encoding for this\ncertificate's private key to be encoded in.\n\nIf provided, allowed values are `PKCS1` and `PKCS8` standing for PKCS#1\nand PKCS#8, respectively.\nDefaults to `PKCS1` if not specified.";
+          description = "The private key cryptography standards (PKCS) encoding for this\ncertificate's private key to be encoded in.\n\nIf provided, allowed values are `PKCS1` and `PKCS8` standing for PKCS#1\nand PKCS#8, respectively.\nDefaults to `PKCS1` if not specified.\n`MLDSA` keys are always encoded as PKCS#8, whatever this field says.";
           type = (
             types.nullOr (
               types.enum [
@@ -4732,7 +4738,7 @@ let
           );
         };
         "size" = mkOption {
-          description = "Size is the key bit size of the corresponding private key for this certificate.\n\nIf `algorithm` is set to `RSA`, valid values are `2048`, `4096` or `8192`,\nand will default to `2048` if not specified.\nIf `algorithm` is set to `ECDSA`, valid values are `256`, `384` or `521`,\nand will default to `256` if not specified.\nIf `algorithm` is set to `Ed25519`, Size is ignored.\nNo other values are allowed.";
+          description = "Size is the key bit size of the corresponding private key for this certificate,\nor the parameter set for the `MLDSA` key algorithm.\n\nIf `algorithm` is set to `RSA`, valid values are between `2048` and `8192`,\nfor example `2048`, `3072` or `4096`,\nand will default to `2048` if not specified.\nIf `algorithm` is set to `ECDSA`, valid values are `256`, `384` or `521`,\nand will default to `384` if not specified.\nIf `algorithm` is set to `Ed25519`, Size is ignored.\nIf `algorithm` is set to `MLDSA`, valid values are `44`, `65` or `87`,\nselecting the ML-DSA-44, ML-DSA-65 or ML-DSA-87 parameter set, and will\ndefault to `44` if not specified.\nNo other values are allowed.\n\nDefault sizes are subject to change. An existing key on an old default\nis kept, so upgrading cert-manager does not re-issue the Certificate:\nthe new default applies when it is next issued. Set `size` to opt out.";
           type = (types.nullOr types.int);
         };
       };
@@ -5122,7 +5128,7 @@ let
           );
         };
         "preferredChain" = mkOption {
-          description = "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's commonname.";
+          description = "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's common name.";
           type = (types.nullOr (types.withMaxLength 64 types.str));
         };
         "privateKeySecretRef" = mkOption {
@@ -5133,6 +5139,17 @@ let
           description = "Profile allows requesting a certificate profile from the ACME server.\nSupported profiles are listed by the server's ACME directory URL.";
           type = (types.nullOr types.str);
         };
+        "renewalInformationSource" = mkOption {
+          description = "RenewalInformationSource allows fetching ACME Renewal Information from the ACME CA\nserver. Default is `ARI`.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "ARI"
+                "None"
+              ]
+            )
+          );
+        };
         "server" = mkOption {
           description = "Server is the URL used to access the ACME server's 'directory' endpoint.\nFor example, for Let's Encrypt's staging endpoint, you would use:\n\"https://acme-staging-v02.api.letsencrypt.org/directory\".\nOnly ACME v2 endpoints (i.e. RFC 8555) are supported.";
           type = types.str;
@@ -5142,7 +5159,7 @@ let
           type = (types.nullOr types.bool);
         };
         "solvers" = mkOption {
-          description = "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/";
+          description = "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server, unless the ACME server pre-authorizes every\nidentifier on every order, including renewals, out of band\n(e.g. pre-validated domains), in which case solvers may be omitted\nand no Challenge resources will be created. If any identifier on an\norder is not pre-authorized and no solver matches it, the order will\nremain pending indefinitely, with only a Warning event recorded\nagainst it.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/";
           type = (
             types.nullOr (types.listOf (submoduleOf "cert-manager.io.v1.ClusterIssuerSpecAcmeSolvers"))
           );
@@ -5157,6 +5174,7 @@ let
         "externalAccountBinding" = mkOverride 1002 null;
         "preferredChain" = mkOverride 1002 null;
         "profile" = mkOverride 1002 null;
+        "renewalInformationSource" = mkOverride 1002 null;
         "skipTLSVerify" = mkOverride 1002 null;
         "solvers" = mkOverride 1002 null;
       };
@@ -5299,6 +5317,10 @@ let
             types.nullOr (submoduleOf "cert-manager.io.v1.ClusterIssuerSpecAcmeSolversDns01Digitalocean")
           );
         };
+        "nameservers" = mkOption {
+          description = "Nameservers defines a list of DNS nameservers to use for DNS01 propagation\nchecks. Each entry must be in the format `<host>:<port>` for plain DNS,\nwhere host may be an IP address or hostname, or\n`https://<DoH RFC 8484 server address>` for DNS over HTTPS. If not set,\nthe controller's configured global DNS01 recursive nameservers are used.\nWhen specified, this overrides the global nameservers for this solver\nonly, and disables the authoritative nameserver check.";
+          type = (types.nullOr (types.listOf types.str));
+        };
         "rfc2136" = mkOption {
           description = "Use RFC2136 (\"Dynamic Updates in the Domain Name System\") (https://datatracker.ietf.org/doc/rfc2136/)\nto manage DNS01 challenge records.";
           type = (types.nullOr (submoduleOf "cert-manager.io.v1.ClusterIssuerSpecAcmeSolversDns01Rfc2136"));
@@ -5321,6 +5343,7 @@ let
         "cloudflare" = mkOverride 1002 null;
         "cnameStrategy" = mkOverride 1002 null;
         "digitalocean" = mkOverride 1002 null;
+        "nameservers" = mkOverride 1002 null;
         "rfc2136" = mkOverride 1002 null;
         "route53" = mkOverride 1002 null;
         "webhook" = mkOverride 1002 null;
@@ -5955,7 +5978,7 @@ let
           type = (types.nullOr (types.attrsOf types.str));
         };
         "parentRefs" = mkOption {
-          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/api-types/httproute/#attaching-to-gateways";
+          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/reference/api-types/httproute/#attaching-to-gateways";
           type = (
             types.nullOr (
               coerceAttrsOfSubmodulesToListByKey
@@ -9129,11 +9152,15 @@ let
           type = (types.nullOr types.str);
         };
         "tsgID" = mkOption {
-          description = "TSGID is the Tenant Service Group ID used to scope the OAuth 2.0 access token,\nfor example \"1234567890\". The tsg_id: prefix is added automatically.\nThis field is required.";
+          description = "TSGID is the Tenant Service Group ID used to scope the OAuth 2.0 access token,\nfor example \"1234567890\". The tsg_id: prefix is added automatically.\nIt must be the 10-digit TSG ID of the tenant, not a workspace ID. If it is\nshorter than 10 digits, for example because a workspace ID was used by\nmistake, the Issuer does not become Ready and reports that the scope is\nnot in the format \"tsg_id:<TSG_ID>\". To issue certificates in a\nworkspace, set WorkspaceID as well.\nThis field is required.";
           type = types.str;
         };
         "url" = mkOption {
           description = "URL is the base URL for the NGTS API endpoint.\nDefaults to \"https://api.strata.paloaltonetworks.com/ngts\" if not set.";
+          type = (types.nullOr types.str);
+        };
+        "workspaceID" = mkOption {
+          description = "WorkspaceID is the ID of the NGTS workspace to send requests to,\nfor example \"1001\". When set, it is sent as the workspace_id query\nparameter on every NGTS API request. It does not replace TSGID: the\naccess token is still scoped to the tenant, so TSGID must remain the\ntenant's 10-digit TSG ID. If not set, no workspace is sent.";
           type = (types.nullOr types.str);
         };
       };
@@ -9141,6 +9168,7 @@ let
       config = {
         "tokenEndpoint" = mkOverride 1002 null;
         "url" = mkOverride 1002 null;
+        "workspaceID" = mkOverride 1002 null;
       };
 
     };
@@ -9394,7 +9422,7 @@ let
           type = (types.nullOr (submoduleOf "cert-manager.io.v1.IssuerSpecAcmeExternalAccountBinding"));
         };
         "preferredChain" = mkOption {
-          description = "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's commonname.";
+          description = "PreferredChain is the chain to use if the ACME server outputs multiple.\nPreferredChain is no guarantee that this one gets delivered by the ACME\nendpoint.\nFor example, for Let's Encrypt's DST cross-sign you would use:\n\"DST Root CA X3\" or \"ISRG Root X1\" for the newer Let's Encrypt root CA.\nThis value picks the first certificate bundle in the combined set of\nACME default and alternative chains that has a root-most certificate with\nthis value as its issuer's common name.";
           type = (types.nullOr (types.withMaxLength 64 types.str));
         };
         "privateKeySecretRef" = mkOption {
@@ -9405,6 +9433,17 @@ let
           description = "Profile allows requesting a certificate profile from the ACME server.\nSupported profiles are listed by the server's ACME directory URL.";
           type = (types.nullOr types.str);
         };
+        "renewalInformationSource" = mkOption {
+          description = "RenewalInformationSource allows fetching ACME Renewal Information from the ACME CA\nserver. Default is `ARI`.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "ARI"
+                "None"
+              ]
+            )
+          );
+        };
         "server" = mkOption {
           description = "Server is the URL used to access the ACME server's 'directory' endpoint.\nFor example, for Let's Encrypt's staging endpoint, you would use:\n\"https://acme-staging-v02.api.letsencrypt.org/directory\".\nOnly ACME v2 endpoints (i.e. RFC 8555) are supported.";
           type = types.str;
@@ -9414,7 +9453,7 @@ let
           type = (types.nullOr types.bool);
         };
         "solvers" = mkOption {
-          description = "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/";
+          description = "Solvers is a list of challenge solvers that will be used to solve\nACME challenges for the matching domains.\nSolver configurations must be provided in order to obtain certificates\nfrom an ACME server, unless the ACME server pre-authorizes every\nidentifier on every order, including renewals, out of band\n(e.g. pre-validated domains), in which case solvers may be omitted\nand no Challenge resources will be created. If any identifier on an\norder is not pre-authorized and no solver matches it, the order will\nremain pending indefinitely, with only a Warning event recorded\nagainst it.\nFor more information, see: https://cert-manager.io/docs/configuration/acme/";
           type = (types.nullOr (types.listOf (submoduleOf "cert-manager.io.v1.IssuerSpecAcmeSolvers")));
         };
       };
@@ -9427,6 +9466,7 @@ let
         "externalAccountBinding" = mkOverride 1002 null;
         "preferredChain" = mkOverride 1002 null;
         "profile" = mkOverride 1002 null;
+        "renewalInformationSource" = mkOverride 1002 null;
         "skipTLSVerify" = mkOverride 1002 null;
         "solvers" = mkOverride 1002 null;
       };
@@ -9565,6 +9605,10 @@ let
           description = "Use the DigitalOcean DNS API to manage DNS01 challenge records.";
           type = (types.nullOr (submoduleOf "cert-manager.io.v1.IssuerSpecAcmeSolversDns01Digitalocean"));
         };
+        "nameservers" = mkOption {
+          description = "Nameservers defines a list of DNS nameservers to use for DNS01 propagation\nchecks. Each entry must be in the format `<host>:<port>` for plain DNS,\nwhere host may be an IP address or hostname, or\n`https://<DoH RFC 8484 server address>` for DNS over HTTPS. If not set,\nthe controller's configured global DNS01 recursive nameservers are used.\nWhen specified, this overrides the global nameservers for this solver\nonly, and disables the authoritative nameserver check.";
+          type = (types.nullOr (types.listOf types.str));
+        };
         "rfc2136" = mkOption {
           description = "Use RFC2136 (\"Dynamic Updates in the Domain Name System\") (https://datatracker.ietf.org/doc/rfc2136/)\nto manage DNS01 challenge records.";
           type = (types.nullOr (submoduleOf "cert-manager.io.v1.IssuerSpecAcmeSolversDns01Rfc2136"));
@@ -9587,6 +9631,7 @@ let
         "cloudflare" = mkOverride 1002 null;
         "cnameStrategy" = mkOverride 1002 null;
         "digitalocean" = mkOverride 1002 null;
+        "nameservers" = mkOverride 1002 null;
         "rfc2136" = mkOverride 1002 null;
         "route53" = mkOverride 1002 null;
         "webhook" = mkOverride 1002 null;
@@ -10205,7 +10250,7 @@ let
           type = (types.nullOr (types.attrsOf types.str));
         };
         "parentRefs" = mkOption {
-          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/api-types/httproute/#attaching-to-gateways";
+          description = "When solving an HTTP-01 challenge, cert-manager creates an HTTPRoute.\ncert-manager needs to know which parentRefs should be used when creating\nthe HTTPRoute. Usually, the parentRef references a Gateway. See:\nhttps://gateway-api.sigs.k8s.io/reference/api-types/httproute/#attaching-to-gateways";
           type = (
             types.nullOr (
               coerceAttrsOfSubmodulesToListByKey
@@ -13361,11 +13406,15 @@ let
           type = (types.nullOr types.str);
         };
         "tsgID" = mkOption {
-          description = "TSGID is the Tenant Service Group ID used to scope the OAuth 2.0 access token,\nfor example \"1234567890\". The tsg_id: prefix is added automatically.\nThis field is required.";
+          description = "TSGID is the Tenant Service Group ID used to scope the OAuth 2.0 access token,\nfor example \"1234567890\". The tsg_id: prefix is added automatically.\nIt must be the 10-digit TSG ID of the tenant, not a workspace ID. If it is\nshorter than 10 digits, for example because a workspace ID was used by\nmistake, the Issuer does not become Ready and reports that the scope is\nnot in the format \"tsg_id:<TSG_ID>\". To issue certificates in a\nworkspace, set WorkspaceID as well.\nThis field is required.";
           type = types.str;
         };
         "url" = mkOption {
           description = "URL is the base URL for the NGTS API endpoint.\nDefaults to \"https://api.strata.paloaltonetworks.com/ngts\" if not set.";
+          type = (types.nullOr types.str);
+        };
+        "workspaceID" = mkOption {
+          description = "WorkspaceID is the ID of the NGTS workspace to send requests to,\nfor example \"1001\". When set, it is sent as the workspace_id query\nparameter on every NGTS API request. It does not replace TSGID: the\naccess token is still scoped to the tenant, so TSGID must remain the\ntenant's 10-digit TSG ID. If not set, no workspace is sent.";
           type = (types.nullOr types.str);
         };
       };
@@ -13373,6 +13422,7 @@ let
       config = {
         "tokenEndpoint" = mkOverride 1002 null;
         "url" = mkOverride 1002 null;
+        "workspaceID" = mkOverride 1002 null;
       };
 
     };

@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "oci://quay.io/jetstack/charts/cert-manager";
   chart = "cert-manager";
-  version = "1.21.3";
-  hash = "sha256-kjGAYWkePhiNrUUdpesTcGa9jlpFk1/gZs8sztLElRw=";
+  version = "1.22.0";
+  hash = "sha256-wYVQXFLx1hxiNo70Q5FojZ4TEjRYM54swDegXXjJ0f0=";
 
   crds = {
     file = ../../crds/cert-manager.nix;
