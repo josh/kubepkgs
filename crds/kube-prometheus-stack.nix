@@ -317,6 +317,10 @@ let
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.AlertmanagerSpecAlertmanagerConfiguration")
           );
         };
+        "autoGomemlimit" = mkOption {
+          description = "autoGomemlimit defines the automatic GOMEMLIMIT command line flags when\nstarting Alertmanager.\n\nIt requires Alertmanager >= v0.35.0.";
+          type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.AlertmanagerSpecAutoGomemlimit"));
+        };
         "automountServiceAccountToken" = mkOption {
           description = "automountServiceAccountToken defines whether a service account token should be automatically mounted in the pod.\nIf the service account has `automountServiceAccountToken: true`, set the field to `false` to opt out of automounting API credentials.";
           type = (types.nullOr types.bool);
@@ -640,6 +644,7 @@ let
         "alertmanagerConfigNamespaceSelector" = mkOverride 1002 null;
         "alertmanagerConfigSelector" = mkOverride 1002 null;
         "alertmanagerConfiguration" = mkOverride 1002 null;
+        "autoGomemlimit" = mkOverride 1002 null;
         "automountServiceAccountToken" = mkOverride 1002 null;
         "baseImage" = mkOverride 1002 null;
         "clusterAdvertiseAddress" = mkOverride 1002 null;
@@ -3634,6 +3639,30 @@ let
       config = {
         "name" = mkOverride 1002 null;
         "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1.AlertmanagerSpecAutoGomemlimit" = {
+
+      options = {
+        "enabled" = mkOption {
+          description = "enabled sets GOMEMLIMIT to match the\nLinux container or system memory limit. This corresponds to the\nAlertmanager's `--auto-gomemlimit` flag.";
+          type = (types.nullOr types.bool);
+        };
+        "ratio" = mkOption {
+          description = "ratio defines the ratio of reserved GOMEMLIMIT memory to the detected\nmaximum container or system memory. The value must be greater than 0 and\nless than or equal to 1. This corresponds to the Alertmanager's\n`--auto-gomemlimit.ratio` flag.";
+          type = (types.nullOr (types.either types.int types.str));
+        };
+        "refreshInterval" = mkOption {
+          description = "refreshInterval defines the interval at which to re-detect the container\nor system memory limit and update GOMEMLIMIT accordingly. It is useful\nwhen the limit can change at runtime, e.g. with a Vertical Pod Autoscaler.\nThis corresponds to the Alertmanager's `--auto-gomemlimit.refresh-interval` flag.";
+          type = (types.nullOr types.str);
+        };
+      };
+
+      config = {
+        "enabled" = mkOverride 1002 null;
+        "ratio" = mkOverride 1002 null;
+        "refreshInterval" = mkOverride 1002 null;
       };
 
     };
@@ -10920,6 +10949,10 @@ let
     "monitoring.coreos.com.v1.AlertmanagerSpecWeb" = {
 
       options = {
+        "corsOrigin" = mkOption {
+          description = "corsOrigin is a fully anchored regular expression matching the origins\nallowed to call the API from a browser. This corresponds to the\nAlertmanager's `--web.cors.origin` flag.\nIt requires Alertmanager >= v0.34.2.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "getConcurrency" = mkOption {
           description = "getConcurrency defines the maximum number of GET requests processed concurrently. This corresponds to the\nAlertmanager's `--web.get-concurrency` flag.";
           type = (types.nullOr (types.withMinimum 0 types.int));
@@ -10939,6 +10972,7 @@ let
       };
 
       config = {
+        "corsOrigin" = mkOverride 1002 null;
         "getConcurrency" = mkOverride 1002 null;
         "httpConfig" = mkOverride 1002 null;
         "timeout" = mkOverride 1002 null;
@@ -15007,6 +15041,10 @@ let
           description = "routePrefix defines the route prefix Prometheus registers HTTP handlers for.\n\nThis is useful when using `spec.externalURL`, and a proxy is rewriting\nHTTP routes of a request, and the actual ExternalURL is still true, but\nthe server serves requests under a different route prefix. For example\nfor use with `kubectl proxy`.";
           type = (types.nullOr types.str);
         };
+        "ruleConfigMapsMinimumCount" = mkOption {
+          description = "ruleConfigMapsMinimumCount defines the minimum number of rule ConfigMap volumes\nmounted in each Prometheus Pod. Unused volumes reference ConfigMaps that do\nnot exist and are mounted with optional: true.\nReserving volumes avoids a Pod rollout when the number of generated rule\nConfigMaps changes within this minimum. ConfigMaps that are no longer needed\nare still deleted.\nAll generated rule ConfigMaps are mounted even if their count exceeds this\nvalue. Changing the number of mounted volumes triggers a Pod rollout.\nDefaults to 3. Set to 0 to mount only the generated rule ConfigMaps.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
+        };
         "ruleNamespaceSelector" = mkOption {
           description = "ruleNamespaceSelector defines the namespaces to match for PrometheusRule discovery. An empty label selector\nmatches all namespaces. A null label selector matches the current\nnamespace only.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRuleNamespaceSelector"));
@@ -15310,6 +15348,7 @@ let
         "retentionPercentage" = mkOverride 1002 null;
         "retentionSize" = mkOverride 1002 null;
         "routePrefix" = mkOverride 1002 null;
+        "ruleConfigMapsMinimumCount" = mkOverride 1002 null;
         "ruleNamespaceSelector" = mkOverride 1002 null;
         "ruleQueryOffset" = mkOverride 1002 null;
         "ruleSelector" = mkOverride 1002 null;
@@ -16822,6 +16861,10 @@ let
             )
           );
         };
+        "serviceName" = mkOption {
+          description = "serviceName defines the name of the AWS service to sign requests for.\nIf not specified, the default value is `aps` for Amazon Managed Service\nfor Prometheus (AMP) or `s3` for S3-compatible remote write.\nIt requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.\nIt is currently not supported by Alertmanager.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "useFIPSSTSEndpoint" = mkOption {
           description = "useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.\nIt requires Prometheus >= v2.54.0.";
           type = (types.nullOr types.bool);
@@ -16835,6 +16878,7 @@ let
         "region" = mkOverride 1002 null;
         "roleArn" = mkOverride 1002 null;
         "secretKey" = mkOverride 1002 null;
+        "serviceName" = mkOverride 1002 null;
         "useFIPSSTSEndpoint" = mkOverride 1002 null;
       };
 
@@ -22371,17 +22415,17 @@ let
 
       options = {
         "authorization" = mkOption {
-          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteAuthorization")
           );
         };
         "azureAd" = mkOption {
-          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `sigv4`.";
+          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteAzureAd"));
         };
         "basicAuth" = mkOption {
-          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, or `azureAd`.";
+          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteBasicAuth"));
         };
         "bearerToken" = mkOption {
@@ -22399,6 +22443,10 @@ let
         "followRedirects" = mkOption {
           description = "followRedirects defines whether HTTP requests follow HTTP 3xx redirects.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.";
           type = (types.nullOr types.bool);
+        };
+        "googleIAM" = mkOption {
+          description = "googleIAM defines Google Cloud IAM authentication for the URL.\n\nIt requires Prometheus >= v2.55.0 or Thanos >= v0.37.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `azureAd`.";
+          type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteGoogleIAM"));
         };
         "headers" = mkOption {
           description = "headers defines the custom HTTP headers to be sent along with each remote write request.\nBe aware that headers that are set by Prometheus itself can't be overwritten.\n\nIt requires Prometheus >= v2.25.0 or Thanos >= v0.24.0.";
@@ -22421,6 +22469,18 @@ let
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteMetadataConfig")
           );
         };
+        "mode" = mkOption {
+          description = "mode defines the optional Remote Write 2.0 mode to use when writing to the endpoint.\n\n`None` corresponds to `none` (default baseline Remote Write 2.0 behavior).\n`Stateless` corresponds to `stateless` and requires enabling `metadata-wal-records`\nor `type-and-unit-labels` via `spec.enableFeatures`.\n`StatelessST` corresponds to `stateless-st` and additionally requires enabling\n`st-storage` via `spec.enableFeatures`.\n\nSetting `Stateless` or `StatelessST` requires `messageVersion` to be `V2.0`\nand cannot be combined with `sendNativeHistograms: false`.\n\nSee https://prometheus.io/docs/specs/prw/remote_write_spec_2_0/#modes for details.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "None"
+                "Stateless"
+                "StatelessST"
+              ]
+            )
+          );
+        };
         "name" = mkOption {
           description = "name of the remote write queue, it must be unique if specified. The\nname is used in metrics and logging in order to differentiate queues.\n\nIt requires Prometheus >= v2.15.0 or Thanos >= 0.24.0.";
           type = (types.nullOr types.str);
@@ -22430,7 +22490,7 @@ let
           type = (types.nullOr types.str);
         };
         "oauth2" = mkOption {
-          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, or `azureAd`.";
+          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteOauth2"));
         };
         "proxyConnectHeader" = mkOption {
@@ -22466,7 +22526,7 @@ let
           type = (types.nullOr types.bool);
         };
         "sigv4" = mkOption {
-          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteSigv4"));
         };
         "tlsConfig" = mkOption {
@@ -22495,9 +22555,11 @@ let
         "bearerTokenFile" = mkOverride 1002 null;
         "enableHTTP2" = mkOverride 1002 null;
         "followRedirects" = mkOverride 1002 null;
+        "googleIAM" = mkOverride 1002 null;
         "headers" = mkOverride 1002 null;
         "messageVersion" = mkOverride 1002 null;
         "metadataConfig" = mkOverride 1002 null;
+        "mode" = mkOverride 1002 null;
         "name" = mkOverride 1002 null;
         "noProxy" = mkOverride 1002 null;
         "oauth2" = mkOverride 1002 null;
@@ -22757,6 +22819,45 @@ let
 
     };
     "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteBasicAuthUsername" = {
+
+      options = {
+        "key" = mkOption {
+          description = "The key of the secret to select from.  Must be a valid secret key.";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "Name of the referent.\nThis field is effectively required, but due to backwards compatibility is\nallowed to be empty. Instances of this type with an empty value here are\nalmost certainly wrong.\nMore info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "Specify whether the Secret or its key must be defined";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteGoogleIAM" = {
+
+      options = {
+        "credentials" = mkOption {
+          description = "credentials defines a key of a Secret in the namespace that contains the\nGoogle Cloud service account credentials JSON with monitoring write\npermissions.\n\nIf omitted, Prometheus uses Application Default Credentials (for example,\nWorkload Identity Federation or the GOOGLE_APPLICATION_CREDENTIALS\nenvironment variable).";
+          type = (
+            types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteGoogleIAMCredentials")
+          );
+        };
+      };
+
+      config = {
+        "credentials" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteGoogleIAMCredentials" = {
 
       options = {
         "key" = mkOption {
@@ -23203,10 +23304,10 @@ let
         };
         "capacity" = mkOption {
           description = "capacity defines the number of samples to buffer per shard before we start\ndropping them.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxBackoff" = mkOption {
-          description = "maxBackoff defines the maximum retry delay.";
+          description = "maxBackoff defines the maximum retry delay.\n\nIf unset, the operator assumes 5s.";
           type = (types.nullOr types.str);
         };
         "maxRetries" = mkOption {
@@ -23215,19 +23316,19 @@ let
         };
         "maxSamplesPerSend" = mkOption {
           description = "maxSamplesPerSend defines the maximum number of samples per send.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxShards" = mkOption {
-          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 50.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "minBackoff" = mkOption {
-          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.";
+          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.\n\nIf unset, the operator assumes 30ms.";
           type = (types.nullOr types.str);
         };
         "minShards" = mkOption {
-          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 1.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "retryOnRateLimit" = mkOption {
           description = "retryOnRateLimit defines the retry upon receiving a 429 status code from the remote-write storage.\n\nThis is an *experimental feature*, it may change in any upcoming release\nin a breaking way.";
@@ -23236,6 +23337,10 @@ let
         "sampleAgeLimit" = mkOption {
           description = "sampleAgeLimit drops samples older than the limit.\nIt requires Prometheus >= v2.50.0 or Thanos >= v0.32.0.";
           type = (types.nullOr types.str);
+        };
+        "shardByLabels" = mkOption {
+          description = "shardByLabels defines an optional list of label names used to assign\nseries to shards instead of hashing by internal series reference ID.\nSeries sharing the same values for these labels are grouped together,\nimproving batch locality and Remote Write 2.0 symbol-table deduplication.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (types.nullOr (types.listOf (types.withMinLength 1 types.str)));
         };
       };
 
@@ -23250,6 +23355,7 @@ let
         "minShards" = mkOverride 1002 null;
         "retryOnRateLimit" = mkOverride 1002 null;
         "sampleAgeLimit" = mkOverride 1002 null;
+        "shardByLabels" = mkOverride 1002 null;
       };
 
     };
@@ -23284,6 +23390,10 @@ let
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.PrometheusSpecRemoteWriteSigv4SecretKey")
           );
         };
+        "serviceName" = mkOption {
+          description = "serviceName defines the name of the AWS service to sign requests for.\nIf not specified, the default value is `aps` for Amazon Managed Service\nfor Prometheus (AMP) or `s3` for S3-compatible remote write.\nIt requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.\nIt is currently not supported by Alertmanager.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "useFIPSSTSEndpoint" = mkOption {
           description = "useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.\nIt requires Prometheus >= v2.54.0.";
           type = (types.nullOr types.bool);
@@ -23297,6 +23407,7 @@ let
         "region" = mkOverride 1002 null;
         "roleArn" = mkOverride 1002 null;
         "secretKey" = mkOverride 1002 null;
+        "serviceName" = mkOverride 1002 null;
         "useFIPSSTSEndpoint" = mkOverride 1002 null;
       };
 
@@ -36021,17 +36132,17 @@ let
 
       options = {
         "authorization" = mkOption {
-          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteAuthorization")
           );
         };
         "azureAd" = mkOption {
-          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `sigv4`.";
+          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteAzureAd"));
         };
         "basicAuth" = mkOption {
-          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, or `azureAd`.";
+          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteBasicAuth"));
         };
         "bearerToken" = mkOption {
@@ -36049,6 +36160,10 @@ let
         "followRedirects" = mkOption {
           description = "followRedirects defines whether HTTP requests follow HTTP 3xx redirects.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.";
           type = (types.nullOr types.bool);
+        };
+        "googleIAM" = mkOption {
+          description = "googleIAM defines Google Cloud IAM authentication for the URL.\n\nIt requires Prometheus >= v2.55.0 or Thanos >= v0.37.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `azureAd`.";
+          type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteGoogleIAM"));
         };
         "headers" = mkOption {
           description = "headers defines the custom HTTP headers to be sent along with each remote write request.\nBe aware that headers that are set by Prometheus itself can't be overwritten.\n\nIt requires Prometheus >= v2.25.0 or Thanos >= v0.24.0.";
@@ -36071,6 +36186,18 @@ let
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteMetadataConfig")
           );
         };
+        "mode" = mkOption {
+          description = "mode defines the optional Remote Write 2.0 mode to use when writing to the endpoint.\n\n`None` corresponds to `none` (default baseline Remote Write 2.0 behavior).\n`Stateless` corresponds to `stateless` and requires enabling `metadata-wal-records`\nor `type-and-unit-labels` via `spec.enableFeatures`.\n`StatelessST` corresponds to `stateless-st` and additionally requires enabling\n`st-storage` via `spec.enableFeatures`.\n\nSetting `Stateless` or `StatelessST` requires `messageVersion` to be `V2.0`\nand cannot be combined with `sendNativeHistograms: false`.\n\nSee https://prometheus.io/docs/specs/prw/remote_write_spec_2_0/#modes for details.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "None"
+                "Stateless"
+                "StatelessST"
+              ]
+            )
+          );
+        };
         "name" = mkOption {
           description = "name of the remote write queue, it must be unique if specified. The\nname is used in metrics and logging in order to differentiate queues.\n\nIt requires Prometheus >= v2.15.0 or Thanos >= 0.24.0.";
           type = (types.nullOr types.str);
@@ -36080,7 +36207,7 @@ let
           type = (types.nullOr types.str);
         };
         "oauth2" = mkOption {
-          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, or `azureAd`.";
+          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteOauth2"));
         };
         "proxyConnectHeader" = mkOption {
@@ -36118,7 +36245,7 @@ let
           type = (types.nullOr types.bool);
         };
         "sigv4" = mkOption {
-          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteSigv4"));
         };
         "tlsConfig" = mkOption {
@@ -36147,9 +36274,11 @@ let
         "bearerTokenFile" = mkOverride 1002 null;
         "enableHTTP2" = mkOverride 1002 null;
         "followRedirects" = mkOverride 1002 null;
+        "googleIAM" = mkOverride 1002 null;
         "headers" = mkOverride 1002 null;
         "messageVersion" = mkOverride 1002 null;
         "metadataConfig" = mkOverride 1002 null;
+        "mode" = mkOverride 1002 null;
         "name" = mkOverride 1002 null;
         "noProxy" = mkOverride 1002 null;
         "oauth2" = mkOverride 1002 null;
@@ -36409,6 +36538,45 @@ let
 
     };
     "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteBasicAuthUsername" = {
+
+      options = {
+        "key" = mkOption {
+          description = "The key of the secret to select from.  Must be a valid secret key.";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "Name of the referent.\nThis field is effectively required, but due to backwards compatibility is\nallowed to be empty. Instances of this type with an empty value here are\nalmost certainly wrong.\nMore info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "Specify whether the Secret or its key must be defined";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteGoogleIAM" = {
+
+      options = {
+        "credentials" = mkOption {
+          description = "credentials defines a key of a Secret in the namespace that contains the\nGoogle Cloud service account credentials JSON with monitoring write\npermissions.\n\nIf omitted, Prometheus uses Application Default Credentials (for example,\nWorkload Identity Federation or the GOOGLE_APPLICATION_CREDENTIALS\nenvironment variable).";
+          type = (
+            types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteGoogleIAMCredentials")
+          );
+        };
+      };
+
+      config = {
+        "credentials" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteGoogleIAMCredentials" = {
 
       options = {
         "key" = mkOption {
@@ -36855,10 +37023,10 @@ let
         };
         "capacity" = mkOption {
           description = "capacity defines the number of samples to buffer per shard before we start\ndropping them.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxBackoff" = mkOption {
-          description = "maxBackoff defines the maximum retry delay.";
+          description = "maxBackoff defines the maximum retry delay.\n\nIf unset, the operator assumes 5s.";
           type = (types.nullOr types.str);
         };
         "maxRetries" = mkOption {
@@ -36867,19 +37035,19 @@ let
         };
         "maxSamplesPerSend" = mkOption {
           description = "maxSamplesPerSend defines the maximum number of samples per send.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxShards" = mkOption {
-          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 50.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "minBackoff" = mkOption {
-          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.";
+          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.\n\nIf unset, the operator assumes 30ms.";
           type = (types.nullOr types.str);
         };
         "minShards" = mkOption {
-          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 1.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "retryOnRateLimit" = mkOption {
           description = "retryOnRateLimit defines the retry upon receiving a 429 status code from the remote-write storage.\n\nThis is an *experimental feature*, it may change in any upcoming release\nin a breaking way.";
@@ -36888,6 +37056,10 @@ let
         "sampleAgeLimit" = mkOption {
           description = "sampleAgeLimit drops samples older than the limit.\nIt requires Prometheus >= v2.50.0 or Thanos >= v0.32.0.";
           type = (types.nullOr types.str);
+        };
+        "shardByLabels" = mkOption {
+          description = "shardByLabels defines an optional list of label names used to assign\nseries to shards instead of hashing by internal series reference ID.\nSeries sharing the same values for these labels are grouped together,\nimproving batch locality and Remote Write 2.0 symbol-table deduplication.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (types.nullOr (types.listOf (types.withMinLength 1 types.str)));
         };
       };
 
@@ -36902,6 +37074,7 @@ let
         "minShards" = mkOverride 1002 null;
         "retryOnRateLimit" = mkOverride 1002 null;
         "sampleAgeLimit" = mkOverride 1002 null;
+        "shardByLabels" = mkOverride 1002 null;
       };
 
     };
@@ -36936,6 +37109,10 @@ let
             types.nullOr (submoduleOf "monitoring.coreos.com.v1.ThanosRulerSpecRemoteWriteSigv4SecretKey")
           );
         };
+        "serviceName" = mkOption {
+          description = "serviceName defines the name of the AWS service to sign requests for.\nIf not specified, the default value is `aps` for Amazon Managed Service\nfor Prometheus (AMP) or `s3` for S3-compatible remote write.\nIt requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.\nIt is currently not supported by Alertmanager.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "useFIPSSTSEndpoint" = mkOption {
           description = "useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.\nIt requires Prometheus >= v2.54.0.";
           type = (types.nullOr types.bool);
@@ -36949,6 +37126,7 @@ let
         "region" = mkOverride 1002 null;
         "roleArn" = mkOverride 1002 null;
         "secretKey" = mkOverride 1002 null;
+        "serviceName" = mkOverride 1002 null;
         "useFIPSSTSEndpoint" = mkOverride 1002 null;
       };
 
@@ -41311,7 +41489,7 @@ let
           );
         };
         "msteamsConfigs" = mkOption {
-          description = "msteamsConfigs defines the list of MSTeams configurations.\nIt requires Alertmanager >= 0.26.0.";
+          description = "msteamsConfigs defines the list of MSTeams configurations.\nIt requires Alertmanager >= 0.26.0.\nDeprecated: Microsoft is deprecating the creation and usage\nof Microsoft 365 connectors via Microsoft Teams.\nConsider migrating to Flow-based MSTeamsV2.\nhttps://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/";
           type = (
             types.nullOr (
               types.listOf (
@@ -48154,6 +48332,10 @@ let
           description = "linkNames defines whether to enable automatic linking of usernames and channels.\nWhen true, @username and #channel references become clickable links.";
           type = (types.nullOr types.bool);
         };
+        "messageText" = mkOption {
+          description = "messageText is a top-level message text, shown above the attachment\nand used in desktop and push notifications.\nIf unset, notifications show only a generic placeholder.\nIt requires Alertmanager >= v0.35.0.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "sendResolved" = mkOption {
           description = "sendResolved defines whether or not to notify about resolved alerts.";
           type = (types.nullOr types.bool);
@@ -48203,6 +48385,7 @@ let
         "iconURL" = mkOverride 1002 null;
         "imageURL" = mkOverride 1002 null;
         "linkNames" = mkOverride 1002 null;
+        "messageText" = mkOverride 1002 null;
         "sendResolved" = mkOverride 1002 null;
         "shortFields" = mkOverride 1002 null;
         "text" = mkOverride 1002 null;
@@ -49295,6 +49478,10 @@ let
           description = "mrkdwnIn defines which fields should be parsed as Slack markdown.\nValid values include \"pretext\", \"text\", and \"fields\".";
           type = (types.nullOr (types.listOf (types.withMinLength 1 types.str)));
         };
+        "postUpdatesToThread" = mkOption {
+          description = "postUpdatesToThread posts subsequent notifications of an alert group as\nreplies in the thread of the initial message instead of new channel messages.\nPlease note that Webhook URLs do not support threads.\nIt requires Alertmanager >= v0.35.0.";
+          type = (types.nullOr types.bool);
+        };
         "pretext" = mkOption {
           description = "pretext defines optional text that appears above the message attachment block.";
           type = (types.nullOr (types.withMinLength 1 types.str));
@@ -49353,6 +49540,7 @@ let
         "linkNames" = mkOverride 1002 null;
         "messageText" = mkOverride 1002 null;
         "mrkdwnIn" = mkOverride 1002 null;
+        "postUpdatesToThread" = mkOverride 1002 null;
         "pretext" = mkOverride 1002 null;
         "sendResolved" = mkOverride 1002 null;
         "shortFields" = mkOverride 1002 null;
@@ -51393,6 +51581,10 @@ let
             )
           );
         };
+        "serviceName" = mkOption {
+          description = "serviceName defines the name of the AWS service to sign requests for.\nIf not specified, the default value is `aps` for Amazon Managed Service\nfor Prometheus (AMP) or `s3` for S3-compatible remote write.\nIt requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.\nIt is currently not supported by Alertmanager.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "useFIPSSTSEndpoint" = mkOption {
           description = "useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.\nIt requires Prometheus >= v2.54.0.";
           type = (types.nullOr types.bool);
@@ -51406,6 +51598,7 @@ let
         "region" = mkOverride 1002 null;
         "roleArn" = mkOverride 1002 null;
         "secretKey" = mkOverride 1002 null;
+        "serviceName" = mkOverride 1002 null;
         "useFIPSSTSEndpoint" = mkOverride 1002 null;
       };
 
@@ -51496,7 +51689,7 @@ let
           type = (types.nullOr types.str);
         };
         "messageThreadID" = mkOption {
-          description = "messageThreadID defines the Telegram Group Topic ID for threaded messages.\nThis allows sending messages to specific topics within Telegram groups.\nIt requires Alertmanager >= 0.26.0.";
+          description = "messageThreadID defines the Telegram Group Topic ID for threaded messages.\nThis allows sending messages to specific topics within Telegram groups.\nIt requires Alertmanager >= 0.28.0.";
           type = (types.nullOr types.int);
         };
         "parseMode" = mkOption {
@@ -62838,7 +63031,7 @@ let
 
       options = {
         "authorization" = mkOption {
-          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "authorization section for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (
               submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteAuthorization"
@@ -62846,13 +63039,13 @@ let
           );
         };
         "azureAd" = mkOption {
-          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `sigv4`.";
+          description = "azureAd for the URL.\n\nIt requires Prometheus >= v2.45.0 or Thanos >= v0.31.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteAzureAd")
           );
         };
         "basicAuth" = mkOption {
-          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, or `azureAd`.";
+          description = "basicAuth configuration for the URL.\n\nCannot be set at the same time as `sigv4`, `authorization`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteBasicAuth")
           );
@@ -62872,6 +63065,12 @@ let
         "followRedirects" = mkOption {
           description = "followRedirects defines whether HTTP requests follow HTTP 3xx redirects.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.";
           type = (types.nullOr types.bool);
+        };
+        "googleIAM" = mkOption {
+          description = "googleIAM defines Google Cloud IAM authentication for the URL.\n\nIt requires Prometheus >= v2.55.0 or Thanos >= v0.37.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `sigv4`, or `azureAd`.";
+          type = (
+            types.nullOr (submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteGoogleIAM")
+          );
         };
         "headers" = mkOption {
           description = "headers defines the custom HTTP headers to be sent along with each remote write request.\nBe aware that headers that are set by Prometheus itself can't be overwritten.\n\nIt requires Prometheus >= v2.25.0 or Thanos >= v0.24.0.";
@@ -62896,6 +63095,18 @@ let
             )
           );
         };
+        "mode" = mkOption {
+          description = "mode defines the optional Remote Write 2.0 mode to use when writing to the endpoint.\n\n`None` corresponds to `none` (default baseline Remote Write 2.0 behavior).\n`Stateless` corresponds to `stateless` and requires enabling `metadata-wal-records`\nor `type-and-unit-labels` via `spec.enableFeatures`.\n`StatelessST` corresponds to `stateless-st` and additionally requires enabling\n`st-storage` via `spec.enableFeatures`.\n\nSetting `Stateless` or `StatelessST` requires `messageVersion` to be `V2.0`\nand cannot be combined with `sendNativeHistograms: false`.\n\nSee https://prometheus.io/docs/specs/prw/remote_write_spec_2_0/#modes for details.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (
+            types.nullOr (
+              types.enum [
+                "None"
+                "Stateless"
+                "StatelessST"
+              ]
+            )
+          );
+        };
         "name" = mkOption {
           description = "name of the remote write queue, it must be unique if specified. The\nname is used in metrics and logging in order to differentiate queues.\n\nIt requires Prometheus >= v2.15.0 or Thanos >= 0.24.0.";
           type = (types.nullOr types.str);
@@ -62905,7 +63116,7 @@ let
           type = (types.nullOr types.str);
         };
         "oauth2" = mkOption {
-          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, or `azureAd`.";
+          description = "oauth2 configuration for the URL.\n\nIt requires Prometheus >= v2.27.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `sigv4`, `authorization`, `basicAuth`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteOauth2")
           );
@@ -62947,7 +63158,7 @@ let
           type = (types.nullOr types.bool);
         };
         "sigv4" = mkOption {
-          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, or `azureAd`.";
+          description = "sigv4 defines the AWS's Signature Verification 4 for the URL.\n\nIt requires Prometheus >= v2.26.0 or Thanos >= v0.24.0.\n\nCannot be set at the same time as `authorization`, `basicAuth`, `oauth2`, `azureAd`, or `googleIAM`.";
           type = (
             types.nullOr (submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteSigv4")
           );
@@ -62982,9 +63193,11 @@ let
         "bearerTokenFile" = mkOverride 1002 null;
         "enableHTTP2" = mkOverride 1002 null;
         "followRedirects" = mkOverride 1002 null;
+        "googleIAM" = mkOverride 1002 null;
         "headers" = mkOverride 1002 null;
         "messageVersion" = mkOverride 1002 null;
         "metadataConfig" = mkOverride 1002 null;
+        "mode" = mkOverride 1002 null;
         "name" = mkOverride 1002 null;
         "noProxy" = mkOverride 1002 null;
         "oauth2" = mkOverride 1002 null;
@@ -63254,6 +63467,47 @@ let
 
     };
     "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteBasicAuthUsername" = {
+
+      options = {
+        "key" = mkOption {
+          description = "The key of the secret to select from.  Must be a valid secret key.";
+          type = types.str;
+        };
+        "name" = mkOption {
+          description = "Name of the referent.\nThis field is effectively required, but due to backwards compatibility is\nallowed to be empty. Instances of this type with an empty value here are\nalmost certainly wrong.\nMore info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names";
+          type = (types.nullOr types.str);
+        };
+        "optional" = mkOption {
+          description = "Specify whether the Secret or its key must be defined";
+          type = (types.nullOr types.bool);
+        };
+      };
+
+      config = {
+        "name" = mkOverride 1002 null;
+        "optional" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteGoogleIAM" = {
+
+      options = {
+        "credentials" = mkOption {
+          description = "credentials defines a key of a Secret in the namespace that contains the\nGoogle Cloud service account credentials JSON with monitoring write\npermissions.\n\nIf omitted, Prometheus uses Application Default Credentials (for example,\nWorkload Identity Federation or the GOOGLE_APPLICATION_CREDENTIALS\nenvironment variable).";
+          type = (
+            types.nullOr (
+              submoduleOf "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteGoogleIAMCredentials"
+            )
+          );
+        };
+      };
+
+      config = {
+        "credentials" = mkOverride 1002 null;
+      };
+
+    };
+    "monitoring.coreos.com.v1alpha1.PrometheusAgentSpecRemoteWriteGoogleIAMCredentials" = {
 
       options = {
         "key" = mkOption {
@@ -63710,10 +63964,10 @@ let
         };
         "capacity" = mkOption {
           description = "capacity defines the number of samples to buffer per shard before we start\ndropping them.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxBackoff" = mkOption {
-          description = "maxBackoff defines the maximum retry delay.";
+          description = "maxBackoff defines the maximum retry delay.\n\nIf unset, the operator assumes 5s.";
           type = (types.nullOr types.str);
         };
         "maxRetries" = mkOption {
@@ -63722,19 +63976,19 @@ let
         };
         "maxSamplesPerSend" = mkOption {
           description = "maxSamplesPerSend defines the maximum number of samples per send.";
-          type = (types.nullOr types.int);
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "maxShards" = mkOption {
-          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "maxShards defines the maximum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 50.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "minBackoff" = mkOption {
-          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.";
+          description = "minBackoff defines the initial retry delay. Gets doubled for every retry.\n\nIf unset, the operator assumes 30ms.";
           type = (types.nullOr types.str);
         };
         "minShards" = mkOption {
-          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.";
-          type = (types.nullOr types.int);
+          description = "minShards defines the minimum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 1.";
+          type = (types.nullOr (types.withMinimum 0 types.int));
         };
         "retryOnRateLimit" = mkOption {
           description = "retryOnRateLimit defines the retry upon receiving a 429 status code from the remote-write storage.\n\nThis is an *experimental feature*, it may change in any upcoming release\nin a breaking way.";
@@ -63743,6 +63997,10 @@ let
         "sampleAgeLimit" = mkOption {
           description = "sampleAgeLimit drops samples older than the limit.\nIt requires Prometheus >= v2.50.0 or Thanos >= v0.32.0.";
           type = (types.nullOr types.str);
+        };
+        "shardByLabels" = mkOption {
+          description = "shardByLabels defines an optional list of label names used to assign\nseries to shards instead of hashing by internal series reference ID.\nSeries sharing the same values for these labels are grouped together,\nimproving batch locality and Remote Write 2.0 symbol-table deduplication.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.";
+          type = (types.nullOr (types.listOf (types.withMinLength 1 types.str)));
         };
       };
 
@@ -63757,6 +64015,7 @@ let
         "minShards" = mkOverride 1002 null;
         "retryOnRateLimit" = mkOverride 1002 null;
         "sampleAgeLimit" = mkOverride 1002 null;
+        "shardByLabels" = mkOverride 1002 null;
       };
 
     };
@@ -63795,6 +64054,10 @@ let
             )
           );
         };
+        "serviceName" = mkOption {
+          description = "serviceName defines the name of the AWS service to sign requests for.\nIf not specified, the default value is `aps` for Amazon Managed Service\nfor Prometheus (AMP) or `s3` for S3-compatible remote write.\nIt requires Prometheus >= v3.5.0 or Thanos >= v0.40.0.\nIt is currently not supported by Alertmanager.";
+          type = (types.nullOr (types.withMinLength 1 types.str));
+        };
         "useFIPSSTSEndpoint" = mkOption {
           description = "useFIPSSTSEndpoint defines the FIPS mode for the AWS STS endpoint.\nIt requires Prometheus >= v2.54.0.";
           type = (types.nullOr types.bool);
@@ -63808,6 +64071,7 @@ let
         "region" = mkOverride 1002 null;
         "roleArn" = mkOverride 1002 null;
         "secretKey" = mkOverride 1002 null;
+        "serviceName" = mkOverride 1002 null;
         "useFIPSSTSEndpoint" = mkOverride 1002 null;
       };
 
