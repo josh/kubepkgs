@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://victoriametrics.github.io/helm-charts";
   chart = "victoria-metrics-agent";
-  version = "0.54.0";
-  hash = "sha256-lhpMpXwNf5Ux/XRi+oQnpiit447jYxGNpb1ujEZDejY=";
+  version = "0.55.0";
+  hash = "sha256-vOCVcNfhnQdj+14oS3nEWcYCBle0GrgRfoi/UxG0GwQ=";
   helmTestValues = {
     remoteWrite = [
       { url = "http://victoria-metrics:8428"; }
