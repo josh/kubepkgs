@@ -1,13 +1,13 @@
 {
   "hashes": {
     "aarch64": {
-      "librados-devel": "sha256-fUFWjpf/4j1EDgth1XBmKDCuPBs0JOd9y15ay6PaCQw=",
-      "libradosstriper-devel": "sha256-A6AJduWw6e/kDoeakv/wv/zrOzwJJYo2nnF2MQGzlEo="
+      "librados-devel": "sha256-UnSeUoDgc4cdku25tiIocbViR8p+9uEXfckanGnSjbg=",
+      "libradosstriper-devel": "sha256-4ALWpBDdk7YONxVVMQDaRKSPygUGTPJ4C5wuKSCRAFk="
     },
     "x86_64": {
-      "librados-devel": "sha256-zDcPxyrgAG0sb0APvttr9FHQK9C2KOk4+uE7SsJLOkI=",
-      "libradosstriper-devel": "sha256-KtiPp82vamvJELgRNcko9stwUNWJyIbdRfv75iWtYWU="
+      "librados-devel": "sha256-AMId9l/jBQzdv9Q+rkN4JU3pxPjAPnT7ETAa5t1rqXY=",
+      "libradosstriper-devel": "sha256-CJgmOGQpJOlqMp65CqgtO9LRgMhi9Ut6OlzCb6UHYQ0="
     }
   },
-  "version": "20.2.5"
+  "version": "20.2.6"
 }
