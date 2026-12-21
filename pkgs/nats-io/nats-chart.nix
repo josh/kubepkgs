@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://nats-io.github.io/k8s/helm/charts";
   chart = "nats";
-  version = "2.15.3";
-  hash = "sha256-q1wql6WC1/zSEPrpBkNMBsACKkbGMx/uEyyG9Upnqmc=";
+  version = "2.15.4";
+  hash = "sha256-3qOUxKaBD2Dw5K/ouSkQ3A3/WLrJ/D58zadEvBSyhds=";
 
   meta = {
     description = "Helm chart for NATS, a cloud native messaging system";
