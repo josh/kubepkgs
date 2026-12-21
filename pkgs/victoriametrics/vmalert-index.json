@@ -1,26 +1,25 @@
 {
-  "tag": "v1.158.0",
-  "upstreamDigest": "sha256:1c6ba1e3f3e627f8220f5e694ee15882958c0369b14bf2affc0d5058479950f1",
-  "digest": "sha256:9a4e40b40e7d1c3e30fa08ed7d2cc79a06913f2feed8220a818b449b49a9c5a3",
+  "tag": "v1.159.0",
+  "upstreamDigest": "sha256:def50f99c54475118ef0d03f0f06e0675fed67a90e7eb5bcf9ead2f12a0c795c",
+  "digest": "sha256:9dc69da16fc02610b0c38d5496259d4a32ff0878cfa3ce5de463300cff9d4458",
   "manifests": [
-    "sha256:a652cb91121d05fbe6d773688970762868355533a355b6f552348819ae555f59",
-    "sha256:ca7f551849c38d7f9f17ea65012f75369fbc2ffe7f2cd0115a0a3c877e9a3e5c",
-    "sha256:012f27182e6b999c6ec623e98950bd5158c563b1afe39156f3c97aabc23a8720",
-    "sha256:5cc9b9624547efc49bcfa588332145d96fb56606b28b13fd1d422e34e60dfe34"
+    "sha256:2706b7bef137a2601324e83e50457fb5984a75d24e3261989cdb38ffd32d1402",
+    "sha256:6efbb30924c9ce7ea1d802ec8a2d7cd6ae4297487a64e2c5a6cddba62419ffcf",
+    "sha256:3f620e93e11a52d64d7dc671d1eaa05df33e13a767b98a0d5d2b506cea681855",
+    "sha256:1bd34e7229c6387ca95d9601276fabcfd946fdf451fdf6548f283876e8a9dcda"
   ],
   "blobs": [
-    "sha256:e95c83d77f0d2466a60be478a66d0d63582e0a41ee56ab2e404a7fbca694f9a6",
-    "sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b",
-    "sha256:a14cfa897cbf47c96bf09b7a6a3ec7048955ac0d729cf79b31a7a5a13b6a7f8c",
-    "sha256:0856ed75f14a4f9a83bedffbf165603e03b971d9e7d905833fc708329d65ab32",
-    "sha256:e8c0a16831223880f405a42b852abb909a72b2a5622b25ce6669d1163ee0ccfd",
-    "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
-    "sha256:ed816b26b8f935a371fd03b8e33a68d1aba9fa3d9684afa1632a827fd150983b",
-    "sha256:6c683402b485ea3c52e00d17ddddc1d319abcb8fdb4afde4d1fcb85186655983",
-    "sha256:ccce5ae7841d5138a6c3b8c549501bdf81902849382d97484d5ef420653cc11a",
-    "sha256:205a18a8f74890752f5a16156d32e9ac1708b66ee054db7485fb9ec007aa2b74",
-    "sha256:3a5942bc6c530c466e7101545f99e9df7fd0d25b37a6b25a5671c699d3b1b8cb",
-    "sha256:d250f7d94a7a94689b02ecaca9b5deae8b56ea3839f8032bceebe38e9e299161"
+    "sha256:fe44c11a1780d28a094c0047d0888f66b8a3f28f15aa823bc3c352dd51c7b3bb",
+    "sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1",
+    "sha256:a42349e9a02220534eba0f5a77a51da979a34b666b43312716ec9e6cdf1858e3",
+    "sha256:fff08202234e8bec106c758b14a9a78ab267dff81667b8b93e61b9b89f31103d",
+    "sha256:87765226cd0ac7ee7aa3a69744a37ad952a52c19b3a5db182bfb5da3b94c1fd3",
+    "sha256:a41bd753a09b7ed72d1914aefb9f61000832301f2027d58baee9489242c1d0cb",
+    "sha256:8297cef9695be5ee508001c0f1f33202b0b7a9ed17d5a7b565160e26cff8ebd4",
+    "sha256:362f522822fcf89eb690e8a6d2d3e8c1143f329ee5464edb6e33ceb4195a37fc",
+    "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "sha256:c85fe6547ee2e9942c8456e0728c4ec2b94b6d9fb03ce1be246eba77c0820764",
+    "sha256:ce5e9cc3b723cb7105d96e1477500123ea71b827219392ef6092e4ed37edb4ad"
   ],
   "index": {
     "schemaVersion": 2,
@@ -28,7 +27,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:a652cb91121d05fbe6d773688970762868355533a355b6f552348819ae555f59",
+        "digest": "sha256:2706b7bef137a2601324e83e50457fb5984a75d24e3261989cdb38ffd32d1402",
         "size": 865,
         "platform": {
           "architecture": "amd64",
@@ -37,7 +36,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:ca7f551849c38d7f9f17ea65012f75369fbc2ffe7f2cd0115a0a3c877e9a3e5c",
+        "digest": "sha256:6efbb30924c9ce7ea1d802ec8a2d7cd6ae4297487a64e2c5a6cddba62419ffcf",
         "size": 865,
         "platform": {
           "architecture": "arm64",
@@ -46,10 +45,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:012f27182e6b999c6ec623e98950bd5158c563b1afe39156f3c97aabc23a8720",
-        "size": 561,
+        "digest": "sha256:3f620e93e11a52d64d7dc671d1eaa05df33e13a767b98a0d5d2b506cea681855",
+        "size": 833,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:a652cb91121d05fbe6d773688970762868355533a355b6f552348819ae555f59",
+          "vnd.docker.reference.digest": "sha256:2706b7bef137a2601324e83e50457fb5984a75d24e3261989cdb38ffd32d1402",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -59,10 +58,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:5cc9b9624547efc49bcfa588332145d96fb56606b28b13fd1d422e34e60dfe34",
-        "size": 561,
+        "digest": "sha256:1bd34e7229c6387ca95d9601276fabcfd946fdf451fdf6548f283876e8a9dcda",
+        "size": 833,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:ca7f551849c38d7f9f17ea65012f75369fbc2ffe7f2cd0115a0a3c877e9a3e5c",
+          "vnd.docker.reference.digest": "sha256:6efbb30924c9ce7ea1d802ec8a2d7cd6ae4297487a64e2c5a6cddba62419ffcf",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
