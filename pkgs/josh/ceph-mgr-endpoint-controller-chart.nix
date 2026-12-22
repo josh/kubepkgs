@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ceph-mgr-endpoint-controller-chart";
-  version = "0.7.8";
+  version = "0.7.9";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "ceph-mgr-endpoint-controller";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B2Fe/fH/lL5NQvCbGFNuyI6tXRVMmWtDepxGmAGtRUM=";
+    hash = "sha256-MCLzSJhslSTfdtw4fkzAFJEoWLabTseqeR7Jj/Ne6vI=";
   };
 
   buildCommand = ''
