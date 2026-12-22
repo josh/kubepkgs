@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kube-ups-taint-chart";
-  version = "0.1.4";
+  version = "0.1.5";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "kube-ups-taint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VgY/XetCNO33BFn7hTWJ4F8cd0AmRanr2VOP8IoNz30=";
+    hash = "sha256-Bcn0Hmaf69PiZl+4F6ra/dP4knRlY4NRdqz//6XjUoI=";
   };
 
   buildCommand = ''
