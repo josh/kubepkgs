@@ -9,7 +9,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "talos-manifests";
-  version = "1.14.8";
+  version = "1.14.9";
 
   __structuredAttrs = true;
 
@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "siderolabs";
     repo = "talos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yqBc9gJVZm8LSK3v3yM4EBCyrZftYV3IE2NA0bgWwKo=";
+    hash = "sha256-kAjZZlEyG9NzYDI3xLJ/lB8ttzClnaxNKwBWniVjZPo=";
   };
 
   buildCommand = ''
