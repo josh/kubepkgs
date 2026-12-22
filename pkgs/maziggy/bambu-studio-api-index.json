@@ -1,0 +1,24 @@
+{
+  "tag": "bambuddy-1.4.0",
+  "upstreamDigest": "sha256:1517d63d75fd1e6f98494dad129d5cda091193c99323eca79f9f8f8d1fe7ffc0",
+  "digest": "sha256:1517d63d75fd1e6f98494dad129d5cda091193c99323eca79f9f8f8d1fe7ffc0",
+  "manifests": [
+    "sha256:1517d63d75fd1e6f98494dad129d5cda091193c99323eca79f9f8f8d1fe7ffc0"
+  ],
+  "blobs": [
+    "sha256:55c04854c5b41073130ef67e98229ff8ea8be9f3ca44354fdd46812f3d33404a",
+    "sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028",
+    "sha256:1fa15a16d370e46195a1bd183c904460daccb1d65d170157a4e73a1fafba6708",
+    "sha256:404bdf595fa57aa70b1276c38db7b086e2364b29cd4d70970726d00dc3c9551c",
+    "sha256:2f0b6fa04b02c70b860ad0d1864cfa1729826f8c3bcafcd19739d1b2fdc36860",
+    "sha256:2b2d2d905e46cb3480e3123c958e76807291abc851e23a5de0a49eef07e94703"
+  ],
+  "manifest": {
+    "mediaType": "application/vnd.oci.image.manifest.v1+json",
+    "size": 1252,
+    "platform": {
+      "os": "linux",
+      "architecture": "amd64"
+    }
+  }
+}
