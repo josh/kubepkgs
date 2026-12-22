@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://argoproj.github.io/argo-helm/";
   chart = "argo-cd";
-  version = "10.20.12";
-  hash = "sha256-zVZ6VwzYL0F6nWUGmqze7WGx2xIfggcQky6OJVsZH6c=";
+  version = "10.20.13";
+  hash = "sha256-5v9KifWnAPBkT0haGLk9wApyknG5JtnNsrEwfppciI0=";
 
   crds.file = ../../crds/argo-cd.nix;
 
