@@ -1,15 +1,15 @@
 {
-  "tag": "0.7.0",
-  "upstreamDigest": "sha256:f5f96fdb3282a24f338ee7f3a304cc6597ebbc9b80eb2e327315d29a9589b4bb",
-  "digest": "sha256:dc2d8d2fd1bb7cedc19f668089a79df2f7f7088eb498d5aedf6098ff4ac4724e",
+  "tag": "0.8.0",
+  "upstreamDigest": "sha256:6bb8acffb41c16fadb67cac9d63598904bcbdf6c18112afbc235fe252df71fb4",
+  "digest": "sha256:d44be13caefea2c32d8af257231a593c76440d3eeb3a9f48d9f273bbedde6142",
   "manifests": [
-    "sha256:0b12eba1e4775fc6237283e67c0bbf9791138050e90e2f0c08a32949662d91b6",
-    "sha256:9179e7d11422782bf1b84daad3b9b3fdd84d265f0a42c633b8ee8840fd974f76",
-    "sha256:c46cde33097eef68425525bbe59b49dbf25bca7cdb810245d036d61422ca1a41",
-    "sha256:ec3ff0f439b7e6b4091a3e56aeaf58007ee5edcd3a9b7bbe094274e06c490bca"
+    "sha256:4b1aa79368d0a51869334a86d69aefdc0b5ffefbc1efab4b3443881fd1b0d39d",
+    "sha256:177f2498b08246e0f174f220ce029bbbfacc770f350334fbc25ec87d0e2a4e8a",
+    "sha256:d72ff4f9ff278df5602d6702a05c84e8a0dcc0c875337c9a4b6c72fc2407bb82",
+    "sha256:82b7ee877b1ddbb12b54b56225b040f4c3d399ef8ec735e6f07e790da19cdf7f"
   ],
   "blobs": [
-    "sha256:f81d14aea340018d82d14032bf379400cfc0a02c2658bb3d4873958ef6a66f46",
+    "sha256:a48310c16a01f50f378a2396ad656f167804cf6cec536ac68ed87757a996d2d2",
     "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
     "sha256:c96b2049b0be4ad5353f70526b6ddffe9d12b827008942fd7cda8ca86d6e04e6",
     "sha256:3d24c65ffb09fbcc96184764be9b71b5fd73e951c64cead4e5e2c78cd2bf10ee",
@@ -18,7 +18,7 @@
     "sha256:c552e6d6ae338fcfad607c80e27eb69a92c7b1032281348fb9d2200064a08750",
     "sha256:43229758ddc4f97bb081821acc7d81ce9622be59610b8333a5d2d86860eac830",
     "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
-    "sha256:8ef627aa02d7dd429b48bfa071443f2483f805dd4dfc89d89bb33bed9b31cf1a",
+    "sha256:5d7fe93bea1965cbf6db120be28d1ec328adc8d579871ee3d31d43a6e3eb75a0",
     "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
     "sha256:52a0c76317ec79f1e33b471304c4f511f13abd3774beedfa3827ffde3a690669",
     "sha256:d28c557f50e8f8bfab499cc58dc57e3517917cd3d45083c5353b57e5275554fe",
@@ -26,10 +26,10 @@
     "sha256:d0afd0b2ca17dd06e4d8e31e475ed7a7cfb398307dd337dfca09102b5ca91d85",
     "sha256:c27497de43f544ffb0ce28507dc616098670b0c04b8af7938366effa5268d3e1",
     "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "sha256:79eaf985144cae8338e9401642399c6d2724042c522d33499a0a608476b63a79",
-    "sha256:a919519d4558aff1712a01bcdf944a93d80456f79a4decc94d8d775a601746d9",
-    "sha256:ff3a5c705f61843c6df97184a291ded6dd472a996b5e1e3bbe0d5e8248ed51e2",
-    "sha256:556ee79c014f5597e356a6136cc4a735b1883d60cc4b7d8554a3283e2707253d"
+    "sha256:8bdb89a7241c1031ef9d8ea1282e5b58b918c66fb154f52439f211fe465116ed",
+    "sha256:3d91489c5a2fbbc6d18c1d0c648ab96f13d520645b01b6397968e79763de7149",
+    "sha256:58e853ff0339cd235dc35d97578afb3efb256866bff2e24a6d71734ee3ef32cf",
+    "sha256:ee969201e676b69475b2479fee5a743f239d9b938c6392dd923275f02d0321df"
   ],
   "index": {
     "schemaVersion": 2,
@@ -37,7 +37,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:0b12eba1e4775fc6237283e67c0bbf9791138050e90e2f0c08a32949662d91b6",
+        "digest": "sha256:4b1aa79368d0a51869334a86d69aefdc0b5ffefbc1efab4b3443881fd1b0d39d",
         "size": 2474,
         "platform": {
           "architecture": "amd64",
@@ -46,7 +46,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:9179e7d11422782bf1b84daad3b9b3fdd84d265f0a42c633b8ee8840fd974f76",
+        "digest": "sha256:177f2498b08246e0f174f220ce029bbbfacc770f350334fbc25ec87d0e2a4e8a",
         "size": 2474,
         "platform": {
           "architecture": "arm64",
@@ -55,10 +55,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:c46cde33097eef68425525bbe59b49dbf25bca7cdb810245d036d61422ca1a41",
+        "digest": "sha256:d72ff4f9ff278df5602d6702a05c84e8a0dcc0c875337c9a4b6c72fc2407bb82",
         "size": 1112,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:0b12eba1e4775fc6237283e67c0bbf9791138050e90e2f0c08a32949662d91b6",
+          "vnd.docker.reference.digest": "sha256:4b1aa79368d0a51869334a86d69aefdc0b5ffefbc1efab4b3443881fd1b0d39d",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -68,10 +68,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:ec3ff0f439b7e6b4091a3e56aeaf58007ee5edcd3a9b7bbe094274e06c490bca",
+        "digest": "sha256:82b7ee877b1ddbb12b54b56225b040f4c3d399ef8ec735e6f07e790da19cdf7f",
         "size": 1112,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:9179e7d11422782bf1b84daad3b9b3fdd84d265f0a42c633b8ee8840fd974f76",
+          "vnd.docker.reference.digest": "sha256:177f2498b08246e0f174f220ce029bbbfacc770f350334fbc25ec87d0e2a4e8a",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -81,15 +81,15 @@
       }
     ],
     "annotations": {
-      "org.opencontainers.image.created": "2026-12-22T08:10:11.725Z",
+      "org.opencontainers.image.created": "2026-12-23T20:50:19.289Z",
       "org.opencontainers.image.description": "Default sandbox image for Umpteenth runs",
       "org.opencontainers.image.documentation": "https://umpteenth.dev",
       "org.opencontainers.image.licenses": "AGPL-3.0",
-      "org.opencontainers.image.revision": "43cafe414741cfec26b04dee7a124de236cd28bf",
+      "org.opencontainers.image.revision": "c8fc81e20c91cd22325dec80229b8e00f6ccccf0",
       "org.opencontainers.image.source": "https://github.com/stonith404/umpteenth",
       "org.opencontainers.image.title": "Umpteenth Sandbox",
       "org.opencontainers.image.url": "https://github.com/stonith404/umpteenth",
-      "org.opencontainers.image.version": "0.7.0"
+      "org.opencontainers.image.version": "0.8.0"
     }
   }
 }
