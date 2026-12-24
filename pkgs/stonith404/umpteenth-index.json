@@ -1,15 +1,15 @@
 {
-  "tag": "0.7.0",
-  "upstreamDigest": "sha256:a1dcd1db6382e467eac320245091200e987e077cdf343f74fcd68266b1e6a722",
-  "digest": "sha256:a09c50015eb9aadbfbcfea2b9e7075b139d9d62f5c874c9d84b9d38da466c304",
+  "tag": "0.8.0",
+  "upstreamDigest": "sha256:8dcca526276e94f80b5eb8091b375c16dd0a214d0ffb2fd0da030118b784dc11",
+  "digest": "sha256:f0152724253f72e869e25ab3dcf056b2c90cc95b02f87e5bcde9ceefb2360869",
   "manifests": [
-    "sha256:88f4d58df6deb1f95f6b55534d5f92cc6c83e07dbe73bb82d720268c8d5bcef3",
-    "sha256:b95e4dadbc6a50c2d18b65086f41e8833f5ddb06edf2948d83b043d0fb3c5374",
-    "sha256:27d07c81c2caf73d4f70476dac97443f173b47ba689305639fa07308176058a8",
-    "sha256:45d0b94ea58f051313388ce92d7105c0f2aaede9393c9499dae9bcc256673314"
+    "sha256:e90ad8716f9002b8fbac5416cdd7400f93e07928a475b8bb08fa6e188667b07b",
+    "sha256:370500436b79d7732f79b3dffd98cd749baf64502af86a94bee72e5fddbef4dc",
+    "sha256:cd041767a48d86780a09a5f9d9229d7416db5542e37d92879c8ef820a39e6a77",
+    "sha256:f914db5b87ddb1011bc5e9d5c0efc1725ddf9d7f38d03dfa406a4f18d542891f"
   ],
   "blobs": [
-    "sha256:072a76d317e3fb53cbe7314acb3e05a0e05421388cee16cab10917654024da3d",
+    "sha256:6b6ed1ba450884d581fc54f502875e4d0a41f2a06649561ad1581fd073f1dd37",
     "sha256:47022ed985f76a5fc9035a24238b283fb1b3e1e27bee9de15b134cdbb39bcfea",
     "sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
     "sha256:fc4330146a1cc76e06ce6def693f5da42c16e2615be6f49e1ea5b6e249ff8262",
@@ -24,18 +24,18 @@
     "sha256:c3c9c2f21e6c3293a061cee538a81f4cb29ea224f43d075750ec702b923b77d7",
     "sha256:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0",
     "sha256:cdd3ced14bef87a640594f432fdb1ab79e139e4815dee0d0c7b6a392b8b580b5",
-    "sha256:60f1eadad5778c0d1cb7d64291c05cb7b04208b1c0a7c9f497b9c2060b5beacb",
-    "sha256:8913e47d833ba18369e5cbaac63202feff43546913e69fe53312ea08600117a2",
-    "sha256:0edb8c5c1fa7a66b76448477e08bda0e5c327597a476b5b88902ff335b0b6cee",
+    "sha256:820c9f1cfc49077d1945e4dcf9cedab0e4f6a71c4197088d1886baf7eb693540",
+    "sha256:f8f215a2cb9c4ce63bb7094c54e8e807575a4fc5bbc97e379a4a42683daf5314",
+    "sha256:69e7524968335dcb64d349f743aaecc6eb67e7ff6d16b0b136a4313f4e967524",
     "sha256:51e6e4c56634f5c3470c8eccf503409d2fedd4af67c64c1dc051553803bcda89",
     "sha256:5689407c3340e75a085703d3366e55b6105152a2574d971cb884f24228292c1d",
-    "sha256:9325ea481a4504fd5c30d1dd9e4e5102a916b0ba820e8ef4cd3185a5109f5f50",
-    "sha256:f58ca0ccff7327923612d94016fd419759164680dbe681ade519d4baf65d773e",
+    "sha256:3bc27c9711c17983ffe192f2fcc5077be0d73d7a9fe01b76830746522d0fbcd6",
+    "sha256:184338ae3550b76580f2b14fc722eebb3cc74886fe60f26c5ab8c7c97e9bac63",
     "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-    "sha256:a23a76348161be46d0fd22363d17cf2951fef6969a0211db58b69ba6f5567977",
-    "sha256:5293c0faf34ae996f380a20f978a4fcfa9e784c84977b3797aef7c569d7a9cbb",
-    "sha256:49343486d2d8e6d8c53f858302727be0a45889b7b38f1e1487500d9792f90e20",
-    "sha256:014928f5f2407838860f9dd813d6b06a07e47f837a22cd642c233601e5c835a9"
+    "sha256:94dbbf0293693251de2bd8f82568e356292cbd2a149ca3cc43587789f1ed17c7",
+    "sha256:49f44a0877081a5b9372e6a0b76792679e5b568c380e17eefd3c5d73650cab77",
+    "sha256:3808e2109220593d15aacf8fb97121eae94d58c6e19a165d68e2f5c791e468af",
+    "sha256:0116770f7add7af47c37615d003c476e2ab1293d0cb0cab208d804018786f95c"
   ],
   "index": {
     "schemaVersion": 2,
@@ -43,7 +43,7 @@
     "manifests": [
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:88f4d58df6deb1f95f6b55534d5f92cc6c83e07dbe73bb82d720268c8d5bcef3",
+        "digest": "sha256:e90ad8716f9002b8fbac5416cdd7400f93e07928a475b8bb08fa6e188667b07b",
         "size": 3979,
         "platform": {
           "architecture": "amd64",
@@ -52,7 +52,7 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:b95e4dadbc6a50c2d18b65086f41e8833f5ddb06edf2948d83b043d0fb3c5374",
+        "digest": "sha256:370500436b79d7732f79b3dffd98cd749baf64502af86a94bee72e5fddbef4dc",
         "size": 3979,
         "platform": {
           "architecture": "arm64",
@@ -61,10 +61,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:27d07c81c2caf73d4f70476dac97443f173b47ba689305639fa07308176058a8",
+        "digest": "sha256:cd041767a48d86780a09a5f9d9229d7416db5542e37d92879c8ef820a39e6a77",
         "size": 1111,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:88f4d58df6deb1f95f6b55534d5f92cc6c83e07dbe73bb82d720268c8d5bcef3",
+          "vnd.docker.reference.digest": "sha256:e90ad8716f9002b8fbac5416cdd7400f93e07928a475b8bb08fa6e188667b07b",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -74,10 +74,10 @@
       },
       {
         "mediaType": "application/vnd.oci.image.manifest.v1+json",
-        "digest": "sha256:45d0b94ea58f051313388ce92d7105c0f2aaede9393c9499dae9bcc256673314",
+        "digest": "sha256:f914db5b87ddb1011bc5e9d5c0efc1725ddf9d7f38d03dfa406a4f18d542891f",
         "size": 1111,
         "annotations": {
-          "vnd.docker.reference.digest": "sha256:b95e4dadbc6a50c2d18b65086f41e8833f5ddb06edf2948d83b043d0fb3c5374",
+          "vnd.docker.reference.digest": "sha256:370500436b79d7732f79b3dffd98cd749baf64502af86a94bee72e5fddbef4dc",
           "vnd.docker.reference.type": "attestation-manifest"
         },
         "platform": {
@@ -87,15 +87,15 @@
       }
     ],
     "annotations": {
-      "org.opencontainers.image.created": "2026-12-22T08:10:00.843Z",
+      "org.opencontainers.image.created": "2026-12-23T20:50:18.911Z",
       "org.opencontainers.image.description": "Self-hosted agentic jobs that get cheaper over time",
       "org.opencontainers.image.documentation": "https://umpteenth.dev",
       "org.opencontainers.image.licenses": "AGPL-3.0",
-      "org.opencontainers.image.revision": "43cafe414741cfec26b04dee7a124de236cd28bf",
+      "org.opencontainers.image.revision": "c8fc81e20c91cd22325dec80229b8e00f6ccccf0",
       "org.opencontainers.image.source": "https://github.com/stonith404/umpteenth",
       "org.opencontainers.image.title": "Umpteenth",
       "org.opencontainers.image.url": "https://github.com/stonith404/umpteenth",
-      "org.opencontainers.image.version": "0.7.0"
+      "org.opencontainers.image.version": "0.8.0"
     }
   }
 }
