@@ -7,13 +7,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "prometheus-restic-exporter-chart";
-  version = "2.1.1";
+  version = "2.1.2";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "restic-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j0Z8q8+yjKfwyXwS1K8/MMbkZdm17Vq8y9dbJTF6/9I=";
+    hash = "sha256-+MqEiMgTQkz5u7+iUF8r2KTtcPfrBuKiwKREoQCsxag=";
   };
 
   buildCommand = ''
