@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://grafana-community.github.io/helm-charts";
   chart = "grafana";
-  version = "15.5.4";
-  hash = "sha256-Z7ymhPS2vwGV5DhLfgNIh6/g3nwSjZ62EF2dzX6gvQY=";
+  version = "15.6.0";
+  hash = "sha256-LIi/U65fHSVaMqADzfxu56eHvItdw673tCqVp6LEyF8=";
 
   meta = {
     description = "Helm chart for Grafana, a tool for querying and visualizing time series and metrics";
