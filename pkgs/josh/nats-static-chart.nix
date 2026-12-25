@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nats-static-chart";
-  version = "0.1.3";
+  version = "0.1.4";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "nats-static";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ho5lmbGv1sleQsOLZFETjBCM/xQH2xI5k0Ru6B3jwHo=";
+    hash = "sha256-3scVOMhjYLx4tg9VtbBFSxC0ZHf0cFK5sUD/WaSAni4=";
   };
 
   buildCommand = ''
