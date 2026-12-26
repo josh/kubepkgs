@@ -2,8 +2,8 @@
 kubepkgs.fetchhelm {
   url = "https://victoriametrics.github.io/helm-charts";
   chart = "victoria-metrics-k8s-stack";
-  version = "0.101.0";
-  hash = "sha256-GorMuPPwxlsfuQxkRu8Irq5KOUr5yUL1FQ8Chw4pGVs=";
+  version = "0.102.0";
+  hash = "sha256-QcKcK7PK+YOZFHO+DXK2lnqZo7mH+nzoFE2ud6LlPS4=";
 
   crds.file = ../../crds/victoria-metrics-k8s-stack.nix;
 
