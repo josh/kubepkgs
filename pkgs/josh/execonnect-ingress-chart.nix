@@ -8,13 +8,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "execonnect-ingress-chart";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "josh";
     repo = "execonnect-ingress";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SzJCfpDvmfBsa+/6bUdrNPAk2sebnHhS/PuercSqWVk=";
+    hash = "sha256-5mZRSgf6tWWAIP6y3CIn0P+TFmuPO6kvkCUn+E4j9y8=";
   };
 
   buildCommand = ''
