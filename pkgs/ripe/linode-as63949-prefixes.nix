@@ -6,7 +6,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "linode-as63949-prefixes";
-  version = "0-unstable-2026-12-29";
+  version = "0-unstable-2027-01-01";
 
   __structuredAttrs = true;
 
